@@ -1,734 +1,2656 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark scroll-smooth">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lam Hub — Script Roblox &amp; Get Key</title>
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/favicon.png" />
-  <meta name="theme-color" content="#6366F1" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lamhubvn.mooo.com/" />
-  <meta property="og:site_name" content="Lam Hub" />
-  <meta property="og:title" content="Lam Hub — Script Roblox & Get Key" />
-  <meta property="og:description" content="Hub script Roblox mượt cho PC & Mobile. Copy lệnh loadstring 1 chạm, cổng Get Key gọn gàng và cộng đồng Discord hỗ trợ." />
-  <meta property="og:image" content="https://lamhubvn.mooo.com/banner.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lam Hub — Script Roblox & Get Key" />
-  <meta name="twitter:description" content="Hub script Roblox mượt cho PC & Mobile. Copy lệnh loadstring 1 chạm, cổng Get Key gọn gàng và cộng đồng Discord hỗ trợ." />
-  <meta name="twitter:image" content="https://lamhubvn.mooo.com/banner.png" />
-  <meta name="description" content="Trang chủ chính thức của Lam Hub — script Roblox mượt cho PC & Mobile, hệ thống Get Key nhanh chóng và cộng đồng Discord hỗ trợ." />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Lam Hub — Hào Quang Hoàng Kim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      background-color: #090D16;
-      color: #F3F4F6;
-      font-family: 'Inter', system-ui, sans-serif;
+    :root {
+      --bg-deep: #070503;
+      --bg-card: rgba(18, 13, 7, 0.86);
+      --bg-card-hover: rgba(24, 17, 9, 0.92);
+      --gold-100: #fff8de;
+      --gold-200: #ffe699;
+      --gold-300: #ffd059;
+      --gold-400: #f5b921;
+      --gold-500: #d9940a;
+      --gold-600: #9e6500;
+      --text-main: #f7eed6;
+      --text-muted: #c9b995;
+      --border-gold: rgba(245, 185, 33, 0.28);
+      --border-gold-strong: rgba(255, 208, 89, 0.62);
+      --shadow-gold: 0 0 28px rgba(245, 185, 33, 0.2);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      /* Native Vietnamese-safe typography everywhere — zero broken diacritics */
+      --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
       overflow-x: hidden;
     }
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-      background-size: 40px 40px;
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(217, 148, 10, 0.14), transparent 46%),
+        radial-gradient(circle at 18% 74%, rgba(255, 208, 89, 0.07), transparent 42%),
+        radial-gradient(circle at 82% 70%, rgba(180, 110, 8, 0.08), transparent 42%),
+        linear-gradient(180deg, #060402 0%, #0c0803 48%, #060402 100%);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .glow-orb {
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 70%);
+
+    /* Ultra-fast cached sprite Canvas (follows scroll smoothly) */
+    #haloCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+      will-change: transform;
     }
-    .glass-card {
-      background: rgba(17, 24, 39, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+
+    .ambient-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 44%, rgba(5, 3, 1, 0.6) 100%);
     }
-    .glass-card:hover {
-      border-color: rgba(99, 102, 241, 0.45);
+
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* Floating Glass Header (lightweight blur only here for 60fps scroll) */
+    .navbar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1100px, calc(100% - 28px));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(14, 10, 5, 0.88);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 230, 153, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .navbar.scrolled {
+      border-color: var(--border-gold-strong);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62), 0 0 20px rgba(245, 185, 33, 0.16);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-100);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .brand {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      padding: 2px 6px 2px 2px;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+    }
+
+    .brand:hover {
+      background: rgba(245, 185, 33, 0.12);
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-300);
+      box-shadow: 0 0 14px rgba(255, 208, 89, 0.55);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .profile-popover {
+      position: fixed;
+      top: 72px;
+      left: max(14px, calc(50% - 550px));
+      width: min(292px, calc(100vw - 28px));
+      z-index: 65;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(14, 10, 5, 0.96);
+      border: 1px solid var(--border-gold-strong);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.78), 0 0 24px rgba(245, 185, 33, 0.18);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-popover.open {
+      display: flex;
+      animation: popDown 0.18s ease-out;
+    }
+
+    @keyframes popDown {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .profile-pop-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 185, 33, 0.2);
+    }
+
+    .profile-pop-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-300);
+      box-shadow: 0 0 16px rgba(255, 208, 89, 0.45);
+      flex-shrink: 0;
+    }
+
+    .profile-pop-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-100);
+      line-height: 1.2;
+    }
+
+    .profile-pop-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .profile-pop-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .profile-pop-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--gold-100);
+      font-size: 0.87rem;
+      font-weight: 700;
+      background: rgba(255, 208, 89, 0.08);
+      border: 1px solid rgba(245, 185, 33, 0.25);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .profile-pop-link:hover {
+      background: rgba(245, 185, 33, 0.2);
+      border-color: var(--gold-300);
+      transform: translateX(2px);
+    }
+
+    .profile-pop-link span.left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .partner-wrap {
+      margin-top: 26px;
+    }
+
+    .partner-label {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 12px;
+    }
+
+    .partner-card {
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      text-decoration: none;
+      color: inherit;
+      background:
+        radial-gradient(circle at 86% 50%, rgba(245, 185, 33, 0.15), transparent 52%),
+        var(--bg-card);
+      border-color: rgba(255, 208, 89, 0.38);
+    }
+
+    .partner-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .partner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .partner-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255, 208, 89, 0.24), rgba(16, 185, 129, 0.2));
+      border: 1px solid rgba(255, 208, 89, 0.42);
+      color: var(--gold-100);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .partner-left h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-100);
+      margin-bottom: 2px;
+    }
+
+    .partner-left p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .brand-orb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, #fff7d6, #f5b921 56%, #8a5600 100%);
+      color: #140d03;
+      box-shadow: 0 0 14px rgba(255, 208, 89, 0.55);
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-100);
+      background: rgba(245, 185, 33, 0.16);
+    }
+
+    .nav-social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 185, 33, 0.08);
+      color: var(--gold-200);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(245, 185, 33, 0.22);
+      border-color: var(--gold-300);
+    }
+
+    .icon-btn.yt:hover { color: #ff6b6b; border-color: rgba(255, 90, 90, 0.65); }
+    .icon-btn.tt:hover { color: #5eead4; border-color: rgba(94, 234, 212, 0.65); }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(245, 185, 33, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-100);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 14px;
+      right: 14px;
+      z-index: 49;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(14, 10, 5, 0.96);
+      border: 1px solid var(--border-gold-strong);
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .mobile-menu a:hover {
+      background: rgba(245, 185, 33, 0.16);
+      color: var(--gold-200);
+    }
+
+    /* Section Base */
+    section {
+      width: 100%;
+      padding: 92px 20px;
+      position: relative;
+    }
+
+    .container {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 108px;
+      padding-bottom: 84px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(20, 14, 6, 0.82);
+      border: 1px solid rgba(255, 208, 89, 0.42);
+      color: var(--gold-200);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-300);
+      box-shadow: 0 0 10px var(--gold-300);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .hero-center-emblem {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 28px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(3.2rem, 9vw, 6.4rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.04;
+      text-transform: uppercase;
+      background: linear-gradient(
+        180deg,
+        #fffbe6 0%,
+        #ffe27a 30%,
+        #f5b921 58%,
+        #c87d00 86%,
+        #fff0b3 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 22px rgba(245, 185, 33, 0.5))
+              drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+      user-select: none;
+    }
+
+    .hero-subbrand {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-200);
+      font-weight: 700;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+      color: var(--text-main);
+      margin: 0 auto 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      color: #160d02;
+      background: linear-gradient(135deg, #fff5cc 0%, #ffd059 42%, #d9940a 100%);
+      box-shadow: 0 8px 24px rgba(245, 185, 33, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 208, 89, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+
+    .btn-outline {
+      color: var(--gold-100);
+      background: rgba(18, 12, 5, 0.84);
+      border-color: var(--border-gold-strong);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(38, 26, 9, 0.92);
+      box-shadow: 0 0 20px rgba(245, 185, 33, 0.24);
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--gold-200);
+      background: rgba(15, 11, 5, 0.82);
+      border: 1px solid rgba(245, 185, 33, 0.25);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--gold-200);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.82;
+      text-decoration: none;
+      animation: floatY 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    /* Section Headers — clean Vietnamese accents, zero broken spacing */
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 42px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--gold-300);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.24;
+      padding-bottom: 4px;
+      background: linear-gradient(180deg, #fff9e3 0%, #f5b921 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Fast Obsidian-Gold Cards (no expensive nested backdrop-blur) */
+    .gold-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 230, 153, 0.11);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .gold-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold-strong);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.6), var(--shadow-gold);
+    }
+
+    /* Get Key Highlight Box */
+    .getkey-card {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(245, 185, 33, 0.16), transparent 52%),
+        var(--bg-card);
+      border-color: rgba(255, 208, 89, 0.45);
+    }
+
+    .getkey-info {
+      flex: 1 1 320px;
+    }
+
+    .getkey-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(245, 185, 33, 0.14);
+      border: 1px solid rgba(255, 208, 89, 0.35);
+      color: var(--gold-200);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .getkey-info h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--gold-100);
+      margin-bottom: 6px;
+    }
+
+    .getkey-info p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .getkey-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Script Box */
+    .script-card {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 26px;
+    }
+
+    .script-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .window-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-200);
+    }
+
+    .window-dots .dot-1,
+    .window-dots .dot-2,
+    .window-dots .dot-3 {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .window-dots .window-label {
+      margin-left: 6px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .dot-1 { background: #ffd059; }
+    .dot-2 { background: #d9940a; }
+    .dot-3 { background: #8f5c00; }
+
+    .code-box {
+      border-radius: var(--radius-md);
+      background: rgba(6, 4, 2, 0.94);
+      border: 1px solid rgba(245, 185, 33, 0.25);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 185, 33, 0.45) rgba(255, 255, 255, 0.04);
+    }
+
+    .code-box::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .code-box::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+
+    .code-box::-webkit-scrollbar-thumb {
+      background: rgba(245, 185, 33, 0.45);
+      border-radius: 999px;
+    }
+
+    .code-box code {
+      font-family: var(--font-mono);
+      font-size: 0.89rem;
+      color: #ffe9a8;
+      white-space: nowrap;
+      display: block;
+    }
+
+    .code-fn { color: #ffd059; font-weight: 700; }
+    .code-str { color: #a7f3d0; }
+
+    .script-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .script-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-card:hover { transform: translateY(-4px); }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255, 208, 89, 0.22), rgba(158, 101, 0, 0.14));
+      border: 1px solid rgba(255, 208, 89, 0.35);
+      color: var(--gold-200);
+      font-size: 1.25rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.02rem;
+      color: var(--gold-100);
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.56;
+    }
+
+    /* Steps Row */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .step-card {
+      padding: 20px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe699, #d9940a);
+      color: #160d02;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .step-card h4 {
+      color: var(--gold-100);
+      font-size: 0.97rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Community / Promo Cards (NO @ handles visible) */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .promo-card {
+      position: relative;
+      padding: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .promo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.2;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .promo-card:hover { transform: translateY(-5px); }
+    .promo-card:hover::before { opacity: 0.34; }
+
+    .promo-yt::before {
+      background: radial-gradient(circle at 88% 18%, rgba(255, 68, 68, 0.65), transparent 55%),
+                  radial-gradient(circle at 12% 90%, rgba(245, 185, 33, 0.45), transparent 52%);
+    }
+
+    .promo-tt::before {
+      background: radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.55), transparent 52%),
+                  radial-gradient(circle at 12% 90%, rgba(244, 114, 182, 0.48), transparent 52%);
+    }
+
+    .promo-dc::before {
+      background: radial-gradient(circle at 88% 18%, rgba(88, 101, 242, 0.65), transparent 54%),
+                  radial-gradient(circle at 12% 90%, rgba(245, 185, 33, 0.4), transparent 52%);
+    }
+
+    .promo-dc .promo-logo {
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.92), rgba(55, 65, 165, 0.96));
+      color: #fff;
+    }
+
+    .icon-btn.dc:hover { color: #a5b4fc; border-color: rgba(129, 140, 248, 0.72); }
+
+    @media (max-width: 960px) {
+      .promo-grid { grid-template-columns: 1fr; }
+    }
+
+    .promo-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .promo-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 230, 153, 0.32);
+    }
+
+    .promo-yt .promo-logo {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.88), rgba(127, 29, 29, 0.92));
+      color: #fff;
+    }
+
+    .promo-tt .promo-logo {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(20, 184, 166, 0.5), rgba(244, 63, 94, 0.58));
+      color: #fff;
+    }
+
+    .promo-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 2px;
+    }
+
+    .promo-card h3 {
+      font-size: 1.32rem;
+      color: var(--gold-100);
+      font-weight: 800;
+    }
+
+    .promo-desc {
+      position: relative;
+      z-index: 1;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .promo-cta {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.91rem;
+      color: var(--gold-200);
+    }
+
+    .promo-card:hover .promo-cta svg { transform: translateX(4px); }
+    .promo-cta svg { transition: transform 0.18s ease; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(245, 185, 33, 0.2);
+      padding: 34px 20px 84px;
+      background: rgba(6, 4, 2, 0.9);
+    }
+
+    .footer-inner {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--gold-200);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Corner Visible YouTube Mini-Player (Bottom-Left, Gold Theme) */
+    .yt-player-wrap {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 62;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      max-width: calc(100vw - 88px);
+    }
+
+    .yt-card {
+      width: min(296px, calc(100vw - 32px));
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(14, 10, 5, 0.96);
+      border: 1px solid var(--border-gold-strong);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 24px rgba(245, 185, 33, 0.18);
+      display: none;
+      flex-direction: column;
+    }
+
+    .yt-card.open {
+      display: flex;
+      animation: ytPop 0.2s ease-out;
+    }
+
+    @keyframes ytPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .yt-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(245, 185, 33, 0.2);
+      background: rgba(24, 17, 8, 0.92);
+    }
+
+    .yt-head-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold-100);
+      white-space: nowrap;
+    }
+
+    .yt-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .yt-mini-btn {
+      border: 1px solid rgba(245, 185, 33, 0.34);
+      background: rgba(245, 185, 33, 0.12);
+      color: var(--gold-200);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: var(--font-sans);
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s ease;
+    }
+
+    .yt-mini-btn:hover {
+      background: rgba(245, 185, 33, 0.26);
+    }
+
+    .yt-mini-link {
+      border: none;
+      background: transparent;
+      color: #5eead4;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 2px 4px;
+    }
+
+    .yt-mini-hide {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .yt-mini-hide:hover { color: var(--gold-100); }
+
+    .yt-frame-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .yt-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .yt-track-bar {
+      padding: 7px 10px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(10, 7, 3, 0.94);
+    }
+
+    .yt-track-name {
+      color: var(--gold-200);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .yt-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background: rgba(14, 10, 5, 0.94);
+      color: var(--gold-100);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .yt-toggle-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 18px rgba(245, 185, 33, 0.25);
+    }
+
+    .yt-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+
+    .yt-player-wrap.playing .yt-status-dot {
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    .yt-expand-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-strong);
+      background: rgba(14, 10, 5, 0.94);
+      color: var(--gold-200);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.62);
+      transition: transform 0.16s ease;
+    }
+
+    .yt-expand-btn:hover { transform: translateY(-2px); }
+
+    /* Floating Interactive Halo Control Pill & Drawer (Bottom-Right) */
+    .halo-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background: rgba(14, 10, 5, 0.92);
+      color: var(--gold-100);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      transition: transform 0.18s ease;
+    }
+
+    .halo-fab:hover { transform: translateY(-2px); }
+
+    .control-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      width: min(306px, calc(100vw - 32px));
+      z-index: 60;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(14, 10, 5, 0.96);
+      border: 1px solid var(--border-gold-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.74);
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .control-drawer.open { display: flex; }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(245, 185, 33, 0.2);
+      padding-bottom: 9px;
+    }
+
+    .drawer-head span {
+      font-weight: 800;
+      font-size: 0.89rem;
+      color: var(--gold-200);
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ctrl-label strong { color: var(--gold-200); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #f5b921;
+      cursor: pointer;
+    }
+
+    .ctrl-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .switch-btn {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold-100);
+      transition: transform 0.18s ease;
+    }
+
+    .switch-btn.on { background: linear-gradient(135deg, #ffd059, #c87d00); }
+    .switch-btn.on::after { transform: translateX(20px); background: #160d02; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 90;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(20, 14, 6, 0.96);
+      border: 1px solid var(--gold-300);
+      color: var(--gold-100);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-social { display: none; }
+      .menu-toggle { display: inline-grid; }
+      .promo-grid,
+      .features-grid { grid-template-columns: 1fr; }
+      section { padding: 74px 16px; }
+      .hero { padding-top: 94px; }
+      .script-card,
+      .getkey-card { padding: 18px; }
+      .halo-fab span { display: none; }
+      .halo-fab { padding: 12px; }
+      .music-title { max-width: 102px; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<body>
+  <!-- Fast cached-sprite golden sacred halo canvas -->
+  <canvas id="haloCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
 
-  <!-- Background effects -->
-  <div class="fixed inset-0 grid-bg pointer-events-none -z-20"></div>
-  <div class="fixed -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[520px] glow-orb rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Đã sao chép script!</div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 glass-card border-x-0 border-t-0">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
-          <i data-lucide="terminal" class="w-5 h-5 text-white"></i>
-        </div>
-        <span class="font-bold text-lg tracking-tight text-white">Lam Hub</span>
+  <header class="navbar" id="navbar">
+    <button type="button" class="brand" id="profileToggle" aria-expanded="false" aria-controls="profilePopover" title="Mở liên kết nhanh Lam Hub">
+      <img src="data:image/jpeg;base64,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" alt="Avatar Lam Hub" class="brand-avatar" />
+      <span>LAM HUB</span>
+    </button>
+
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#home" class="active">Trang chủ</a>
+      <a href="#getkey">Get Key</a>
+      <a href="#script">Script</a>
+      <a href="#features">Tính năng</a>
+      <a href="#community">Cộng đồng</a>
+    </nav>
+
+    <div class="nav-social">
+      <a
+        href="https://www.youtube.com/@Lam-nguyenan"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="icon-btn yt"
+        aria-label="Kênh YouTube Lam Hub"
+        title="Kênh YouTube"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.5V8.5l6.2 3.5-6.2 3.5Z"/>
+        </svg>
       </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
-        <a href="#features" class="hover:text-white transition-colors">Tính năng</a>
-        <a href="#getkey" class="hover:text-white transition-colors">Lấy Key</a>
-        <a href="#sponsors" class="hover:text-white transition-colors">Nhà tài trợ</a>
-        <a href="#social" class="hover:text-white transition-colors">Kênh</a>
-        <a href="#faq" class="hover:text-white transition-colors">Hỏi đáp</a>
-      </nav>
-
-      <div class="flex items-center gap-2.5">
-        <a href="https://discord.gg/wpMm8KWey8" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 transition">
-          <i data-lucide="message-square" class="w-4 h-4 text-indigo-400"></i>
-          Discord
-        </a>
-        <a href="https://lamhubgetkey.mooo.com/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/25 transition">
-          <i data-lucide="key-round" class="w-4 h-4"></i>
-          Lấy Key
-        </a>
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10" aria-label="Mở menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
+      <a
+        href="https://www.tiktok.com/@nguyenan_lam"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="icon-btn tt"
+        aria-label="Kênh TikTok Lam Hub"
+        title="Kênh TikTok"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1Z"/>
+        </svg>
+      </a>
+      <a
+        href="https://discord.gg/jqT45rdQE5"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="icon-btn dc"
+        aria-label="Discord Lam Hub"
+        title="Server Discord"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.07-.04 19.74 19.74 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6.02-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/>
+        </svg>
+      </a>
     </div>
 
-    <!-- Mobile nav dropdown -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0D1320]/95 px-4 py-3 space-y-2 text-sm">
-      <a href="#features" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">Tính năng</a>
-      <a href="#getkey" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">Lấy Key</a>
-      <a href="#sponsors" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">Nhà tài trợ</a>
-      <a href="#faq" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">Hỏi đáp</a>
-      <a href="https://discord.gg/wpMm8KWey8" target="_blank" rel="noopener noreferrer" class="block py-2 text-indigo-300 hover:text-indigo-200">Vào Discord</a>
-    </div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
   </header>
 
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+  <!-- Profile Quick Links Popover (opens when clicking cat avatar) -->
+  <div class="profile-popover" id="profilePopover" role="dialog" aria-label="Liên kết chính chủ Lam Hub">
+    <div class="profile-pop-head">
+      <img src="data:image/jpeg;base64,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" alt="Lam Hub" class="profile-pop-avatar" />
+      <div style="flex:1; min-width:0;">
+        <div class="profile-pop-name">LAM HUB</div>
+        <div class="profile-pop-sub">Liên kết chính chủ</div>
+      </div>
+      <button type="button" class="drawer-close" id="profileClose" aria-label="Đóng">×</button>
+    </div>
+    <div class="profile-pop-links">
+      <a class="profile-pop-link" href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">
+        <span class="left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#a5b4fc" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.07-.04 19.74 19.74 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6.02-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
+          <span>Link Discord</span>
+        </span>
+        <span>↗</span>
+      </a>
+      <a class="profile-pop-link" href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">
+        <span class="left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#5eead4" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1Z"/></svg>
+          <span>Link TikTok</span>
+        </span>
+        <span>↗</span>
+      </a>
+      <a class="profile-pop-link" href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">
+        <span class="left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#f87171" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.5V8.5l6.2 3.5-6.2 3.5Z"/></svg>
+          <span>Link YouTube</span>
+        </span>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động">
+    <a href="#home">Trang chủ</a>
+    <a href="#getkey">Get Key</a>
+    <a href="#script">Script</a>
+    <a href="#features">Tính năng</a>
+    <a href="#community">Cộng đồng</a>
+    <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">Kênh YouTube</a>
+    <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">Kênh TikTok</a>
+    <a href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">Server Discord</a>
+  </nav>
+
+  <main class="page-wrap">
     <!-- Hero Section -->
-    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Trạng thái: Hoạt động ổn định • PC &amp; Mobile</span>
+    <section id="home" class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>OcenHubV3 · Phiên bản Hoàng Kim</span>
       </div>
 
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-        Trải nghiệm <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent">Lam Hub</span><br class="hidden sm:block" />
-        Nhanh, Mượt &amp; Dễ Dùng
-      </h1>
+      <div class="hero-center-emblem">
+        <h1 class="hero-title">LAM HUB</h1>
+        <div class="hero-subbrand">✦ Hào Quang Vô Cực ✦</div>
+      </div>
 
-      <p class="mt-5 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
-        Hub script được tối ưu cho cả máy tính và điện thoại. Lấy key nhanh chóng, cập nhật bản vá liên tục và hỗ trợ trực tiếp qua cộng đồng Discord.
+      <p class="hero-desc">
+        Giao diện trung tâm thế hệ mới với vòng tròn hào quang hoàng kim xoay sống động theo từng cú cuộn trang. Siêu nhẹ, siêu mượt trên cả PC lẫn Mobile.
       </p>
 
-      <!-- Action buttons -->
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href="https://lamhubgetkey.mooo.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white shadow-xl shadow-indigo-500/25 transition active:scale-95">
-          <i data-lucide="key-round" class="w-5 h-5"></i>
-          Lấy Key Ngay
-        </a>
-        <a href="https://discord.gg/wpMm8KWey8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold bg-white/5 hover:bg-white/10 text-gray-100 border border-white/10 transition active:scale-95">
-          <i data-lucide="message-square" class="w-5 h-5 text-indigo-400"></i>
-          Vào Discord
-        </a>
-      </div>
+      <div class="hero-actions">
+        <button class="btn btn-gold" id="heroCopyBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Sao chép Script</span>
+        </button>
 
-      <!-- Loadstring Copy Box -->
-      <div class="mt-10 max-w-2xl mx-auto glass-card rounded-2xl p-2 sm:p-2.5 flex items-center gap-2 text-left shadow-2xl shadow-black/40">
-        <div class="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 text-cyan-400 shrink-0">
-          <i data-lucide="code-2" class="w-4 h-4"></i>
-        </div>
-        <code id="loadstringCode" class="flex-1 text-xs sm:text-sm font-mono text-gray-200 truncate px-2 sm:px-1 select-all">loadstring(game:HttpGet("https://raw.githubusercontent.com/Lam-Script/OcenHubV3/refs/heads/main/LamHub"))()</code>
-        <button id="copyScriptBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30 text-xs sm:text-sm font-semibold transition active:scale-95">
-          <i data-lucide="copy" class="w-4 h-4"></i>
-          <span>Copy Script</span>
+        <a class="btn btn-outline" id="heroGetKeyLink" href="#getkey">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7.5" cy="15.5" r="5.5"></circle>
+            <path d="m21 2-9.6 9.6"></path>
+            <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+          </svg>
+          <span>Get Key</span>
+        </a>
+
+        <button class="btn btn-outline" id="heroBurstBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+          </svg>
+          <span>Phát hào quang</span>
         </button>
       </div>
 
-      <!-- Quick highlights -->
-      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
-        <div class="glass-card rounded-xl p-4 text-left">
-          <p class="text-xs text-gray-400">Nền tảng</p>
-          <p class="mt-1 font-bold text-white text-sm sm:text-base">PC &amp; Mobile</p>
+      <div class="hero-pills">
+        <span class="pill">PC &amp; Mobile mượt 60 FPS</span>
+        <span class="pill">Auto Scroll Halo</span>
+        <span class="pill">Có nhạc nền thư giãn</span>
+      </div>
+
+      <a href="#getkey" class="scroll-hint" aria-label="Cuộn xuống phần Get Key">
+        <span>Cuộn để cảm nhận</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Get Key Section -->
+    <section id="getkey" style="padding-bottom: 42px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Mở khóa Lam Hub</span>
+          <h2 class="section-title">Lấy Key Nhanh</h2>
+          <p class="section-sub">Nhấn Get Key để mở trang nhận key chính chủ của Lam Hub, hoặc sao chép đường dẫn để mở trên trình duyệt khác.</p>
         </div>
-        <div class="glass-card rounded-xl p-4 text-left">
-          <p class="text-xs text-gray-400">Cách dùng</p>
-          <p class="mt-1 font-bold text-white text-sm sm:text-base">Get Key Miễn Phí</p>
+
+        <div class="gold-card getkey-card">
+          <div class="getkey-info">
+            <span class="getkey-tag">🔑 Hệ thống Key Gate</span>
+            <h3>LAM HUB • Get Key</h3>
+            <p>Hỗ trợ mở khóa nhanh cho cả PC và điện thoại. Nếu có thắc mắc hay lỗi nhận key, bạn hãy vào cộng đồng để được hỗ trợ sớm nhất.</p>
+          </div>
+          <div class="getkey-btns">
+            <a class="btn btn-gold" id="getKeyOpenBtn" href="https://lamhubgetkey.mooo.com/" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                <path d="m21 2-9.6 9.6"></path>
+                <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+              </svg>
+              <span>Mở Get Key</span>
+            </a>
+            <button class="btn btn-outline" id="copyGetKeyBtn" type="button">
+              <span>Copy Link Key</span>
+            </button>
+          </div>
         </div>
-        <div class="glass-card rounded-xl p-4 text-left">
-          <p class="text-xs text-gray-400">Bảo trì</p>
-          <p class="mt-1 font-bold text-white text-sm sm:text-base">Cập nhật liên tục</p>
+      </div>
+    </section>
+
+    <!-- Script Section -->
+    <section id="script" style="padding-top: 42px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Loadstring chính thức</span>
+          <h2 class="section-title">Lấy Script Lam Hub</h2>
+          <p class="section-sub">Sao chép một chạm và dán trực tiếp vào executor của bạn. Đã cập nhật đường dẫn raw mới nhất từ OcenHubV3.</p>
         </div>
-        <div class="glass-card rounded-xl p-4 text-left">
-          <p class="text-xs text-gray-400">Hỗ trợ</p>
-          <p class="mt-1 font-bold text-white text-sm sm:text-base">Discord Community</p>
+
+        <div class="gold-card script-card">
+          <div class="script-topbar">
+            <div class="window-dots">
+              <span class="dot-1"></span>
+              <span class="dot-2"></span>
+              <span class="dot-3"></span>
+              <span class="window-label">LamHub Loader · Lua</span>
+            </div>
+            <span class="pill" style="font-size: 0.72rem; padding: 4px 10px;">Raw Online</span>
+          </div>
+
+          <div class="code-box">
+            <code id="scriptText"><span class="code-fn">loadstring</span>(game:<span class="code-fn">HttpGet</span>(<span class="code-str">"https://raw.githubusercontent.com/Lam-Script/OcenHubV3/refs/heads/main/LamHub"</span>))()</code>
+          </div>
+
+          <div class="script-actions">
+            <span class="script-meta">Tương thích tốt với PC &amp; Mobile executor</span>
+            <button class="btn btn-gold" id="copyScriptBtn" type="button" style="padding: 10px 22px; font-size: 0.9rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Script</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="gold-card step-card">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Lấy Key &amp; Copy Script</h4>
+              <p>Nhấn Get Key để nhận key hợp lệ, sau đó bấm Copy Script ở khung trên.</p>
+            </div>
+          </div>
+          <div class="gold-card step-card">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Dán vào Executor</h4>
+              <p>Mở ứng dụng chạy script trên PC hoặc điện thoại rồi dán vào khung nhập.</p>
+            </div>
+          </div>
+          <div class="gold-card step-card">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Kích hoạt &amp; Trải nghiệm</h4>
+              <p>Nhấn Execute, nhập key vào Key Gate và lưu cấu hình riêng của bạn.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="py-14 border-t border-white/5">
-      <div class="mb-8">
-        <p class="text-xs uppercase tracking-wider font-semibold text-cyan-400">Tính năng</p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Điểm nổi bật của Lam Hub</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <div class="glass-card rounded-2xl p-6 transition">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-300 mb-4">
-            <i data-lucide="zap" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-semibold text-white text-base">Auto Farm mượt mà</h3>
-          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
-            Thiết kế tối ưu vòng lặp giúp chạy ổn định, hạn chế giật lag khi treo máy lâu.
-          </p>
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Kiến trúc &amp; Hiệu năng</span>
+          <h2 class="section-title">Nhẹ, Đẹp, Ổn Định</h2>
+          <p class="section-sub">Thiết kế theo hướng module rõ ràng để giảm lag, dễ mở rộng và giữ trải nghiệm mượt mà trên mọi thiết bị.</p>
         </div>
 
-        <div class="glass-card rounded-2xl p-6 transition">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-300 mb-4">
-            <i data-lucide="smartphone" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-semibold text-white text-base">Tương thích PC &amp; Mobile</h3>
-          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
-            Giao diện tự co giãn gọn gàng, bấm dễ trên cả màn hình điện thoại lẫn máy tính.
-          </p>
-        </div>
+        <div class="features-grid">
+          <article class="gold-card feature-card">
+            <div class="feature-icon" aria-hidden="true">◈</div>
+            <h3>ModuleManager gọn nhẹ</h3>
+            <p>Quản lý vòng lặp tập trung, bật/tắt sạch sẽ và cô lập lỗi để tránh sập toàn bộ hub.</p>
+          </article>
 
-        <div class="glass-card rounded-2xl p-6 transition">
-          <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 mb-4">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-semibold text-white text-base">Kiểm tra Key an toàn</h3>
-          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
-            Xác thực key nhanh gọn qua hệ thống riêng, hạn chế lỗi văng khi chuyển server.
-          </p>
-        </div>
+          <article class="gold-card feature-card">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3>ConfigProfiles JSON</h3>
+            <p>Lưu, tải, xóa và xuất cấu hình dễ dàng với cơ chế fallback an toàn khi thiếu I/O.</p>
+          </article>
 
-        <div class="glass-card rounded-2xl p-6 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-300 mb-4">
-            <i data-lucide="gauge" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-semibold text-white text-base">Chế độ tối ưu FPS</h3>
-          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
-            Giảm hiệu ứng thừa giúp máy cấu hình yếu vẫn chạy êm và ít nóng pin hơn.
-          </p>
-        </div>
+          <article class="gold-card feature-card">
+            <div class="feature-icon" aria-hidden="true">◎</div>
+            <h3>PerfOverlay trực quan</h3>
+            <p>Theo dõi FPS, frametime, Ping và số người chơi ngay góc màn hình với hàng đợi thông báo.</p>
+          </article>
 
-        <div class="glass-card rounded-2xl p-6 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300 mb-4">
-            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-semibold text-white text-base">Cập nhật &amp; Fix lỗi nhanh</h3>
-          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
-            Mỗi khi game ra bản mới đều có thông báo changelog rõ ràng trên Discord.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-6 transition">
-          <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/25 flex items-center justify-center text-pink-300 mb-4">
-            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-semibold text-white text-base">UI gọn nhẹ, dễ tìm</h3>
-          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
-            Chia tab khoa học theo từng chức năng, dễ làm quen ngay cả với người mới dùng.
-          </p>
+          <article class="gold-card feature-card">
+            <div class="feature-icon" aria-hidden="true">⬡</div>
+            <h3>Tối ưu PC &amp; Mobile</h3>
+            <p>Giao diện co giãn tự động, nút bấm rõ ràng, thích ứng tốt cả màn hình nhỏ lẫn màn hình rộng.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Get Key Section (Domain URL hidden — only Copy & Open buttons) -->
-    <section id="getkey" class="py-14 border-t border-white/5">
-      <div class="glass-card rounded-3xl p-6 sm:p-10">
-        <div class="grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <p class="text-xs uppercase tracking-wider font-semibold text-indigo-400">Hệ thống Key</p>
-            <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Cách lấy Key trong 3 bước</h2>
-            <p class="mt-3 text-sm sm:text-base text-gray-400">
-              Chỉ mất khoảng 1 phút là bạn có ngay key miễn phí để sử dụng đầy đủ tính năng của Lam Hub.
-            </p>
-
-            <div class="mt-6 space-y-4">
-              <div class="flex gap-3.5 items-start">
-                <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</div>
-                <div>
-                  <h3 class="font-semibold text-white text-sm">Mở trang Get Key</h3>
-                  <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Bấm nút <strong>Mở trang Get Key</strong> hoặc copy link dán vào trình duyệt của bạn.</p>
-                </div>
-              </div>
-              <div class="flex gap-3.5 items-start">
-                <div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</div>
-                <div>
-                  <h3 class="font-semibold text-white text-sm">Hoàn thành bước xác minh</h3>
-                  <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Làm theo hướng dẫn trên màn hình để hệ thống cấp key tự động.</p>
-                </div>
-              </div>
-              <div class="flex gap-3.5 items-start">
-                <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</div>
-                <div>
-                  <h3 class="font-semibold text-white text-sm">Dán Key &amp; chạy Script</h3>
-                  <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Nhập key vào khung xác thực trong executor và bắt đầu trải nghiệm.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-[#0B101C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-center space-y-5">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-semibold text-white flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-                Cổng Get Key chính thức
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-400">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                Online
-              </span>
-            </div>
-
-            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-              Đường dẫn được ẩn gọn gàng để bảo mật. Bạn chỉ cần bấm nút copy link hoặc mở thẳng trang lấy key bên dưới:
-            </p>
-
-            <div class="grid sm:grid-cols-2 gap-3">
-              <button id="copyKeyUrlBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-100 border border-white/15 text-sm font-semibold transition active:scale-95">
-                <i data-lucide="copy" class="w-4 h-4 text-cyan-400"></i>
-                Copy Link
-              </button>
-              <a href="https://lamhubgetkey.mooo.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 transition active:scale-95">
-                <i data-lucide="external-link" class="w-4 h-4"></i>
-                Mở trang Get Key
-              </a>
-            </div>
-
-            <p class="text-xs text-gray-500 text-center">
-              Không mở được trang hoặc bị lỗi? Báo ngay tại kênh <strong class="text-gray-300">#hỗ-trợ</strong> trên Discord Lam Hub.
-            </p>
-          </div>
+    <!-- Social / Promo Section (No @ handles visible) -->
+    <section id="community">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Theo dõi Lam Hub</span>
+          <h2 class="section-title">Kết Nối Cộng Đồng</h2>
+          <p class="section-sub">Cập nhật video hướng dẫn, bản vá mới và showcase tính năng sớm nhất. Bấm vào thẻ để mở trực tiếp ở tab mới.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- Sponsors Section -->
-    <section id="sponsors" class="py-14 border-t border-white/5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="text-xs uppercase tracking-wider font-semibold text-amber-400">Đồng hành</p>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Nhà tài trợ &amp; Đối tác</h2>
-        </div>
-        <button id="openSponsorBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/30 transition w-fit">
-          <i data-lucide="handshake" class="w-4 h-4"></i>
-          Đăng ký tài trợ
-        </button>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <a href="https://datthangmeomeo1.github.io/devxcode/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4 transition group">
-          <div class="flex items-start justify-between gap-3">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 font-bold text-sm">
-              DX
+        <div class="promo-grid">
+          <a
+            href="https://www.youtube.com/@Lam-nguyenan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-card promo-card promo-yt"
+          >
+            <div class="promo-top">
+              <div class="promo-logo" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.5V8.5l6.2 3.5-6.2 3.5Z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="promo-tag">Video &amp; Hướng dẫn</div>
+                <h3>Kênh YouTube</h3>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">
-              Nhà tài trợ Vàng
+            <p class="promo-desc">Xem chi tiết cách cài đặt, showcase bản cập nhật mới và mẹo tối ưu trải nghiệm Lam Hub mỗi tuần.</p>
+            <span class="promo-cta">
+              <span>Mở kênh YouTube</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </span>
-          </div>
-          <div>
-            <h3 class="font-semibold text-white group-hover:text-amber-300 transition flex items-center gap-1.5">
-              DevX Code
-              <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
-            </h3>
-            <p class="mt-1 text-xs sm:text-sm text-gray-400">Nhà tài trợ đồng hành cùng Lam Hub. Bấm để ghé thăm trang web chính thức.</p>
-          </div>
-        </a>
+          </a>
 
-        <a href="https://datthangmeomeo1.github.io/devx.code.net/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4 transition group">
-          <div class="flex items-start justify-between gap-3">
-            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-bold text-sm">
-              DN
+          <a
+            href="https://www.tiktok.com/@nguyenan_lam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-card promo-card promo-tt"
+          >
+            <div class="promo-top">
+              <div class="promo-logo" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1Z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="promo-tag">Clip ngắn &amp; Showcase</div>
+                <h3>Kênh TikTok</h3>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
-              Đối tác
+            <p class="promo-desc">Bắt trọn những khoảnh khắc update siêu nhanh, hiệu ứng giao diện mới và thông báo sự kiện nóng hổi.</p>
+            <span class="promo-cta">
+              <span>Mở kênh TikTok</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </span>
-          </div>
-          <div>
-            <h3 class="font-semibold text-white group-hover:text-indigo-300 transition flex items-center gap-1.5">
-              DevX Code .NET
-              <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
-            </h3>
-            <p class="mt-1 text-xs sm:text-sm text-gray-400">Hệ sinh thái web đồng hành từ cùng nhà tài trợ DevX Code.</p>
-          </div>
-        </a>
+          </a>
 
-        <button id="emptySlotBtn" type="button" class="text-left rounded-2xl p-6 border border-dashed border-white/20 hover:border-amber-400/60 bg-white/[0.02] hover:bg-amber-500/[0.04] transition flex flex-col items-center justify-center text-center gap-2 min-h-[168px]">
-          <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-300">
-            <i data-lucide="plus" class="w-5 h-5"></i>
-          </div>
-          <p class="font-semibold text-white text-sm">Slot tài trợ đang trống</p>
-          <p class="text-xs text-gray-400 max-w-[210px]">Bấm vào đây để liên hệ admin đặt tên/banner của bạn lên trang chủ.</p>
-        </button>
-      </div>
-    </section>
-
-    <!-- Official Social Channels (No account handles shown as text) -->
-    <section id="social" class="py-14 border-t border-white/5">
-      <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <p class="text-xs uppercase tracking-wider font-semibold text-pink-400">Kết nối</p>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Theo dõi Lam Hub</h2>
-        </div>
-        <p class="text-sm text-gray-400 max-w-md">Bấm vào từng thẻ để mở kênh chính thức ở tab mới, xem clip giới thiệu và thông báo cập nhật sớm nhất.</p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-4 sm:gap-5">
-        <!-- YouTube Promo Card -->
-        <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center justify-between gap-4 border border-red-500/20 hover:border-red-500/50 bg-gradient-to-br from-red-500/[0.08] via-transparent to-transparent transition group">
-          <div class="flex items-center gap-4 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/35 flex items-center justify-center shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-white text-base group-hover:text-red-300 transition">Kênh YouTube</h3>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/15 text-red-300 border border-red-500/25">Video</span>
+          <a
+            href="https://discord.gg/jqT45rdQE5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-card promo-card promo-dc"
+          >
+            <div class="promo-top">
+              <div class="promo-logo" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.07-.04 19.74 19.74 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6.02-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/>
+                </svg>
               </div>
-              <p class="mt-1 text-xs sm:text-sm text-gray-400 truncate">Hướng dẫn lấy key, review script &amp; bản cập nhật mới</p>
-            </div>
-          </div>
-          <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-500/15 text-red-200 text-xs font-semibold border border-red-500/30 group-hover:bg-red-500 group-hover:text-white transition">
-            Mở tab
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </span>
-        </a>
-
-        <!-- TikTok Promo Card -->
-        <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center justify-between gap-4 border border-cyan-500/20 hover:border-cyan-400/50 bg-gradient-to-br from-cyan-500/[0.08] via-pink-500/[0.05] to-transparent transition group">
-          <div class="flex items-center gap-4 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-pink-500/20 border border-cyan-400/35 flex items-center justify-center shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-white text-base group-hover:text-cyan-300 transition">Kênh TikTok</h3>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">Short</span>
+              <div>
+                <div class="promo-tag">Chat &amp; Hỗ trợ</div>
+                <h3>Server Discord</h3>
               </div>
-              <p class="mt-1 text-xs sm:text-sm text-gray-400 truncate">Clip ngắn, showcase tính năng &amp; tin nóng cộng đồng</p>
             </div>
-          </div>
-          <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-200 text-xs font-semibold border border-cyan-500/30 group-hover:bg-cyan-500 group-hover:text-slate-950 transition">
-            Mở tab
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <!-- FAQ Section (Expanded with 7 useful Q&As) -->
-    <section id="faq" class="py-14 border-t border-white/5">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-8">
-          <p class="text-xs uppercase tracking-wider font-semibold text-cyan-400">Giải đáp</p>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Câu hỏi thường gặp</h2>
-          <p class="mt-2 text-sm text-gray-400">Tổng hợp nhanh những thắc mắc hay gặp khi dùng script và lấy key.</p>
+            <p class="promo-desc">Giao lưu cộng đồng, nhận thông báo bản cập nhật sớm nhất và được hỗ trợ fix lỗi trực tiếp.</p>
+            <span class="promo-cta">
+              <span>Tham gia Discord</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
         </div>
 
-        <div id="faqList" class="space-y-3">
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
-              <span class="font-semibold text-white text-sm sm:text-base">Key lấy xong dùng được trong bao lâu?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-              Mỗi key thường có thời hạn 24 giờ kể từ thời điểm bạn nhận. Khi key hết hạn, chỉ cần quay lại mục <strong>Lấy Key</strong> để lấy key mới hoàn toàn miễn phí.
+        <div class="partner-wrap">
+          <div class="partner-label">✦ Bạn đồng hành ✦</div>
+          <a
+            href="https://datthangmeomeo1.github.io/devxcode/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-card partner-card"
+          >
+            <div class="partner-left">
+              <div class="partner-icon" aria-hidden="true">🤝</div>
+              <div>
+                <h3>DevX Code</h3>
+                <p>Đối tác đồng hành cùng Lam Hub — ghé thăm trang web để khám phá thêm công cụ và dự án hay.</p>
+              </div>
             </div>
-          </div>
-
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
-              <span class="font-semibold text-white text-sm sm:text-base">Lam Hub hỗ trợ những Executor nào trên PC và Mobile?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-              Script chạy tốt trên các executor phổ biến hiện nay hỗ trợ hàm <code>game:HttpGet</code> và <code>loadstring</code> (cả trên điện thoại Android/iOS lẫn máy tính Windows). Nếu executor báo lỗi hàm không hỗ trợ, bạn nên cập nhật lên bản executor mới nhất.
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
-              <span class="font-semibold text-white text-sm sm:text-base">Cách chạy script sau khi copy lệnh loadstring?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-              Bấm nút <strong>Copy Script</strong> ở đầu trang → mở Roblox và vào game → mở executor rồi dán đoạn mã vừa copy vào → bấm <strong>Execute / Chạy</strong> → nhập key đã lấy ở bước Get Key là giao diện hub sẽ hiện lên.
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
-              <span class="font-semibold text-white text-sm sm:text-base">Không vượt được link hoặc dán key báo không hợp lệ?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-              Bạn kiểm tra xem có copy thừa dấu cách ở đầu/cuối key không, hoặc thử đổi sang trình duyệt khác (tắt trình chặn quảng cáo tạm thời nếu trang xác minh bị lỗi). Nếu vẫn không được, chụp ảnh màn hình lỗi gửi vào kênh <strong class="text-gray-200">#hỗ-trợ</strong> trên Discord nhé.
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
-              <span class="font-semibold text-white text-sm sm:text-base">Execute rồi nhưng menu script không hiện ra thì sao?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-              Thường có 3 lý do: mạng tải chậm (chờ 5–10 giây), game vừa cập nhật làm lỗi script (xem kênh <strong>#thông-báo</strong> trên Discord để biết lịch fix), hoặc executor bị lỗi kết nối. Bạn thử vào lại server game và chạy lại một lần nữa.
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
-              <span class="font-semibold text-white text-sm sm:text-base">Dùng script có an toàn cho tài khoản không?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-              Bất kỳ script bên thứ ba nào trên Roblox cũng luôn có rủi ro bị phát hiện từ hệ thống game. Để an toàn nhất, bạn nên <strong>thử trước trên tài khoản phụ</strong> và tránh bật các tính năng tốc độ quá gắt ở server đông người.
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
-              <span class="font-semibold text-white text-sm sm:text-base">Làm thế nào để đăng ký tài trợ hoặc hợp tác với Lam Hub?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-              Bấm nút <strong class="text-gray-200">Đăng ký tài trợ</strong> ở mục Nhà tài trợ hoặc vào Discord nhắn trực tiếp cho admin để trao đổi quyền lợi và vị trí hiển thị.
-            </div>
-          </div>
+            <span class="btn btn-outline" style="padding: 10px 20px; font-size: 0.88rem;">
+              <span>Ghé thăm ngay</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-white/10 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-white">Lam Hub</span>
-        <span>•</span>
-        <span>Trang giới thiệu chính thức</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="#getkey" class="hover:text-white transition">Get Key</a>
-        <a href="#sponsors" class="hover:text-white transition">Tài trợ</a>
-        <a href="#faq" class="hover:text-white transition">Hỏi đáp</a>
-        <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer" class="hover:text-red-300 transition">YouTube</a>
-        <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">TikTok</a>
-        <a href="https://discord.gg/wpMm8KWey8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Discord</a>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-copy">© 2026 <strong style="color: var(--gold-200);">Lam Hub</strong> · Thiết kế Hoàng Kim · lamhubvn.mooo.com</div>
+      <div class="footer-links">
+        <a href="#home">Lên đầu trang</a>
+        <a href="#getkey">Get Key</a>
+        <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
   </footer>
 
-  <!-- Sponsor Contact Modal -->
-  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 shadow-2xl border border-white/15">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-bold text-white">Đăng ký tài trợ</h3>
-        <button id="closeInfoBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <p class="text-sm text-gray-300 leading-relaxed">
-        Bạn muốn đặt tên, logo hoặc banner nhà tài trợ trên trang chủ <strong>Lam Hub</strong>? Tham gia Discord và nhắn cho admin để trao đổi nhé!
-      </p>
-      <div class="mt-5 flex justify-end gap-2">
-        <a href="https://discord.gg/wpMm8KWey8" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white">
-          Mở Discord
-        </a>
-        <button id="okInfoBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-white/10 hover:bg-white/15 text-white">Đóng</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Music Player (with clear On/Off button & collapsible mini-player) -->
-  <div id="musicWidget" class="fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2">
-    <div id="ytPanel" class="hidden w-64 rounded-2xl overflow-hidden glass-card border border-indigo-500/35 shadow-2xl">
-      <div class="flex items-center justify-between px-3 py-2 bg-black/50 border-b border-white/10 gap-2">
-        <span id="trackCounter" class="text-xs font-semibold text-gray-200">Nhạc nền • 1/3</span>
-        <div class="flex items-center gap-2">
-          <button id="nextTrackBtn" type="button" class="text-[11px] font-medium text-indigo-300 hover:text-white px-1.5 py-0.5 rounded bg-white/5">Bài tiếp →</button>
-          <a id="ytExternalLink" href="https://www.youtube.com/watch?v=k5TK5qbu8cc" target="_blank" rel="noopener noreferrer" class="text-[11px] text-cyan-400 hover:underline">YT</a>
-          <button id="hidePanelBtn" type="button" class="text-[11px] text-gray-400 hover:text-white">Ẩn</button>
+  <!-- Corner Visible YouTube Mini-Player (Bottom-Left, manual play) -->
+  <div class="yt-player-wrap" id="ytPlayerWrap" aria-label="Trình phát nhạc nền YouTube">
+    <div class="yt-card" id="ytCard">
+      <div class="yt-card-head">
+        <span class="yt-head-title" id="ytHeadTitle">Nhạc nền · 1/2</span>
+        <div class="yt-head-actions">
+          <button type="button" class="yt-mini-btn" id="ytNextBtn">Bài tiếp →</button>
+          <a href="https://www.youtube.com/watch?v=AZPZx4bMQgU" target="_blank" rel="noopener noreferrer" class="yt-mini-link" id="ytExtLink" title="Mở trên YouTube">YT</a>
+          <button type="button" class="yt-mini-hide" id="ytHideBtn">Ẩn</button>
         </div>
       </div>
-      <div id="ytMount" class="w-full h-36 bg-black flex items-center justify-center text-xs text-gray-400">
-        Bấm "Bật nhạc" để tải trình phát
+      <div class="yt-frame-box" id="ytFrameBox">
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--gold-200); font-size:0.8rem; padding:12px; text-align:center;">
+          <span>Bấm <strong>Mở nhạc</strong> để phát video YouTube.</span>
+        </div>
+      </div>
+      <div class="yt-track-bar">
+        <span class="yt-track-name" id="ytTrackName">Có Công Mài Sắc (HaiYang Remix)</span>
+        <a id="ytBarOpen" href="https://www.youtube.com/watch?v=AZPZx4bMQgU" target="_blank" rel="noopener noreferrer" style="white-space:nowrap; font-size:0.69rem; color:var(--gold-300); text-decoration:none; font-weight:700;">Mở YT ↗</a>
       </div>
     </div>
 
-    <div class="flex items-center gap-1.5">
-      <button id="musicToggleBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full glass-card border border-indigo-500/40 text-xs sm:text-sm font-semibold text-white shadow-xl hover:border-cyan-400/70 transition active:scale-95">
-        <span id="musicDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
-        <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        <span id="musicLabel">Bật nhạc</span>
+    <div class="yt-dock">
+      <button type="button" class="yt-toggle-pill" id="ytToggleBtn">
+        <span class="yt-status-dot" aria-hidden="true"></span>
+        <span>♫</span>
+        <span id="ytToggleLabel">Mở nhạc</span>
       </button>
-      <button id="togglePanelBtn" type="button" class="hidden p-2.5 rounded-full glass-card border border-white/15 text-gray-300 hover:text-white shadow-xl transition" title="Mở/ẩn khung video" aria-label="Mở hoặc ẩn khung video">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      <button type="button" class="yt-expand-btn" id="ytExpandBtn" title="Ẩn / Hiện khung nhạc" aria-label="Ẩn hoặc hiện khung nhạc YouTube">
+        <svg id="ytChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
       </button>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-    <div class="px-4 py-2.5 rounded-xl bg-gray-900/95 border border-emerald-500/40 text-emerald-200 text-sm font-medium shadow-xl flex items-center gap-2">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-      <span id="toastMsg">Đã copy!</span>
+  <!-- Interactive Halo Control Pill & Drawer (Bottom-Right) -->
+  <button class="halo-fab" id="haloFab" type="button" aria-expanded="false" aria-controls="controlDrawer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2"></path>
+    </svg>
+    <span>Điều chỉnh hào quang</span>
+  </button>
+
+  <aside class="control-drawer" id="controlDrawer" aria-label="Bảng điều chỉnh vòng tròn vàng">
+    <div class="drawer-head">
+      <span>✦ Hào Quang Phật Tổ</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Đóng bảng">×</button>
     </div>
-  </div>
+
+    <div class="ctrl-row">
+      <label class="ctrl-label" for="tiltRange">
+        <span>Góc nghiêng 3D</span>
+        <strong id="tiltVal">58°</strong>
+      </label>
+      <input type="range" id="tiltRange" min="18" max="82" value="58" />
+    </div>
+
+    <div class="ctrl-row">
+      <label class="ctrl-label" for="speedRange">
+        <span>Tốc độ xoay</span>
+        <strong id="speedVal">1.0×</strong>
+      </label>
+      <input type="range" id="speedRange" min="2" max="30" value="10" />
+    </div>
+
+    <div class="ctrl-row">
+      <label class="ctrl-label" for="glowRange">
+        <span>Cường độ hào quang</span>
+        <strong id="glowVal">85%</strong>
+      </label>
+      <input type="range" id="glowRange" min="35" max="130" value="85" />
+    </div>
+
+    <div class="ctrl-toggle">
+      <span>Đi theo khi cuộn</span>
+      <button class="switch-btn on" id="followScrollBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt đi theo khi cuộn"></button>
+    </div>
+
+    <div class="ctrl-toggle">
+      <span>Chế độ Siêu Mượt (Lite)</span>
+      <button class="switch-btn" id="liteModeBtn" type="button" role="switch" aria-checked="false" aria-label="Bật tắt chế độ siêu mượt tiết kiệm pin"></button>
+    </div>
+
+    <button class="btn btn-gold" id="drawerBurstBtn" type="button" style="width: 100%; padding: 10px 14px; font-size: 0.86rem;">
+      ✦ Kích hoạt sóng hào quang
+    </button>
+  </aside>
 
   <script>
-    const GET_KEY_URL = 'https://lamhubgetkey.mooo.com/';
-    const SCRIPT_LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Lam-Script/OcenHubV3/refs/heads/main/LamHub"))()';
-    const YT_PLAYLIST = ['k5TK5qbu8cc', 'rIlHV5jnLOM', 'ieBaLEqX1ng'];
-    let currentTrackIdx = 0;
+    (function () {
+      // ===== CẤU HÌNH ĐƯỜNG DẪN CHÍNH (Dễ sửa 1 chỗ) =====
+      const RAW_SCRIPT = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Lam-Script/OcenHubV3/refs/heads/main/LamHub"))()';
+      const GETKEY_URL = 'https://lamhubgetkey.mooo.com/';
 
-    // Toast notification
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2200);
-    }
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 720;
 
-    // Safe clipboard copy
-    function copyText(text, successMsg) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
+      // Sync GetKey link
+      const getKeyOpenBtn = document.getElementById("getKeyOpenBtn");
+      if (getKeyOpenBtn) getKeyOpenBtn.href = GETKEY_URL;
+
+      // ---------- Toast & Clipboard ----------
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
       }
-    }
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+
+      async function copyText(text, successMsg) {
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch (_) {}
+
+        if (!ok) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {}
+        }
+
+        if (ok) {
+          showToast(successMsg);
+          triggerShockwave(1.1);
+        } else {
+          showToast("Không tự copy được, hãy sao chép thủ công nhé.");
+        }
+      }
+
+      const heroCopyBtn = document.getElementById("heroCopyBtn");
+      const copyScriptBtn = document.getElementById("copyScriptBtn");
+      const copyGetKeyBtn = document.getElementById("copyGetKeyBtn");
+      if (heroCopyBtn) heroCopyBtn.addEventListener("click", () => copyText(RAW_SCRIPT, "✦ Đã sao chép script Lam Hub!"));
+      if (copyScriptBtn) copyScriptBtn.addEventListener("click", () => copyText(RAW_SCRIPT, "✦ Đã sao chép script Lam Hub!"));
+      if (copyGetKeyBtn) copyGetKeyBtn.addEventListener("click", () => copyText(GETKEY_URL, "🔑 Đã sao chép link Get Key!"));
+
+      // Profile Popover (clicking cat avatar next to LAM HUB)
+      const profileToggle = document.getElementById("profileToggle");
+      const profilePopover = document.getElementById("profilePopover");
+      const profileClose = document.getElementById("profileClose");
+      if (profileToggle && profilePopover) {
+        profileToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = profilePopover.classList.toggle("open");
+          profileToggle.setAttribute("aria-expanded", String(open));
+        });
+        if (profileClose) {
+          profileClose.addEventListener("click", () => {
+            profilePopover.classList.remove("open");
+            profileToggle.setAttribute("aria-expanded", "false");
+          });
+        }
+        document.addEventListener("click", (e) => {
+          if (!profilePopover.classList.contains("open")) return;
+          if (!profilePopover.contains(e.target) && !profileToggle.contains(e.target)) {
+            profilePopover.classList.remove("open");
+            profileToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && profilePopover.classList.contains("open")) {
+            profilePopover.classList.remove("open");
+            profileToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // Mobile menu
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+        mobileMenu.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+        });
+      }
+
+      // Navbar active state on scroll
+      const navbar = document.getElementById("navbar");
+      const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navAnchors
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      function updateNavOnScroll() {
+        const y = window.scrollY || 0;
+        if (navbar) navbar.classList.toggle("scrolled", y > 24);
+        let activeIdx = 0;
+        sections.forEach((sec, idx) => {
+          if (sec.getBoundingClientRect().top <= window.innerHeight * 0.42) activeIdx = idx;
+        });
+        navAnchors.forEach((a, idx) => a.classList.toggle("active", idx === activeIdx));
+      }
+      window.addEventListener("scroll", updateNavOnScroll, { passive: true });
+      updateNavOnScroll();
+
+      // ---------- Visible YouTube Mini-Player (Manual play, no auto-start) ----------
+      const TRACKS = [
+        {
+          id: "AZPZx4bMQgU",
+          name: "Có Công Mài Sắc x Gái Tây Gốc Việt (HaiYang Remix)",
+          url: "https://www.youtube.com/watch?v=AZPZx4bMQgU",
+        },
+        {
+          id: "rIlHV5jnLOM",
+          name: "Chịu Cách Mình Nói Thua (Speed up)",
+          url: "https://www.youtube.com/watch?v=rIlHV5jnLOM",
+        },
+      ];
+
+      let trackIdx = 0;
+      let musicOn = false;
+      let cardOpen = false;
+
+      const ytPlayerWrap = document.getElementById("ytPlayerWrap");
+      const ytCard = document.getElementById("ytCard");
+      const ytHeadTitle = document.getElementById("ytHeadTitle");
+      const ytNextBtn = document.getElementById("ytNextBtn");
+      const ytExtLink = document.getElementById("ytExtLink");
+      const ytBarOpen = document.getElementById("ytBarOpen");
+      const ytHideBtn = document.getElementById("ytHideBtn");
+      const ytFrameBox = document.getElementById("ytFrameBox");
+      const ytTrackName = document.getElementById("ytTrackName");
+      const ytToggleBtn = document.getElementById("ytToggleBtn");
+      const ytToggleLabel = document.getElementById("ytToggleLabel");
+      const ytExpandBtn = document.getElementById("ytExpandBtn");
+      const ytChevron = document.getElementById("ytChevron");
+
+      function updateYtUI() {
+        const cur = TRACKS[trackIdx];
+        if (ytPlayerWrap) ytPlayerWrap.classList.toggle("playing", musicOn);
+        if (ytCard) ytCard.classList.toggle("open", cardOpen);
+        if (ytHeadTitle) ytHeadTitle.textContent = `Nhạc nền · ${trackIdx + 1}/${TRACKS.length}`;
+        if (ytTrackName) ytTrackName.textContent = cur.name;
+        if (ytExtLink) ytExtLink.href = cur.url;
+        if (ytBarOpen) ytBarOpen.href = cur.url;
+        if (ytChevron) ytChevron.style.transform = cardOpen ? "rotate(180deg)" : "rotate(0deg)";
+        if (ytToggleLabel) ytToggleLabel.textContent = musicOn ? "Tắt nhạc" : "Mở nhạc";
+      }
+
+      function mountYouTubeIframe(autoplay) {
+        if (!ytFrameBox) return;
+        const cur = TRACKS[trackIdx];
+        const params = new URLSearchParams({
+          autoplay: autoplay ? "1" : "0",
+          rel: "0",
+          playsinline: "1",
+          loop: "1",
+          playlist: cur.id,
+        });
+        if (window.location && /^https?:$/i.test(window.location.protocol)) {
+          params.set("origin", window.location.origin);
+        }
+        ytFrameBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${cur.id}?${params.toString()}" title="${cur.name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      }
+
+      function startMusic() {
+        musicOn = true;
+        cardOpen = true;
+        mountYouTubeIframe(true);
+        updateYtUI();
+      }
+
+      function stopMusic() {
+        musicOn = false;
+        cardOpen = false;
+        if (ytFrameBox) {
+          ytFrameBox.innerHTML = `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.8rem; padding:12px; text-align:center;">Đã tắt nhạc. Bấm “Mở nhạc” để phát lại.</div>`;
+        }
+        updateYtUI();
+      }
+
+      if (ytToggleBtn) {
+        ytToggleBtn.addEventListener("click", () => {
+          if (musicOn) stopMusic();
+          else startMusic();
+        });
+      }
+
+      if (ytExpandBtn) {
+        ytExpandBtn.addEventListener("click", () => {
+          cardOpen = !cardOpen;
+          if (cardOpen && !musicOn) {
+            mountYouTubeIframe(false);
+          }
+          updateYtUI();
+        });
+      }
+
+      if (ytHideBtn) {
+        ytHideBtn.addEventListener("click", () => {
+          cardOpen = false;
+          updateYtUI();
+        });
+      }
+
+      if (ytNextBtn) {
+        ytNextBtn.addEventListener("click", () => {
+          trackIdx = (trackIdx + 1) % TRACKS.length;
+          startMusic();
+          showToast("♪ Đã chuyển: " + TRACKS[trackIdx].name);
+        });
+      }
+
+      updateYtUI();
+
+      // ---------- Halo Control Drawer State ----------
+      const state = {
+        tiltDeg: 58,
+        speed: 1.0,
+        glow: 0.85,
+        followScroll: true,
+        liteMode: false,
+      };
+
       try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (_) {
-        showToast('Không thể copy tự động');
+        const saved = localStorage.getItem("lamhub_gold_halo_v2");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (typeof parsed.tiltDeg === "number") state.tiltDeg = parsed.tiltDeg;
+          if (typeof parsed.speed === "number") state.speed = parsed.speed;
+          if (typeof parsed.glow === "number") state.glow = parsed.glow;
+          if (typeof parsed.followScroll === "boolean") state.followScroll = parsed.followScroll;
+          if (typeof parsed.liteMode === "boolean") state.liteMode = parsed.liteMode;
+        }
+      } catch (_) {}
+
+      function persistState() {
+        try {
+          localStorage.setItem("lamhub_gold_halo_v2", JSON.stringify(state));
+        } catch (_) {}
       }
-      document.body.removeChild(ta);
-    }
 
-    // Copy buttons
-    document.getElementById('copyScriptBtn').addEventListener('click', () => {
-      copyText(SCRIPT_LOADSTRING, 'Đã copy lệnh loadstring!');
-    });
-    document.getElementById('copyKeyUrlBtn').addEventListener('click', () => {
-      copyText(GET_KEY_URL, 'Đã copy link Get Key!');
-    });
+      const haloFab = document.getElementById("haloFab");
+      const controlDrawer = document.getElementById("controlDrawer");
+      const drawerClose = document.getElementById("drawerClose");
+      const tiltRange = document.getElementById("tiltRange");
+      const speedRange = document.getElementById("speedRange");
+      const glowRange = document.getElementById("glowRange");
+      const tiltVal = document.getElementById("tiltVal");
+      const speedVal = document.getElementById("speedVal");
+      const glowVal = document.getElementById("glowVal");
+      const followScrollBtn = document.getElementById("followScrollBtn");
+      const liteModeBtn = document.getElementById("liteModeBtn");
 
-    // Mobile menu
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
+      function syncControls() {
+        if (tiltRange) tiltRange.value = String(state.tiltDeg);
+        if (speedRange) speedRange.value = String(Math.round(state.speed * 10));
+        if (glowRange) glowRange.value = String(Math.round(state.glow * 100));
+        if (tiltVal) tiltVal.textContent = `${state.tiltDeg}°`;
+        if (speedVal) speedVal.textContent = `${state.speed.toFixed(1)}×`;
+        if (glowVal) glowVal.textContent = `${Math.round(state.glow * 100)}%`;
+        if (followScrollBtn) {
+          followScrollBtn.classList.toggle("on", state.followScroll);
+          followScrollBtn.setAttribute("aria-checked", String(state.followScroll));
+        }
+        if (liteModeBtn) {
+          liteModeBtn.classList.toggle("on", state.liteMode);
+          liteModeBtn.setAttribute("aria-checked", String(state.liteMode));
+        }
+      }
+      syncControls();
 
-    // Sponsor modal
-    const infoModal = document.getElementById('infoModal');
-    function openSponsorModal() { infoModal.classList.remove('hidden'); }
-    function closeSponsorModal() { infoModal.classList.add('hidden'); }
-    document.getElementById('openSponsorBtn').addEventListener('click', openSponsorModal);
-    document.getElementById('emptySlotBtn').addEventListener('click', openSponsorModal);
-    document.getElementById('closeInfoBtn').addEventListener('click', closeSponsorModal);
-    document.getElementById('okInfoBtn').addEventListener('click', closeSponsorModal);
-    infoModal.addEventListener('click', (e) => {
-      if (e.target === infoModal) closeSponsorModal();
-    });
+      if (haloFab && controlDrawer) {
+        haloFab.addEventListener("click", () => {
+          const open = controlDrawer.classList.toggle("open");
+          haloFab.setAttribute("aria-expanded", String(open));
+          if (musicVolPop) musicVolPop.classList.remove("open");
+        });
+      }
+      if (drawerClose && controlDrawer && haloFab) {
+        drawerClose.addEventListener("click", () => {
+          controlDrawer.classList.remove("open");
+          haloFab.setAttribute("aria-expanded", "false");
+        });
+      }
+      if (tiltRange) {
+        tiltRange.addEventListener("input", () => {
+          state.tiltDeg = Number(tiltRange.value);
+          syncControls();
+          persistState();
+        });
+      }
+      if (speedRange) {
+        speedRange.addEventListener("input", () => {
+          state.speed = Number(speedRange.value) / 10;
+          syncControls();
+          persistState();
+        });
+      }
+      if (glowRange) {
+        glowRange.addEventListener("input", () => {
+          state.glow = Number(glowRange.value) / 100;
+          syncControls();
+          persistState();
+        });
+      }
+      if (followScrollBtn) {
+        followScrollBtn.addEventListener("click", () => {
+          state.followScroll = !state.followScroll;
+          syncControls();
+          persistState();
+          showToast(state.followScroll ? "Đã bật đi theo khi cuộn" : "Đã cố định vòng tròn");
+        });
+      }
+      if (liteModeBtn) {
+        liteModeBtn.addEventListener("click", () => {
+          state.liteMode = !state.liteMode;
+          syncControls();
+          persistState();
+          showToast(state.liteMode ? "⚡ Đã bật chế độ Siêu Mượt (Lite)" : "Đã bật đồ họa đầy đủ");
+        });
+      }
 
-    // FAQ accordion
-    document.querySelectorAll('.faq-toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const content = btn.nextElementSibling;
-        const icon = btn.querySelector('svg');
-        const isOpen = !content.classList.contains('hidden');
-        content.classList.toggle('hidden');
-        btn.setAttribute('aria-expanded', String(!isOpen));
-        if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      // ---------- ULTRA-FAST CACHED SPRITE GOLDEN HALO ENGINE ----------
+      // Zero ctx.shadowBlur inside the animation loop => 60 FPS on PC & Mobile!
+      const canvas = document.getElementById("haloCanvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = 1;
+      let baseRadius = 260;
+
+      // Offscreen cached sprites
+      let uprightSprite = null;
+      let discSprite = null;
+      let emberSprite = null;
+      let auraSprite = null;
+
+      const TRIGRAM_PATTERNS = [
+        [1, 1, 1],
+        [0, 1, 1],
+        [1, 0, 1],
+        [0, 0, 1],
+        [1, 1, 0],
+        [0, 1, 0],
+        [1, 0, 0],
+        [0, 0, 0],
+      ];
+
+      function makeSprite(size, drawFn) {
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const g = c.getContext("2d");
+        g.translate(size / 2, size / 2);
+        drawFn(g, size / 2);
+        return c;
+      }
+
+      function buildSprites() {
+        const r = Math.max(120, Math.min(340, baseRadius));
+        const pad = 42;
+        const S = Math.ceil((r * 1.24 + pad) * 2);
+
+        // 1. Soft radial aura sprite (drawn once!)
+        auraSprite = makeSprite(S, (g, half) => {
+          const gr = g.createRadialGradient(0, 0, r * 0.08, 0, 0, half * 0.96);
+          gr.addColorStop(0, "rgba(255, 224, 120, 0.30)");
+          gr.addColorStop(0.38, "rgba(245, 185, 33, 0.14)");
+          gr.addColorStop(0.72, "rgba(160, 100, 0, 0.05)");
+          gr.addColorStop(1, "rgba(0, 0, 0, 0)");
+          g.fillStyle = gr;
+          g.fillRect(-half, -half, half * 2, half * 2);
+        });
+
+        // 2. Upright Buddha Halo sprite
+        uprightSprite = makeSprite(S, (g) => {
+          g.strokeStyle = "rgba(255, 214, 96, 0.30)";
+          g.lineWidth = 1.6;
+          g.setLineDash([7, 11]);
+          g.beginPath();
+          g.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+          g.stroke();
+
+          g.setLineDash([]);
+          g.strokeStyle = "rgba(255, 220, 110, 0.34)";
+          g.lineWidth = 2.2;
+          g.beginPath();
+          g.arc(0, 0, r * 0.74, 0, Math.PI * 2);
+          g.stroke();
+
+          // Tick marks
+          g.strokeStyle = "rgba(255, 232, 150, 0.28)";
+          g.lineWidth = 1.3;
+          for (let i = 0; i < 48; i++) {
+            const theta = (i / 48) * Math.PI * 2;
+            const major = i % 6 === 0;
+            const iR = r * 0.79 - (major ? 10 : 5);
+            const oR = r * 0.79 + (major ? 4 : 2);
+            g.beginPath();
+            g.moveTo(Math.cos(theta) * iR, Math.sin(theta) * iR);
+            g.lineTo(Math.cos(theta) * oR, Math.sin(theta) * oR);
+            g.stroke();
+          }
+        });
+
+        // 3. Main 3D Bagua Golden Disc sprite (baked glow via layered strokes — zero runtime shadowBlur!)
+        discSprite = makeSprite(S, (g) => {
+          const glowRing = (rad, lw, a, dash = []) => {
+            g.save();
+            g.setLineDash(dash);
+            g.beginPath();
+            g.arc(0, 0, rad, 0, Math.PI * 2);
+            // Wide soft outer halo stroke
+            g.strokeStyle = `rgba(245, 185, 33, ${a * 0.28})`;
+            g.lineWidth = lw + 8;
+            g.stroke();
+            // Crisp bright inner core stroke
+            g.strokeStyle = `rgba(255, 224, 120, ${a})`;
+            g.lineWidth = lw;
+            g.stroke();
+            g.restore();
+          };
+
+          glowRing(r * 1.16, 2.3, 0.72);
+          glowRing(r * 1.09, 1.3, 0.45, [14, 9]);
+          glowRing(r * 0.94, 2.8, 0.86);
+          glowRing(r * 0.64, 1.9, 0.72, [4, 7]);
+          glowRing(r * 0.44, 1.5, 0.58);
+
+          // Outer compass ticks
+          g.strokeStyle = "rgba(255, 232, 150, 0.62)";
+          g.lineWidth = 1.4;
+          for (let i = 0; i < 72; i++) {
+            const theta = (i / 72) * Math.PI * 2;
+            const major = i % 6 === 0;
+            const iR = r * 1.02 - (major ? 14 : 7);
+            const oR = r * 1.02 + (major ? 5 : 2);
+            g.beginPath();
+            g.moveTo(Math.cos(theta) * iR, Math.sin(theta) * iR);
+            g.lineTo(Math.cos(theta) * oR, Math.sin(theta) * oR);
+            g.stroke();
+          }
+
+          // 8 Trigrams (Bát Quái)
+          g.lineCap = "round";
+          for (let i = 0; i < 8; i++) {
+            const theta = (i * Math.PI) / 4;
+            const pattern = TRIGRAM_PATTERNS[i];
+            g.save();
+            g.rotate(theta);
+            for (let bar = 0; bar < 3; bar++) {
+              const br = r * 0.71 + bar * 9;
+              const hw = 14;
+              g.strokeStyle = "rgba(255, 226, 128, 0.9)";
+              g.lineWidth = 2.6;
+              g.beginPath();
+              if (pattern[bar] === 1) {
+                g.moveTo(-hw, -br);
+                g.lineTo(hw, -br);
+              } else {
+                g.moveTo(-hw, -br);
+                g.lineTo(-4, -br);
+                g.moveTo(4, -br);
+                g.lineTo(hw, -br);
+              }
+              g.stroke();
+            }
+            g.restore();
+          }
+
+          // 16 Lotus Petals
+          g.strokeStyle = "rgba(255, 214, 96, 0.65)";
+          g.lineWidth = 1.3;
+          for (let i = 0; i < 16; i++) {
+            g.save();
+            g.rotate((i / 16) * Math.PI * 2);
+            g.beginPath();
+            g.moveTo(0, -r * 0.46);
+            g.quadraticCurveTo(r * 0.09, -r * 0.54, 0, -r * 0.61);
+            g.quadraticCurveTo(-r * 0.09, -r * 0.54, 0, -r * 0.46);
+            g.stroke();
+            g.restore();
+          }
+
+          // 8 Orbital Nodes
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            const ox = Math.cos(a) * r * 1.16;
+            const oy = Math.sin(a) * r * 1.16;
+            const dotR = i % 2 === 0 ? 5.2 : 3.4;
+            const dg = g.createRadialGradient(ox, oy, 0, ox, oy, dotR * 3);
+            dg.addColorStop(0, "rgba(255, 248, 210, 1)");
+            dg.addColorStop(0.45, "rgba(255, 208, 89, 0.7)");
+            dg.addColorStop(1, "rgba(255, 190, 40, 0)");
+            g.fillStyle = dg;
+            g.beginPath();
+            g.arc(ox, oy, dotR * 3, 0, Math.PI * 2);
+            g.fill();
+          }
+        });
+
+        // 4. Cached Golden Ember Sprite
+        emberSprite = makeSprite(24, (g) => {
+          const eg = g.createRadialGradient(0, 0, 0, 0, 0, 12);
+          eg.addColorStop(0, "rgba(255, 248, 210, 0.98)");
+          eg.addColorStop(0.35, "rgba(255, 208, 89, 0.6)");
+          eg.addColorStop(1, "rgba(245, 185, 33, 0)");
+          g.fillStyle = eg;
+          g.beginPath();
+          g.arc(0, 0, 12, 0, Math.PI * 2);
+          g.fill();
+        });
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        // Cap DPR so mobile & laptops stay super cool and smooth
+        dpr = Math.min(window.devicePixelRatio || 1, width < 720 ? 1 : 1.5);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        baseRadius = Math.min(width, height) * (width < 640 ? 0.42 : 0.35);
+        buildSprites();
+      }
+      resizeCanvas();
+
+      let resizeTimeout = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(resizeCanvas, 120);
       });
-    });
 
-    // Music player (clean On/Off button — mounts YouTube iframe only when turned ON, stops completely when turned OFF)
-    let musicOn = false;
-    const ytPanel = document.getElementById('ytPanel');
-    const ytMount = document.getElementById('ytMount');
-    const musicDot = document.getElementById('musicDot');
-    const musicLabel = document.getElementById('musicLabel');
-    const musicToggleBtn = document.getElementById('musicToggleBtn');
-    const togglePanelBtn = document.getElementById('togglePanelBtn');
-    const hidePanelBtn = document.getElementById('hidePanelBtn');
+      // Lightweight particles
+      const PARTICLE_COUNT = isMobile ? 22 : 38;
+      const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+        angle: Math.random() * Math.PI * 2,
+        radiusFactor: 0.44 + Math.random() * 1.12,
+        speed: (0.002 + Math.random() * 0.0045) * (Math.random() < 0.5 ? 1 : -1),
+        size: 10 + Math.random() * 12,
+        alpha: 0.35 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2,
+      }));
 
-    const trackCounter = document.getElementById('trackCounter');
-    const ytExternalLink = document.getElementById('ytExternalLink');
-    const nextTrackBtn = document.getElementById('nextTrackBtn');
-
-    function loadTrack(idx) {
-      currentTrackIdx = (idx + YT_PLAYLIST.length) % YT_PLAYLIST.length;
-      const vid = YT_PLAYLIST[currentTrackIdx];
-      const ordered = [...YT_PLAYLIST.slice(currentTrackIdx), ...YT_PLAYLIST.slice(0, currentTrackIdx)];
-      const playlistParam = ordered.join(',');
-      trackCounter.textContent = `Nhạc nền • ${currentTrackIdx + 1}/${YT_PLAYLIST.length}`;
-      ytExternalLink.setAttribute('href', `https://www.youtube.com/watch?v=${vid}`);
-      ytMount.innerHTML = `<iframe class="w-full h-full border-0" src="https://www.youtube.com/embed/${vid}?autoplay=1&loop=1&playlist=${playlistParam}&rel=0&playsinline=1" title="Nhạc nền Lam Hub" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    }
-
-    function setMusicState(on) {
-      musicOn = on;
-      if (on) {
-        loadTrack(currentTrackIdx);
-        ytPanel.classList.remove('hidden');
-        togglePanelBtn.classList.remove('hidden');
-        musicDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        musicLabel.textContent = 'Tắt nhạc';
-      } else {
-        ytMount.innerHTML = 'Nhạc đã tắt';
-        ytPanel.classList.add('hidden');
-        togglePanelBtn.classList.add('hidden');
-        musicDot.className = 'w-2 h-2 rounded-full bg-gray-400';
-        musicLabel.textContent = 'Bật nhạc';
+      // Shockwaves
+      const shockwaves = [];
+      function triggerShockwave(strength = 1) {
+        if (shockwaves.length > 3) shockwaves.shift();
+        shockwaves.push({ r: 0.14, alpha: Math.min(0.95 * strength, 1), speed: 0.024 });
       }
-    }
+      const heroBurstBtn = document.getElementById("heroBurstBtn");
+      const drawerBurstBtn = document.getElementById("drawerBurstBtn");
+      if (heroBurstBtn) heroBurstBtn.addEventListener("click", () => {
+        triggerShockwave(1.2);
+        showToast("✦ Hào quang đang tỏa sáng!");
+      });
+      if (drawerBurstBtn) drawerBurstBtn.addEventListener("click", () => {
+        triggerShockwave(1.2);
+        showToast("✦ Đã phát sóng hào quang!");
+      });
 
-    musicToggleBtn.addEventListener('click', () => {
-      setMusicState(!musicOn);
-    });
-    nextTrackBtn.addEventListener('click', () => {
-      if (!musicOn) {
-        setMusicState(true);
-      } else {
-        loadTrack(currentTrackIdx + 1);
+      // Scroll & pointer physics
+      let targetScroll = window.scrollY || 0;
+      let smoothScroll = targetScroll;
+      let scrollVelocity = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+      let smoothPointerX = 0;
+      let smoothPointerY = 0;
+      let rot = 0;
+
+      window.addEventListener("scroll", () => {
+        targetScroll = window.scrollY || 0;
+      }, { passive: true });
+
+      if (!isMobile) {
+        window.addEventListener("pointermove", (e) => {
+          pointerX = (e.clientX / Math.max(width, 1) - 0.5) * 2;
+          pointerY = (e.clientY / Math.max(height, 1) - 0.5) * 2;
+        }, { passive: true });
       }
-    });
-    togglePanelBtn.addEventListener('click', () => {
-      ytPanel.classList.toggle('hidden');
-    });
-    hidePanelBtn.addEventListener('click', () => {
-      ytPanel.classList.add('hidden');
-    });
 
-    lucide.createIcons();
+      let rafId = null;
+      let lastTime = performance.now();
+
+      function render(now) {
+        if (document.hidden) {
+          lastTime = now;
+          rafId = requestAnimationFrame(render);
+          return;
+        }
+
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        const prevSmooth = smoothScroll;
+        smoothScroll += (targetScroll - smoothScroll) * 0.1;
+        scrollVelocity = (smoothScroll - prevSmooth) / Math.max(dt, 0.008);
+        smoothPointerX += (pointerX - smoothPointerX) * 0.06;
+        smoothPointerY += (pointerY - smoothPointerY) * 0.06;
+
+        const maxScroll = Math.max(document.documentElement.scrollHeight - height, 1);
+        const scrollRatio = Math.min(Math.max(smoothScroll / maxScroll, 0), 1);
+
+        const speedBoost = state.liteMode ? 0 : Math.min(Math.abs(scrollVelocity) * 0.0014, 1.8);
+        rot += dt * (0.28 * state.speed + speedBoost);
+
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5 + (state.liteMode ? 0 : smoothPointerX * 14);
+        const cy = state.followScroll
+          ? height * 0.47 + (state.liteMode ? 0 : smoothPointerY * 10 + Math.sin(now * 0.0011) * 6)
+          : height * 0.47 - smoothScroll;
+
+        // 1. Cached Aura
+        if (auraSprite) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(state.glow, 1);
+          const aw = auraSprite.width * (state.liteMode ? 0.92 : 1.08);
+          ctx.drawImage(auraSprite, cx - aw / 2, cy - aw / 2, aw, aw);
+          ctx.restore();
+        }
+
+        // 2. Upright Buddha Halo Sprite
+        ctx.save();
+        ctx.translate(cx, cy);
+        const breathe = state.liteMode ? 1 : 1 + Math.sin(now * 0.0018) * 0.02 + scrollRatio * 0.06;
+        ctx.scale(breathe, breathe);
+
+        if (uprightSprite) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.82 * state.glow, 1);
+          ctx.rotate(-rot * 0.35);
+          ctx.drawImage(uprightSprite, -uprightSprite.width / 2, -uprightSprite.height / 2);
+          ctx.restore();
+        }
+
+        // 3. Tilted 3D Celestial Bagua Disc Sprite
+        const tiltRad = (state.tiltDeg * Math.PI) / 180;
+        const squashY = Math.max(0.24, Math.cos(tiltRad) * 0.88 + Math.sin(scrollRatio * Math.PI) * 0.12);
+
+        if (discSprite) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.95 * state.glow, 1);
+          ctx.rotate(smoothPointerX * 0.04 + Math.sin(scrollRatio * Math.PI * 2) * 0.04);
+          ctx.scale(1, squashY);
+          ctx.rotate(rot * 0.58);
+          ctx.drawImage(discSprite, -discSprite.width / 2, -discSprite.height / 2);
+          ctx.restore();
+        }
+
+        // 4. Expanding Shockwaves (no shadowBlur!)
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += sw.speed;
+          sw.alpha -= 0.022;
+          if (sw.alpha <= 0) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, baseRadius * sw.r * 1.9, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 232, 145, ${sw.alpha})`;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+
+        // 5. Cached Ember Particles (skipped in Lite mode for ultra battery savings)
+        if (!state.liteMode && emberSprite) {
+          const pLimit = particles.length;
+          for (let i = 0; i < pLimit; i++) {
+            const p = particles[i];
+            p.angle += p.speed * (state.speed + speedBoost * 0.45);
+            const pr = baseRadius * p.radiusFactor;
+            const px = Math.cos(p.angle) * pr;
+            const py = Math.sin(p.angle) * pr * 0.56 + Math.sin(now * 0.001 + p.phase) * 14;
+            ctx.globalAlpha = Math.min(p.alpha * state.glow, 0.95);
+            ctx.drawImage(emberSprite, px - p.size / 2, py - p.size / 2, p.size, p.size);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.restore();
+        rafId = requestAnimationFrame(render);
+      }
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(render);
+    })();
   </script>
 </body>
 </html>
