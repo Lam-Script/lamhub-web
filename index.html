@@ -1,1 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lam Hub — Script Roblox &amp; Get Key</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            bg: '#090D16',
+            card: '#111827',
+            border: '#1F2937',
+            accent: '#6366F1',
+            cyan: '#22D3EE'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090D16;
+      color: #F3F4F6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-orb {
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 70%);
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
+  <!-- Background effects -->
+  <div class="fixed inset-0 grid-bg pointer-events-none -z-20"></div>
+  <div class="fixed -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[520px] glow-orb rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-card border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <i data-lucide="terminal" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white js-hub-name">Lam Hub</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#features" class="hover:text-white transition-colors">Tính năng</a>
+        <a href="#getkey" class="hover:text-white transition-colors">Lấy Key</a>
+        <a href="#sponsors" class="hover:text-white transition-colors">Nhà tài trợ</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="openCustomBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-cyan-400"></i>
+          <span class="hidden sm:inline">Tùy chỉnh mẫu</span>
+        </button>
+        <a href="#getkey" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/25 transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          Lấy Key
+        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10" aria-label="Mở menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0D1320]/95 px-4 py-3 space-y-2 text-sm">
+      <a href="#features" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">Tính năng</a>
+      <a href="#getkey" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">Lấy Key</a>
+      <a href="#sponsors" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">Nhà tài trợ</a>
+      <a href="#faq" class="block py-2 text-gray-300 hover:text-white mobile-nav-link">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- Hero Section -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Trạng thái: Hoạt động ổn định • PC &amp; Mobile</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+        Trải nghiệm <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent js-hub-name">Lam Hub</span><br class="hidden sm:block" />
+        Nhanh, Mượt &amp; Dễ Dùng
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed js-hub-desc">
+        Hub script được tối ưu cho cả máy tính và điện thoại. Lấy key nhanh qua miền riêng, cập nhật bản vá liên tục và hỗ trợ trực tiếp trên Discord.
+      </p>
+
+      <!-- Action buttons -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a id="heroGetKeyBtn" href="https://lamhubgetkey.mooo.com/" target="_blank" rel="noopener noreferrer" class="js-getkey-href inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white shadow-xl shadow-indigo-500/25 transition active:scale-95">
+          <i data-lucide="key-round" class="w-5 h-5"></i>
+          Lấy Key Ngay
+        </a>
+        <a id="heroDiscordBtn" href="https://discord.gg/wpMm8KWey8" target="_blank" rel="noopener noreferrer" class="js-discord-href inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold bg-white/5 hover:bg-white/10 text-gray-100 border border-white/10 transition active:scale-95">
+          <i data-lucide="message-square" class="w-5 h-5 text-indigo-400"></i>
+          Vào Discord
+        </a>
+      </div>
+
+      <!-- Loadstring Copy Box -->
+      <div class="mt-10 max-w-2xl mx-auto glass-card rounded-2xl p-2 sm:p-2.5 flex items-center gap-2 text-left shadow-2xl shadow-black/40">
+        <div class="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 text-cyan-400 shrink-0">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+        </div>
+        <code id="loadstringCode" class="flex-1 text-xs sm:text-sm font-mono text-gray-200 truncate px-2 sm:px-1 select-all">
+          loadstring(game:HttpGet("https://raw.githubusercontent.com/Lam-Script/OcenHub/refs/heads/main/LamRoblox"))()
+        </code>
+        <button id="copyScriptBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30 text-xs sm:text-sm font-semibold transition">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Script</span>
+        </button>
+      </div>
+
+      <!-- Quick highlights -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div class="glass-card rounded-xl p-4 text-left">
+          <p class="text-xs text-gray-400">Nền tảng</p>
+          <p class="mt-1 font-bold text-white text-sm sm:text-base">PC &amp; Mobile</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-left">
+          <p class="text-xs text-gray-400">Cách dùng</p>
+          <p class="mt-1 font-bold text-white text-sm sm:text-base">Get Key Miễn Phí</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-left">
+          <p class="text-xs text-gray-400">Bảo trì</p>
+          <p class="mt-1 font-bold text-white text-sm sm:text-base">Cập nhật liên tục</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-left">
+          <p class="text-xs text-gray-400">Hỗ trợ</p>
+          <p class="mt-1 font-bold text-white text-sm sm:text-base">Discord Community</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-14 border-t border-white/5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-wider font-semibold text-cyan-400">Tính năng</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Điểm nổi bật của script</h2>
+        </div>
+        <p class="text-sm text-gray-400 max-w-md">
+          Bạn có thể thay các ô này bằng danh sách tính năng thật của game/script mình đang làm.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-300 mb-4">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-white text-base">Auto Farm mượt mà</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Thiết kế tối ưu vòng lặp giúp chạy ổn định, hạn chế giật lag khi treo máy lâu.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-300 mb-4">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-white text-base">Tương thích PC &amp; Mobile</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Giao diện tự co giãn gọn gàng, bấm dễ trên cả màn hình điện thoại lẫn máy tính.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-white text-base">Kiểm tra Key an toàn</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Kết nối trực tiếp với miền getkey riêng của bạn, tự động lưu key trong phiên chạy.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-300 mb-4">
+            <i data-lucide="gauge" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-white text-base">Chế độ tối ưu FPS</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Giảm hiệu ứng thừa giúp máy yếu vẫn chạy ổn định và ít nóng pin hơn.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300 mb-4">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-white text-base">Cập nhật &amp; Fix lỗi nhanh</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Mỗi khi game ra bản mới đều có thông báo changelog rõ ràng trên Discord.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/25 flex items-center justify-center text-pink-300 mb-4">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-white text-base">UI gọn nhẹ, dễ tìm</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Chia tab khoa học theo từng chức năng, không rối mắt cho người mới dùng.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Key Section -->
+    <section id="getkey" class="py-14 border-t border-white/5">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-semibold text-indigo-400">Hệ thống Key</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Cách lấy Key trong 3 bước</h2>
+            <p class="mt-3 text-sm sm:text-base text-gray-400">
+              Quy trình đơn giản để người dùng mới làm quen ngay mà không cần hỏi nhiều trong Discord.
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <div class="flex gap-3.5 items-start">
+                <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</div>
+                <div>
+                  <h3 class="font-semibold text-white text-sm">Mở trang Get Key</h3>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Bấm nút lấy key bên dưới để chuyển sang miền getkey chính thức.</p>
+                </div>
+              </div>
+              <div class="flex gap-3.5 items-start">
+                <div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</div>
+                <div>
+                  <h3 class="font-semibold text-white text-sm">Hoàn thành bước xác minh</h3>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Làm theo hướng dẫn trên trang web (vượt checkpoint nếu có).</p>
+                </div>
+              </div>
+              <div class="flex gap-3.5 items-start">
+                <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</div>
+                <div>
+                  <h3 class="font-semibold text-white text-sm">Copy Key &amp; chạy Script</h3>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Dán key vào khung xác thực trong executor và bắt đầu sử dụng.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#0B101C] border border-white/10 rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-gray-400">Miền Get Key của bạn</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Sẵn sàng
+              </span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm text-cyan-300 break-all js-getkey-url">
+              https://lamhubgetkey.mooo.com/
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <button id="copyKeyUrlBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold transition">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                Copy Link Get Key
+              </button>
+              <a id="previewKeyModalBtn" href="https://lamhubgetkey.mooo.com/" target="_blank" rel="noopener noreferrer" class="js-getkey-href inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 text-sm font-semibold transition">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                Mở trang Get Key
+              </a>
+            </div>
+
+            <p class="text-xs text-gray-500 text-center">
+              Gặp lỗi khi lấy key? Nhắn ngay trong kênh <strong class="text-gray-300">#hỗ-trợ</strong> trên Discord Lam Hub.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors Section -->
+    <section id="sponsors" class="py-14 border-t border-white/5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-wider font-semibold text-amber-400">Đồng hành</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Nhà tài trợ &amp; Đối tác</h2>
+        </div>
+        <button id="openSponsorBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/30 transition w-fit">
+          <i data-lucide="handshake" class="w-4 h-4"></i>
+          Đăng ký tài trợ
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 font-bold">
+              A1
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+              Nhà tài trợ Vàng
+            </span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white">Tên Nhà Tài Trợ #1</h3>
+            <p class="mt-1 text-xs sm:text-sm text-gray-400">Mô tả ngắn: shop acc, hosting, server cộng đồng hoặc kênh YouTube đồng hành.</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-bold">
+              P2
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+              Đối tác
+            </span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white">Tên Đối Tác #2</h3>
+            <p class="mt-1 text-xs sm:text-sm text-gray-400">Vị trí dành cho bên hợp tác chéo hoặc hỗ trợ duy trì server Discord.</p>
+          </div>
+        </div>
+
+        <button id="emptySlotBtn" type="button" class="text-left rounded-2xl p-6 border border-dashed border-white/20 hover:border-amber-400/60 bg-white/[0.02] hover:bg-amber-500/[0.04] transition flex flex-col items-center justify-center text-center gap-2 min-h-[168px]">
+          <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-300">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </div>
+          <p class="font-semibold text-white text-sm">Vị trí đang trống</p>
+          <p class="text-xs text-gray-400 max-w-[200px]">Bấm vào đây để xem thông tin liên hệ đặt banner tài trợ.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-14 border-t border-white/5">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <p class="text-xs uppercase tracking-wider font-semibold text-cyan-400">Giải đáp</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Câu hỏi thường gặp</h2>
+        </div>
+
+        <div id="faqList" class="space-y-3">
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="font-semibold text-white text-sm sm:text-base">Key lấy xong dùng được trong bao lâu?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
+              Thông thường mỗi key sẽ có thời hạn 24 giờ kể từ lúc nhận. Khi hết hạn bạn chỉ cần vào lại trang getkey để lấy key mới miễn phí. (Bạn có thể sửa lại số giờ theo cấu hình thật của mình.)
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="font-semibold text-white text-sm sm:text-base">Không vượt được link hoặc báo lỗi key thì làm sao?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
+              Bạn chụp màn hình lỗi rồi gửi vào kênh <strong class="text-gray-200">#hỗ-trợ</strong> trên Discord để được kiểm tra và cấp lại hướng dẫn nhanh nhất.
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="font-semibold text-white text-sm sm:text-base">Làm thế nào để đăng ký làm nhà tài trợ?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed">
+              Chỉ cần bấm nút <strong class="text-gray-200">Đăng ký tài trợ</strong> ở mục Nhà tài trợ hoặc nhắn trực tiếp cho admin qua Discord để trao đổi vị trí hiển thị.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white js-hub-name">Lam Hub</span>
+        <span>•</span>
+        <span>Trang giới thiệu chính thức &amp; Get Key</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#getkey" class="hover:text-white transition">Get Key</a>
+        <a href="#sponsors" class="hover:text-white transition">Tài trợ</a>
+        <a id="footerDiscordBtn" href="https://discord.gg/wpMm8KWey8" target="_blank" rel="noopener noreferrer" class="js-discord-href hover:text-white transition">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Customizer Modal -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">Tùy chỉnh mẫu nhanh</h3>
+        <button id="closeCustomBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-gray-400 mb-4">Thay thông tin bên dưới để xem trước web với tên và link thật của bạn.</p>
+
+      <form id="customForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1" for="inputHubName">Tên Hub / Script</label>
+          <input id="inputHubName" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1" for="inputHubDesc">Mô tả ngắn</label>
+          <textarea id="inputHubDesc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1" for="inputGetKeyUrl">Link miền Get Key</label>
+          <input id="inputGetKeyUrl" type="url" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1" for="inputScriptUrl">Link Raw Script</label>
+          <input id="inputScriptUrl" type="url" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1" for="inputDiscordUrl">Link Discord</label>
+          <input id="inputDiscordUrl" type="url" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="cancelCustomBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-white/5 hover:bg-white/10 text-gray-200">Hủy</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white">Áp dụng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info Modal (Preview Get Key & Sponsor contact) -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="infoModalTitle" class="text-lg font-bold text-white">Thông báo</h3>
+        <button id="closeInfoBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="infoModalBody" class="text-sm text-gray-300 leading-relaxed space-y-3"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="infoCopyBtn" type="button" class="hidden px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white">Copy link</button>
+        <button id="okInfoBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-white/10 hover:bg-white/15 text-white">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-gray-900/95 border border-emerald-500/40 text-emerald-200 text-sm font-medium shadow-xl flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toastMsg">Đã copy!</span>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      hubName: 'Lam Hub',
+      hubDesc: 'Hub script được tối ưu cho cả máy tính và điện thoại. Lấy key nhanh qua miền riêng, cập nhật bản vá liên tục và hỗ trợ trực tiếp trên Discord.',
+      getKeyUrl: 'https://lamhubgetkey.mooo.com/',
+      scriptUrl: 'https://raw.githubusercontent.com/Lam-Script/OcenHub/refs/heads/main/LamRoblox',
+      discordUrl: 'https://discord.gg/wpMm8KWey8',
+      activeInfoCopy: ''
+    };
+
+    try {
+      const saved = localStorage.getItem('lamhub_site_state_v1');
+      if (saved) Object.assign(state, JSON.parse(saved));
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('lamhub_site_state_v1', JSON.stringify({
+          hubName: state.hubName,
+          hubDesc: state.hubDesc,
+          getKeyUrl: state.getKeyUrl,
+          scriptUrl: state.scriptUrl,
+          discordUrl: state.discordUrl
+        }));
+      } catch (_) {}
+    }
+
+    function renderState() {
+      document.querySelectorAll('.js-hub-name').forEach(el => {
+        el.textContent = state.hubName;
+      });
+      document.querySelectorAll('.js-hub-desc').forEach(el => {
+        el.textContent = state.hubDesc;
+      });
+      document.querySelectorAll('.js-getkey-url').forEach(el => {
+        el.textContent = state.getKeyUrl;
+      });
+      document.querySelectorAll('.js-getkey-href').forEach(el => {
+        el.setAttribute('href', state.getKeyUrl);
+      });
+      document.querySelectorAll('.js-discord-href').forEach(el => {
+        el.setAttribute('href', state.discordUrl);
+      });
+      const ls = `loadstring(game:HttpGet("${state.scriptUrl}"))()`;
+      document.getElementById('loadstringCode').textContent = ls;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (_) {
+        showToast('Không thể copy tự động');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openInfoModal(title, htmlContent, copyValue = '') {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').innerHTML = htmlContent;
+      state.activeInfoCopy = copyValue;
+      const copyBtn = document.getElementById('infoCopyBtn');
+      if (copyValue) {
+        copyBtn.classList.remove('hidden');
+      } else {
+        copyBtn.classList.add('hidden');
+      }
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Copy buttons
+    document.getElementById('copyScriptBtn').addEventListener('click', () => {
+      const code = document.getElementById('loadstringCode').textContent.trim();
+      copyText(code, 'Đã copy lệnh loadstring!');
+    });
+
+    document.getElementById('copyKeyUrlBtn').addEventListener('click', () => {
+      copyText(state.getKeyUrl, 'Đã copy link Get Key!');
+    });
+
+    // Sponsor buttons
+    function showSponsorModal() {
+      openInfoModal(
+        'Đăng ký tài trợ',
+        `<p>Bạn muốn đặt logo hoặc banner nhà tài trợ trên trang chủ <strong>${state.hubName}</strong>? Liên hệ admin qua Discord để trao đổi gói hiển thị:</p>
+         <div class="p-3 rounded-xl bg-black/40 border border-white/10 font-mono text-xs text-amber-300 break-all">${state.discordUrl}</div>`,
+        state.discordUrl
+      );
+    }
+    document.getElementById('openSponsorBtn').addEventListener('click', showSponsorModal);
+    document.getElementById('emptySlotBtn').addEventListener('click', showSponsorModal);
+
+    // Info modal close/copy
+    document.getElementById('closeInfoBtn').addEventListener('click', closeInfoModal);
+    document.getElementById('okInfoBtn').addEventListener('click', closeInfoModal);
+    document.getElementById('infoCopyBtn').addEventListener('click', () => {
+      if (state.activeInfoCopy) copyText(state.activeInfoCopy, 'Đã copy đường dẫn!');
+    });
+    document.getElementById('infoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'infoModal') closeInfoModal();
+    });
+
+    // Customizer modal
+    const customModal = document.getElementById('customModal');
+    document.getElementById('openCustomBtn').addEventListener('click', () => {
+      document.getElementById('inputHubName').value = state.hubName;
+      document.getElementById('inputHubDesc').value = state.hubDesc;
+      document.getElementById('inputGetKeyUrl').value = state.getKeyUrl;
+      document.getElementById('inputScriptUrl').value = state.scriptUrl;
+      document.getElementById('inputDiscordUrl').value = state.discordUrl;
+      customModal.classList.remove('hidden');
+    });
+    function closeCustomModal() {
+      customModal.classList.add('hidden');
+    }
+    document.getElementById('closeCustomBtn').addEventListener('click', closeCustomModal);
+    document.getElementById('cancelCustomBtn').addEventListener('click', closeCustomModal);
+    customModal.addEventListener('click', (e) => {
+      if (e.target.id === 'customModal') closeCustomModal();
+    });
+
+    document.getElementById('customForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.hubName = document.getElementById('inputHubName').value.trim() || 'Lam Hub';
+      state.hubDesc = document.getElementById('inputHubDesc').value.trim() || state.hubDesc;
+      state.getKeyUrl = document.getElementById('inputGetKeyUrl').value.trim() || 'https://lamhubgetkey.mooo.com/';
+      state.scriptUrl = document.getElementById('inputScriptUrl').value.trim() || 'https://raw.githubusercontent.com/Lam-Script/OcenHub/refs/heads/main/LamRoblox';
+      state.discordUrl = document.getElementById('inputDiscordUrl').value.trim() || 'https://discord.gg/wpMm8KWey8';
+      saveState();
+      renderState();
+      closeCustomModal();
+      showToast('Đã cập nhật thông tin mẫu!');
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('svg');
+        const isOpen = !content.classList.contains('hidden');
+        content.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+
+    renderState();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
