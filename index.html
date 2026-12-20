@@ -2400,8 +2400,8 @@
     </div>
 
     <div class="ctrl-toggle">
-      <span>Tự phát hào quang (1,5s)</span>
-      <button class="switch-btn on" id="autoPulseBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt tự động phát hào quang mỗi 1,5 giây"></button>
+      <span>Tự phát hào quang (2s)</span>
+      <button class="switch-btn on" id="autoPulseBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt tự động phát hào quang mỗi 2 giây"></button>
     </div>
 
     <div class="ctrl-toggle">
@@ -2860,6 +2860,7 @@
       let arcaneRingSprite = null;
       let innerRuneSprite = null;
       let groundSealSprite = null;
+      let shockwaveSprite = null;
       let emberSprite = null;
       let auraSprite = null;
 
@@ -2909,9 +2910,9 @@
         const pad = 48;
         const S = Math.ceil((r * 1.54 + pad) * 2);
 
-        // 1. Brighter Incandescent Golden Aura Core
-        auraSprite = makeSprite(S, (g, half) => {
-          const gr = g.createRadialGradient(0, 0, r * 0.04, 0, 0, half * 0.96);
+        // 1. Brighter Incandescent Golden Aura Core (half-res cached for 4x less CPU/RAM, identical smoothness)
+        auraSprite = makeSprite(Math.ceil(S * 0.5), (g, half) => {
+          const gr = g.createRadialGradient(0, 0, half * 0.03, 0, 0, half * 0.96);
           gr.addColorStop(0, "rgba(255, 244, 185, 0.40)");
           gr.addColorStop(0.28, "rgba(255, 208, 72, 0.22)");
           gr.addColorStop(0.58, "rgba(220, 140, 12, 0.09)");
@@ -3248,6 +3249,60 @@
           }
         });
 
+        // 5d. Pre-baked Multi-Layer Circular Golden Aura Shockwave Sprite (eliminates ALL per-frame gradient/stroke CPU spikes!)
+        shockwaveSprite = makeSprite(512, (g, half) => {
+          const outerR = half * 0.86;
+          const innerR = outerR * 0.78;
+
+          const bandGrad = g.createRadialGradient(0, 0, innerR * 0.88, 0, 0, half * 0.98);
+          bandGrad.addColorStop(0, "rgba(255, 200, 60, 0)");
+          bandGrad.addColorStop(0.65, "rgba(255, 206, 70, 0.14)");
+          bandGrad.addColorStop(0.84, "rgba(255, 232, 145, 0.24)");
+          bandGrad.addColorStop(1, "rgba(255, 190, 40, 0)");
+          g.fillStyle = bandGrad;
+          g.beginPath();
+          g.arc(0, 0, half * 0.98, 0, Math.PI * 2);
+          g.fill();
+
+          // Outer warm bloom ring
+          g.beginPath();
+          g.arc(0, 0, outerR, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(245, 180, 28, 0.28)";
+          g.lineWidth = 14;
+          g.stroke();
+
+          // Mid golden glow ring
+          g.strokeStyle = "rgba(255, 214, 90, 0.58)";
+          g.lineWidth = 5.5;
+          g.stroke();
+
+          // Crisp white-gold main circular wave
+          g.strokeStyle = "rgba(255, 246, 202, 1)";
+          g.lineWidth = 2.4;
+          g.stroke();
+
+          // Trailing inner dashed arcane ripple
+          g.save();
+          g.setLineDash([16, 18]);
+          g.beginPath();
+          g.arc(0, 0, innerR, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(255, 228, 138, 0.52)";
+          g.lineWidth = 1.8;
+          g.stroke();
+          g.restore();
+
+          // 8 orbiting light beads
+          for (let k = 0; k < 8; k++) {
+            const ang = (k / 8) * Math.PI * 2;
+            const bx = Math.cos(ang) * outerR;
+            const by = Math.sin(ang) * outerR;
+            g.fillStyle = "rgba(255, 248, 214, 0.94)";
+            g.beginPath();
+            g.arc(bx, by, 3.6, 0, Math.PI * 2);
+            g.fill();
+          }
+        });
+
         // 6. Cached Golden Ember Sprite (brighter!)
         emberSprite = makeSprite(26, (g) => {
           const eg = g.createRadialGradient(0, 0, 0, 0, 0, 13);
@@ -3265,7 +3320,7 @@
         width = window.innerWidth;
         height = window.innerHeight;
         // Cap DPR so mobile & laptops stay super cool and smooth
-        dpr = Math.min(window.devicePixelRatio || 1, width < 720 ? 1 : 1.5);
+        dpr = 1; // Keep fill-rate ultra-light so CPU stays cool even on laptops & phones
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         canvas.style.width = width + "px";
@@ -3296,14 +3351,14 @@
       // Shockwaves (auto-pulses every 1.5s when autoPulse is ON)
       const shockwaves = [];
       function triggerShockwave(strength = 1) {
-        if (shockwaves.length >= 6) shockwaves.shift();
-        shockwaves.push({ r: 0.14, alpha: Math.min(0.92 * strength, 1), speed: 0.022 });
+        if (shockwaves.length >= 3) shockwaves.shift();
+        shockwaves.push({ r: 0.14, alpha: Math.min(0.92 * strength, 1), speed: 0.032 });
       }
       setInterval(() => {
         if (!document.hidden && state.autoPulse && !state.liteMode) {
           triggerShockwave(0.78);
         }
-      }, 1500);
+      }, 2000);
       const heroBurstBtn = document.getElementById("heroBurstBtn");
       const drawerBurstBtn = document.getElementById("drawerBurstBtn");
       if (heroBurstBtn) heroBurstBtn.addEventListener("click", () => {
@@ -3346,6 +3401,12 @@
           return;
         }
 
+        // Smooth ~30fps frame pacing keeps CPU super low with zero visible stutter
+        if (now - lastTime < 30) {
+          rafId = requestAnimationFrame(render);
+          return;
+        }
+
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
@@ -3372,7 +3433,7 @@
         if (auraSprite) {
           ctx.save();
           ctx.globalAlpha = Math.min(state.glow, 1);
-          const aw = auraSprite.width * (state.liteMode ? 0.92 : 1.08);
+          const aw = auraSprite.width * 2 * (state.liteMode ? 0.92 : 1.08);
           ctx.drawImage(auraSprite, cx - aw / 2, cy - aw / 2, aw, aw);
           ctx.restore();
         }
@@ -3383,7 +3444,7 @@
         const breathe = state.liteMode ? 1 : 1 + Math.sin(now * 0.0018) * 0.02 + scrollRatio * 0.06;
         ctx.scale(breathe, breathe);
 
-        if (arcaneRingSprite) {
+        if (!state.liteMode && arcaneRingSprite) {
           ctx.save();
           ctx.globalAlpha = Math.min(0.76 * state.glow, 1);
           ctx.rotate(rot * 0.16);
@@ -3403,7 +3464,7 @@
         const tiltRad = (state.tiltDeg * Math.PI) / 180;
         const squashY = Math.max(0.24, Math.cos(tiltRad) * 0.88 + Math.sin(scrollRatio * Math.PI) * 0.12);
 
-        if (outerRuneSprite) {
+        if (!state.liteMode && outerRuneSprite) {
           ctx.save();
           ctx.globalAlpha = Math.min(0.86 * state.glow, 1);
           ctx.rotate(-smoothPointerX * 0.03);
@@ -3423,7 +3484,7 @@
           ctx.restore();
         }
 
-        if (innerRuneSprite) {
+        if (!state.liteMode && innerRuneSprite) {
           ctx.save();
           ctx.globalAlpha = Math.min(0.88 * state.glow, 1);
           ctx.rotate(smoothPointerX * 0.03);
@@ -3434,7 +3495,7 @@
         }
 
         // 3b. Tu La Ground Formation Seal spinning right beneath the center ("trận pháp dưới chân cao nhân")
-        if (groundSealSprite) {
+        if (!state.liteMode && groundSealSprite) {
           ctx.save();
           ctx.translate(0, baseRadius * 0.54);
           ctx.scale(1.12, 0.28);
@@ -3444,69 +3505,23 @@
           ctx.restore();
         }
 
-        // 4. Perfectly Circular Multi-Layer Golden Aura Shockwaves (zero runtime shadowBlur!)
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-          const sw = shockwaves[i];
-          sw.r += sw.speed;
-          sw.alpha -= 0.020;
-          if (sw.alpha <= 0) {
-            shockwaves.splice(i, 1);
-            continue;
-          }
-          const outerR = baseRadius * sw.r * 2.05;
-          const innerR = outerR * 0.78;
-          const a = Math.min(sw.alpha, 1);
-
-          // Soft radiant ring veil
-          const bandGrad = ctx.createRadialGradient(0, 0, Math.max(1, innerR * 0.9), 0, 0, outerR + 18);
-          bandGrad.addColorStop(0, "rgba(255, 200, 60, 0)");
-          bandGrad.addColorStop(0.68, `rgba(255, 206, 70, ${a * 0.14})`);
-          bandGrad.addColorStop(0.86, `rgba(255, 232, 145, ${a * 0.24})`);
-          bandGrad.addColorStop(1, "rgba(255, 190, 40, 0)");
-          ctx.fillStyle = bandGrad;
-          ctx.beginPath();
-          ctx.arc(0, 0, outerR + 18, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Outer warm bloom ring
-          ctx.beginPath();
-          ctx.arc(0, 0, outerR, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(245, 180, 28, ${a * 0.28})`;
-          ctx.lineWidth = 14;
-          ctx.stroke();
-
-          // Mid golden glow ring
-          ctx.strokeStyle = `rgba(255, 214, 90, ${a * 0.56})`;
-          ctx.lineWidth = 5.5;
-          ctx.stroke();
-
-          // Crisp white-gold main circular wave
-          ctx.strokeStyle = `rgba(255, 246, 202, ${a})`;
-          ctx.lineWidth = 2.2;
-          ctx.stroke();
-
-          // Trailing inner dashed arcane ripple
-          if (innerR > 16) {
+        // 4. Cached Circular Multi-Layer Shockwave (1 single drawImage per wave = ultra-low CPU!)
+        if (shockwaveSprite) {
+          for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            const frameScale = dt * 60;
+            sw.r += sw.speed * frameScale;
+            sw.alpha -= 0.022 * frameScale;
+            if (sw.alpha <= 0) {
+              shockwaves.splice(i, 1);
+              continue;
+            }
+            const swSize = baseRadius * sw.r * 4.76;
             ctx.save();
-            ctx.setLineDash([12, 14]);
-            ctx.rotate(sw.r * 1.4);
-            ctx.beginPath();
-            ctx.arc(0, 0, innerR, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(255, 228, 138, ${a * 0.52})`;
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
+            ctx.globalAlpha = Math.min(sw.alpha, 1);
+            ctx.rotate(sw.r * 0.55);
+            ctx.drawImage(shockwaveSprite, -swSize / 2, -swSize / 2, swSize, swSize);
             ctx.restore();
-          }
-
-          // 8 orbiting light beads riding the circular shockwave
-          for (let k = 0; k < 8; k++) {
-            const ang = (k / 8) * Math.PI * 2 + sw.r * 0.6;
-            const bx = Math.cos(ang) * outerR;
-            const by = Math.sin(ang) * outerR;
-            ctx.fillStyle = `rgba(255, 248, 214, ${a * 0.92})`;
-            ctx.beginPath();
-            ctx.arc(bx, by, 2.8, 0, Math.PI * 2);
-            ctx.fill();
           }
         }
 
