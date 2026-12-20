@@ -108,13 +108,15 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1100px, calc(100% - 28px));
+      width: min(1100px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px);
       z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 18px;
+      gap: 10px;
+      padding: 10px 14px;
+      overflow: hidden;
       border-radius: 999px;
       background: rgba(14, 10, 5, 0.88);
       border: 1px solid var(--border-gold);
@@ -142,6 +144,7 @@
     }
 
     .brand {
+      flex-shrink: 0;
       background: transparent;
       border: none;
       cursor: pointer;
@@ -337,14 +340,27 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: safe center;
+      padding: 2px 2px;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-links a {
+      flex-shrink: 0;
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 7px 11px;
       border-radius: 999px;
       white-space: nowrap;
       transition: color 0.18s ease, background 0.18s ease;
@@ -359,7 +375,8 @@
     .nav-social {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -1813,6 +1830,7 @@
     <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">Kênh YouTube</a>
     <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">Kênh TikTok</a>
     <a href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">Server Discord</a>
+    <a href="http://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">Lam Music (Đang xác minh)</a>
   </nav>
 
   <main class="page-wrap">
@@ -2108,12 +2126,19 @@
               <span>Clip cập nhật ngắn</span>
             </div>
           </a>
+          <a class="verify-pill" href="http://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">
+            <div class="verify-pill-icon" aria-hidden="true">🎧</div>
+            <div class="verify-pill-meta">
+              <strong>Lam Music <em style="font-style:normal; font-size:0.68rem; color:#fbbf24;">(Đang xác minh)</em></strong>
+              <span>lammusicvn.mooo.com · HTTP tạm thời</span>
+            </div>
+          </a>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Website lamhubvn.mooo.com có phải trang chính chủ do admin quản lý không?</summary>
-            <div class="faq-answer">Đúng rồi. Hai tên miền <strong>lamhubvn.mooo.com</strong> (trang chủ) và <strong>lamhubgetkey.mooo.com</strong> (trang Get Key) là hệ thống chính thức do admin Lam Hub quản lý, liên kết đồng bộ với GitHub <strong>Lam-Script/OcenHubV3</strong>, Discord, YouTube và TikTok chính thức ở trên.</div>
+            <div class="faq-answer">Đúng rồi. Các tên miền <strong>lamhubvn.mooo.com</strong> (trang chủ), <strong>lamhubgetkey.mooo.com</strong> (trang Get Key) và trang mới <strong>lammusicvn.mooo.com</strong> (Lam Music — đang chờ xác minh bảo mật SSL khoảng 2 tuần nên tạm dùng <code>http://</code>) đều là hệ thống chính thức do admin Lam Hub quản lý, liên kết đồng bộ với GitHub <strong>Lam-Script/OcenHubV3</strong>, Discord, YouTube và TikTok ở trên.</div>
           </details>
 
           <details class="faq-item">
@@ -2287,6 +2312,7 @@
         <a href="#getkey">Get Key</a>
         <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="http://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">Lam Music</a>
         <a href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
