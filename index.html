@@ -2137,6 +2137,16 @@
           </details>
 
           <details class="faq-item">
+            <summary>Nếu repository GitHub bị chiếm quyền và đẩy mã độc lên nhánh main thì sao?</summary>
+            <div class="faq-answer">Trả lời thẳng và minh bạch: vì <code>loadstring</code> trỏ trực tiếp tới nhánh <code>main</code>, hiện <strong>chưa có</strong> cơ chế tự động quét hoặc chặn mã độc phía người dùng nếu tài khoản GitHub bị chiếm hoàn toàn. Mức độ an toàn hiện dựa vào việc admin kiểm soát duy nhất quyền ghi (khuyến nghị bật bảo mật 2 lớp/2FA), kiểm tra commit bất thường và <strong>rollback + cảnh báo khẩn trên Discord chính thức</strong> ngay khi có sự cố.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Lam Hub có kế hoạch tạo GitHub Release riêng kèm mã SHA-256 không?</summary>
+            <div class="faq-answer">Có — đây là góp ý rất hay từ cộng đồng. Trong các bản cập nhật lớn sắp tới, Lam Hub định hướng phát hành <strong>GitHub Release theo từng phiên bản</strong> kèm ghi chú thay đổi (changelog) và mã kiểm tra <strong>SHA-256</strong> (hoặc đường dẫn commit SHA cố định) để người dùng cẩn thận có thể tự đối chiếu tệp trước khi chạy.</div>
+          </details>
+
+          <details class="faq-item">
             <summary>Làm sao để tránh trang giả mạo hoặc link độc hại?</summary>
             <div class="faq-answer">Luôn kiểm tra kỹ tên miền <strong>lamhubvn.mooo.com</strong> và <strong>lamhubgetkey.mooo.com</strong> trước khi bấm, không bao giờ nhập mật khẩu/cookie Roblox ở bất kỳ trang lạ nào, và gửi link nghi giả mạo vào Discord để admin kiểm tra ngay.</div>
           </details>
@@ -2286,7 +2296,7 @@
   <div class="yt-player-wrap" id="ytPlayerWrap" aria-label="Trình phát nhạc nền YouTube">
     <div class="yt-card" id="ytCard">
       <div class="yt-card-head">
-        <span class="yt-head-title" id="ytHeadTitle">Nhạc nền · 1/2</span>
+        <span class="yt-head-title" id="ytHeadTitle">Nhạc nền · 1/4</span>
         <div class="yt-head-actions">
           <button type="button" class="yt-mini-btn" id="ytNextBtn">Bài tiếp →</button>
           <a href="https://www.youtube.com/watch?v=AZPZx4bMQgU" target="_blank" rel="noopener noreferrer" class="yt-mini-link" id="ytExtLink" title="Mở trên YouTube">YT</a>
@@ -2511,6 +2521,16 @@
           name: "Chịu Cách Mình Nói Thua (Speed up)",
           url: "https://www.youtube.com/watch?v=rIlHV5jnLOM",
         },
+        {
+          id: "h1l51PwyYGA",
+          name: "Mashup Triệu View Remix Peak TikTok 2026♬BXH Nhạc Trẻ Hot Nhất Hiện Nay♬Chúng Ta Không Thuộc Về Nhau",
+          url: "https://www.youtube.com/watch?v=h1l51PwyYGA",
+        },
+        {
+          id: "X_riu5VJ-js",
+          name: "MASHUP DOUYIN 6IN1 [BEAT TRIỆU VIEW] BUÔNG BỎ SỰ PHỤ THUỘC NƠI ANH X GẶP EM ĐÚNG LÚC X TAKE ME HAND",
+          url: "https://www.youtube.com/watch?v=X_riu5VJ-js",
+        },
       ];
 
       let trackIdx = 0;
@@ -2550,21 +2570,58 @@
         }
       }
 
+      function syncTrackFromId(videoId) {
+        if (!videoId) return;
+        const found = TRACKS.findIndex((t) => t.id === videoId);
+        if (found !== -1 && found !== trackIdx) {
+          trackIdx = found;
+          updateYtUI();
+        }
+      }
+
       function mountYouTubeIframe(autoplay) {
         if (!ytFrameBox) return;
         const cur = TRACKS[trackIdx];
+        const nextIds = [];
+        for (let i = 1; i < TRACKS.length; i++) {
+          nextIds.push(TRACKS[(trackIdx + i) % TRACKS.length].id);
+        }
         const params = new URLSearchParams({
           autoplay: autoplay ? "1" : "0",
           rel: "0",
           playsinline: "1",
+          enablejsapi: "1",
           loop: "1",
-          playlist: cur.id,
+          playlist: [...nextIds, cur.id].join(","),
         });
         if (window.location && /^https?:$/i.test(window.location.protocol)) {
           params.set("origin", window.location.origin);
         }
-        ytFrameBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${cur.id}?${params.toString()}" title="${cur.name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+        ytFrameBox.innerHTML = `<iframe id="ytActiveFrame" src="https://www.youtube.com/embed/${cur.id}?${params.toString()}" title="${cur.name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+        const frame = document.getElementById("ytActiveFrame");
+        if (frame) {
+          frame.addEventListener("load", () => {
+            try {
+              frame.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*");
+            } catch (_) {}
+          });
+        }
       }
+
+      window.addEventListener("message", (ev) => {
+        if (!ev.origin || !/youtube\.com$/i.test(ev.origin)) return;
+        try {
+          const data = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data;
+          if (!data || typeof data !== "object") return;
+          if (data.info && data.info.videoData && data.info.videoData.video_id) {
+            syncTrackFromId(data.info.videoData.video_id);
+          }
+          if (data.event === "onStateChange" && data.info === 0) {
+            trackIdx = (trackIdx + 1) % TRACKS.length;
+            startMusic();
+          }
+        } catch (_) {}
+      });
 
       function startMusic() {
         clearInterval(autoTimer);
