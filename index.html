@@ -1013,6 +1013,164 @@
       .script-feat-list { grid-template-columns: 1fr; }
     }
 
+    /* Security & Official Verification FAQ Section */
+    .verify-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .verify-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(12, 8, 4, 0.84);
+      border: 1px solid rgba(245, 185, 33, 0.28);
+      color: var(--gold-100);
+      text-decoration: none;
+      font-size: 0.84rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .verify-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-300);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .verify-pill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.96rem;
+      background: rgba(245, 185, 33, 0.14);
+      border: 1px solid rgba(255, 208, 89, 0.3);
+    }
+
+    .verify-pill-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .verify-pill-meta strong {
+      color: var(--gold-100);
+      font-weight: 800;
+      font-size: 0.83rem;
+    }
+
+    .verify-pill-meta span {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      background: rgba(12, 9, 4, 0.82);
+      border: 1px solid rgba(245, 185, 33, 0.24);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--gold-300);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(245, 185, 33, 0.12);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-100);
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-200);
+      border: 1px solid rgba(245, 185, 33, 0.34);
+      background: rgba(245, 185, 33, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+      background: rgba(245, 185, 33, 0.22);
+      color: #fff;
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 0.9rem;
+      line-height: 1.66;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(245, 185, 33, 0.12);
+      padding-top: 13px;
+    }
+
+    .faq-answer strong {
+      color: var(--gold-200);
+    }
+
+    .faq-answer a {
+      color: var(--gold-300);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .faq-note {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      background: rgba(245, 185, 33, 0.08);
+      border: 1px solid rgba(245, 185, 33, 0.28);
+      color: var(--gold-100);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .verify-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .verify-strip { grid-template-columns: 1fr; }
+      .faq-item summary { padding: 14px 16px; font-size: 0.9rem; }
+      .faq-answer { padding: 12px 16px 16px; font-size: 0.86rem; }
+    }
+
     /* Community / Promo Cards (NO @ handles visible) */
     .promo-grid {
       display: grid;
@@ -1556,6 +1714,7 @@
       <a href="#script">Script</a>
       <a href="#features">Tính năng</a>
       <a href="#about">Giới thiệu</a>
+      <a href="#security">Bảo mật</a>
       <a href="#community">Cộng đồng</a>
     </nav>
 
@@ -1649,6 +1808,7 @@
     <a href="#script">Script</a>
     <a href="#features">Tính năng</a>
     <a href="#about">Giới thiệu</a>
+    <a href="#security">Bảo mật</a>
     <a href="#community">Cộng đồng</a>
     <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">Kênh YouTube</a>
     <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">Kênh TikTok</a>
@@ -1892,6 +2052,98 @@
               ✦ Vị trí quảng cáo / tài trợ luôn mở chào đón đối tác mới.
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Official Verification FAQ -->
+    <section id="security" style="padding-top: 32px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">An toàn &amp; Minh bạch</span>
+          <h2 class="section-title">Xác Minh Chính Chủ &amp; Bảo Mật</h2>
+          <p class="section-sub">Danh sách kênh chính thức và giải đáp các câu hỏi thường gặp giúp bạn tránh trang giả mạo và yên tâm hơn khi sử dụng Lam Hub.</p>
+        </div>
+
+        <div class="verify-strip">
+          <a class="verify-pill" href="https://lamhubvn.mooo.com/" target="_blank" rel="noopener noreferrer">
+            <div class="verify-pill-icon" aria-hidden="true">🌐</div>
+            <div class="verify-pill-meta">
+              <strong>Website Chính Chủ</strong>
+              <span>lamhubvn.mooo.com</span>
+            </div>
+          </a>
+          <a class="verify-pill" href="https://lamhubgetkey.mooo.com/" target="_blank" rel="noopener noreferrer">
+            <div class="verify-pill-icon" aria-hidden="true">🔑</div>
+            <div class="verify-pill-meta">
+              <strong>Trang Get Key</strong>
+              <span>lamhubgetkey.mooo.com</span>
+            </div>
+          </a>
+          <a class="verify-pill" href="https://github.com/Lam-Script/OcenHubV3" target="_blank" rel="noopener noreferrer">
+            <div class="verify-pill-icon" aria-hidden="true">💻</div>
+            <div class="verify-pill-meta">
+              <strong>GitHub Script</strong>
+              <span>Lam-Script/OcenHubV3</span>
+            </div>
+          </a>
+          <a class="verify-pill" href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">
+            <div class="verify-pill-icon" aria-hidden="true">💬</div>
+            <div class="verify-pill-meta">
+              <strong>Discord Chính Thức</strong>
+              <span>Thông báo &amp; Hỗ trợ</span>
+            </div>
+          </a>
+          <a class="verify-pill" href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">
+            <div class="verify-pill-icon" aria-hidden="true">▶️</div>
+            <div class="verify-pill-meta">
+              <strong>Kênh YouTube</strong>
+              <span>Video hướng dẫn chính thức</span>
+            </div>
+          </a>
+          <a class="verify-pill" href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">
+            <div class="verify-pill-icon" aria-hidden="true">🎵</div>
+            <div class="verify-pill-meta">
+              <strong>Kênh TikTok</strong>
+              <span>Clip cập nhật ngắn</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Website lamhubvn.mooo.com có phải trang chính chủ do admin quản lý không?</summary>
+            <div class="faq-answer">Đúng rồi. Hai tên miền <strong>lamhubvn.mooo.com</strong> (trang chủ) và <strong>lamhubgetkey.mooo.com</strong> (trang Get Key) là hệ thống chính thức do admin Lam Hub quản lý, liên kết đồng bộ với GitHub <strong>Lam-Script/OcenHubV3</strong>, Discord, YouTube và TikTok chính thức ở trên.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Script có cơ chế tự động cập nhật từ GitHub không?</summary>
+            <div class="faq-answer">Có. Lệnh <code>loadstring</code> trên trang chủ trỏ trực tiếp tới tệp trên nhánh <code>main</code> của kho GitHub <strong>Lam-Script/OcenHubV3</strong>. Mỗi khi có bản cập nhật mới được đẩy lên GitHub, bạn chỉ cần chạy lại script là sẽ nhận phiên bản mới nhất.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Các phiên bản cập nhật có được kiểm tra trước khi phát hành không?</summary>
+            <div class="faq-answer">Các bản cập nhật đều do admin trực tiếp chỉnh sửa và kiểm tra trên nhánh GitHub chính thức trước khi công khai. Tuy nhiên, như với mọi script bên thứ ba trên Roblox, bạn vẫn nên chỉ lấy đúng đường dẫn từ kênh chính chủ và tuyệt đối không chạy script chỉnh sửa lại từ nguồn lạ.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Script và trang web có thu thập cookie, mật khẩu hoặc thông tin tài khoản Roblox không?</summary>
+            <div class="faq-answer">Lam Hub <strong>không</strong> yêu cầu đăng nhập tài khoản Roblox và <strong>không</strong> thu thập cookie hay mật khẩu của bạn. Trang Get Key chỉ lưu lịch sử key cục bộ trên trình duyệt của chính bạn (<code>localStorage</code>) để tiện xem lại.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Nếu có thay đổi mã nguồn hoặc cập nhật lớn, người dùng có được thông báo không?</summary>
+            <div class="faq-answer">Các thay đổi quan trọng, bản vá lỗi hoặc cập nhật tính năng đều được cập nhật trên <a href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">Discord chính thức của Lam Hub</a> để cộng đồng theo dõi và báo lỗi kịp thời.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Làm sao để tránh trang giả mạo hoặc link độc hại?</summary>
+            <div class="faq-answer">Luôn kiểm tra kỹ tên miền <strong>lamhubvn.mooo.com</strong> và <strong>lamhubgetkey.mooo.com</strong> trước khi bấm, không bao giờ nhập mật khẩu/cookie Roblox ở bất kỳ trang lạ nào, và gửi link nghi giả mạo vào Discord để admin kiểm tra ngay.</div>
+          </details>
+        </div>
+
+        <div class="faq-note">
+          ✦ <strong>Lưu ý an toàn:</strong> Nếu phát hiện website, video hoặc link script giả mạo Lam Hub, hãy báo ngay trên Discord chính thức để cộng đồng cùng tránh rủi ro.
         </div>
       </div>
     </section>
