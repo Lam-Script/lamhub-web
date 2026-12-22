@@ -2161,6 +2161,415 @@
         padding: 10px !important;
       }
     }
+
+    /* Full-width snow cap hugging the top of "LAM HUB" on BOTH PC & Mobile */
+    .hero-title-wrap {
+      position: relative !important;
+      display: inline-block !important;
+      width: auto !important;
+      padding-top: 0 !important;
+    }
+
+    .hero-title-wrap .xmas-snow-cap {
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      top: -0.06em !important;
+      width: 100% !important;
+      min-width: 100% !important;
+      height: clamp(14px, 2vw, 22px) !important;
+      display: block !important;
+      overflow: visible !important;
+      z-index: 4 !important;
+      pointer-events: none !important;
+    }
+
+    .hero-title-wrap .xmas-mini-tree {
+      top: calc(-1 * clamp(32px, 5vw, 48px)) !important;
+      width: clamp(32px, 5vw, 46px) !important;
+      height: clamp(36px, 5.4vw, 50px) !important;
+    }
+
+    .hero-title-wrap .hero-title {
+      font-size: clamp(2.3rem, 7vw, 4.6rem) !important;
+    }
+
+    /* Hide the old shared single snow bar now that EACH letter has its own snow cap! */
+    .hero-title-wrap .xmas-snow-cap { display: none !important; }
+
+    .hero-title-wrap .xmas-mini-tree {
+      left: 34% !important;
+      top: calc(-1 * clamp(38px, 5.4vw, 56px)) !important;
+      width: clamp(44px, 6.2vw, 64px) !important;
+      height: clamp(42px, 5.8vw, 58px) !important;
+    }
+
+    .xmas-title-deer {
+      position: absolute;
+      right: 12%;
+      top: calc(-1 * clamp(34px, 4.8vw, 50px));
+      width: clamp(38px, 5.2vw, 56px);
+      height: clamp(34px, 4.8vw, 50px);
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      animation: deerBob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes deerBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+
+    @keyframes treeTwinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .tree-light {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: treeTwinkle 1.6s ease-in-out infinite;
+    }
+    .tree-light.alt {
+      animation-delay: 0.8s;
+    }
+
+    /* Per-letter snow cap + individual micro snow fall! */
+    .hero-title {
+      display: inline-flex !important;
+      align-items: baseline !important;
+      justify-content: center !important;
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: initial !important;
+      color: transparent !important;
+      letter-spacing: 0.02em !important;
+      filter: none !important;
+    }
+
+    .l-gap {
+      display: inline-block;
+      width: 0.30em;
+    }
+
+    .l-letter {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(180deg, #fff5f5 0%, #ffd6dc 18%, #ff4d6d 48%, #dc2626 82%, #991b1b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #ff4d6d;
+      filter: drop-shadow(0 4px 16px rgba(239, 68, 68, 0.58)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+      padding: 0 0.02em;
+    }
+
+    /* Fluffy snow cap sitting individually on top of EACH letter */
+    .l-letter::before {
+      content: "";
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      top: 0.02em;
+      height: 0.20em;
+      border-radius: 999px 999px 55% 45%;
+      background: radial-gradient(circle at 28% 58%, #ffffff 0 42%, transparent 45%),
+                  radial-gradient(circle at 70% 52%, #f0f9ff 0 38%, transparent 42%),
+                  linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      -webkit-text-fill-color: initial;
+    }
+
+    /* Tiny micro snowflake falling individually down each letter */
+    .l-letter::after {
+      content: "•";
+      position: absolute;
+      left: 50%;
+      top: -0.15em;
+      font-size: 0.26em;
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      text-shadow: 0 0 6px #ffffff;
+      pointer-events: none;
+      opacity: 0;
+      animation: letterFlake 2.8s linear infinite;
+    }
+
+    .l-letter:nth-child(2)::after { animation-delay: 0.6s; left: 32%; }
+    .l-letter:nth-child(3)::after { animation-delay: 1.3s; left: 68%; }
+    .l-letter:nth-child(5)::after { animation-delay: 0.3s; left: 40%; }
+    .l-letter:nth-child(6)::after { animation-delay: 1.9s; left: 62%; }
+    .l-letter:nth-child(7)::after { animation-delay: 1.0s; left: 48%; }
+
+    @keyframes letterFlake {
+      0% { transform: translate(-50%, -4px); opacity: 0; }
+      20% { opacity: 0.95; }
+      85% { opacity: 0.8; }
+      100% { transform: translate(-50%, 1.15em); opacity: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-center-emblem { padding-top: 48px !important; }
+      .hero-title-wrap .xmas-mini-tree { left: 26% !important; top: -40px !important; }
+      .xmas-title-deer { right: 14% !important; top: -34px !important; }
+    }
+
+    /* Center the mini Christmas tree cleanly now that the reindeer is gone */
+    .hero-title-wrap .xmas-mini-tree {
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      top: calc(-1 * clamp(42px, 5.8vw, 60px)) !important;
+    }
+
+    /* Realistic frozen crimson-frost letters (subtle icy-blue sheen across top!) */
+    .l-letter {
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 10%, #ffe4e6 22%, #ff4d6d 48%, #dc2626 80%, #881337 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 4px 16px rgba(220, 38, 38, 0.56)) drop-shadow(0 -1px 4px rgba(186, 230, 253, 0.42)) !important;
+    }
+
+    /* Remove brick-like flat bar & give EACH letter its own organic uneven snowdrift mound! */
+    .l-letter::before {
+      content: "" !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 58%, rgba(125, 211, 252, 0.92) 100%) !important;
+      filter: drop-shadow(0 2px 3px rgba(14, 165, 233, 0.28)) !important;
+      height: 0.24em !important;
+      top: -0.02em !important;
+      left: -6% !important;
+      right: -6% !important;
+    }
+
+    .l-L::before {
+      width: 58% !important;
+      right: auto !important;
+      clip-path: polygon(0% 100%, 4% 58%, 22% 28%, 48% 12%, 76% 32%, 96% 68%, 100% 100%, 72% 84%, 38% 96%, 12% 86%);
+    }
+    .l-A::before {
+      left: 16% !important;
+      right: 16% !important;
+      clip-path: polygon(0% 100%, 10% 62%, 34% 18%, 52% 4%, 72% 22%, 92% 66%, 100% 100%, 70% 82%, 44% 96%, 20% 82%);
+    }
+    .l-M::before {
+      clip-path: polygon(0% 100%, 4% 52%, 18% 16%, 32% 28%, 50% 64%, 68% 22%, 84% 10%, 96% 52%, 100% 100%, 78% 82%, 52% 96%, 24% 80%);
+    }
+    .l-H::before {
+      clip-path: polygon(0% 100%, 6% 48%, 20% 12%, 36% 24%, 46% 68%, 58% 66%, 70% 18%, 86% 14%, 96% 54%, 100% 100%, 82% 84%, 66% 96%, 50% 80%, 34% 96%, 16% 84%);
+    }
+    .l-U::before {
+      left: -4% !important;
+      right: -4% !important;
+      height: 0.20em !important;
+      clip-path: polygon(0% 100%, 6% 42%, 18% 14%, 32% 32%, 38% 82%, 62% 80%, 72% 24%, 86% 10%, 96% 46%, 100% 100%, 76% 86%, 24% 86%);
+    }
+    .l-B::before {
+      clip-path: polygon(0% 100%, 4% 54%, 18% 20%, 40% 6%, 62% 18%, 82% 34%, 96% 68%, 100% 100%, 74% 84%, 44% 96%, 18% 82%);
+    }
+
+    /* Translucent pale-blue frozen icicles dripping organically off selected letters! */
+    .ice-drip {
+      position: absolute;
+      pointer-events: none;
+      width: 0.08em;
+      height: 0.30em;
+      border-radius: 2px 2px 50% 50%;
+      background: linear-gradient(180deg, rgba(240, 249, 255, 0.96) 0%, rgba(125, 211, 252, 0.84) 55%, rgba(56, 189, 248, 0.18) 100%);
+      clip-path: polygon(10% 0%, 90% 0%, 54% 100%, 46% 100%);
+      filter: drop-shadow(0 2px 4px rgba(56, 189, 248, 0.55));
+      -webkit-text-fill-color: initial;
+    }
+
+    .ice-drip.d1 { left: 48%; top: 0.54em; height: 0.28em; }
+    .ice-drip.d2 { left: 16%; top: 0.16em; height: 0.32em; width: 0.075em; }
+    .ice-drip.d3 { right: 14%; top: 0.42em; height: 0.26em; width: 0.075em; }
+
+    /* Hide harsh bullet-dot flakes & keep subtle delicate frost glint */
+    .l-letter::after {
+      font-size: 0.18em !important;
+      opacity: 0 !important;
+    }
+
+    @media (max-width: 640px) {
+      .hero-title-wrap .xmas-mini-tree {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        top: -42px !important;
+      }
+    }
+
+    /* Tightly fit snowdrifts inside EACH letter (no overhanging edges!) */
+    .l-letter::before {
+      left: 4% !important;
+      right: 4% !important;
+      top: 0.04em !important;
+      height: 0.19em !important;
+    }
+    .l-L::before { width: 32% !important; left: 8% !important; right: auto !important; }
+    .l-A::before { left: 26% !important; right: 26% !important; }
+    .l-M::before { left: 6% !important; right: 6% !important; }
+    .l-H::before { left: 8% !important; right: 8% !important; }
+    .l-U::before { left: 8% !important; right: 8% !important; height: 0.16em !important; }
+    .l-B::before { left: 8% !important; right: 18% !important; }
+
+    /* Place the 3 ice drips neatly UNDER letter bars */
+    .ice-drip.d1 { left: 46% !important; top: 0.62em !important; height: 0.24em !important; }
+    .ice-drip.d2 { left: 46% !important; top: 0.56em !important; height: 0.26em !important; }
+    .ice-drip.d3 { left: 44% !important; top: 0.86em !important; height: 0.22em !important; }
+
+    /* Mini Christmas tree anchored squarely on top of letter A */
+    .l-A .xmas-mini-tree {
+      position: absolute !important;
+      left: 50% !important;
+      top: -0.78em !important;
+      transform: translateX(-50%) !important;
+      width: 0.92em !important;
+      height: 0.84em !important;
+      pointer-events: none !important;
+      z-index: 6 !important;
+      -webkit-text-fill-color: initial !important;
+    }
+
+    /* Sleek standing Rudolph reindeer anchored squarely on top of letter B */
+    .l-B .standing-deer {
+      position: absolute !important;
+      left: 46% !important;
+      top: -0.66em !important;
+      transform: translateX(-50%) !important;
+      width: 0.86em !important;
+      height: 0.74em !important;
+      pointer-events: none !important;
+      z-index: 6 !important;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+      -webkit-text-fill-color: initial !important;
+    }
+
+    .hero-center-emblem {
+      padding-top: clamp(46px, 6vw, 66px) !important;
+    }
+
+    /* Mini Christmas / New Year 2027 Countdown Pill */
+    .holiday-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(34, 6, 12, 0.86);
+      border: 1px solid rgba(255, 107, 129, 0.45);
+      color: #ffe4e6;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 16px rgba(239, 68, 68, 0.24);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .holiday-countdown.hidden {
+      display: none !important;
+    }
+
+    .hc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffd059;
+      box-shadow: 0 0 10px #ffd059;
+      flex-shrink: 0;
+    }
+
+    /* Classic Imperial Gold Theme Toggle (body.theme-gold) */
+    body.theme-gold {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(217, 148, 10, 0.16), transparent 46%),
+        radial-gradient(circle at 18% 74%, rgba(255, 208, 89, 0.08), transparent 42%),
+        radial-gradient(circle at 82% 70%, rgba(180, 110, 8, 0.10), transparent 42%),
+        linear-gradient(180deg, #060402 0%, #0c0803 48%, #060402 100%) !important;
+    }
+
+    body.theme-gold .navbar,
+    body.theme-gold .halo-fab,
+    body.theme-gold .yt-toggle-pill,
+    body.theme-gold .yt-expand-btn,
+    body.theme-gold .control-drawer,
+    body.theme-gold .yt-card,
+    body.theme-gold .profile-popover,
+    body.theme-gold .mobile-menu,
+    body.theme-gold .toast,
+    body.theme-gold .gold-card,
+    body.theme-gold .verify-pill,
+    body.theme-gold .faq-item,
+    body.theme-gold .script-feat-item,
+    body.theme-gold .sponsor-item,
+    body.theme-gold .hero-badge,
+    body.theme-gold .holiday-countdown {
+      background: rgba(18, 13, 7, 0.88) !important;
+      border-color: rgba(245, 185, 33, 0.42) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.56), 0 0 20px rgba(245, 185, 33, 0.18) !important;
+    }
+
+    body.theme-gold .gold-card:hover,
+    body.theme-gold .verify-pill:hover,
+    body.theme-gold .sponsor-item:hover,
+    body.theme-gold .faq-item:hover,
+    body.theme-gold .script-feat-item:hover {
+      border-color: #ffe699 !important;
+      box-shadow: 0 0 0 1.5px rgba(255, 238, 175, 0.65), 0 0 26px rgba(245, 185, 33, 0.55) !important;
+    }
+
+    body.theme-gold .btn-gold,
+    body.theme-gold .pill,
+    body.theme-gold .switch-btn.on,
+    body.theme-gold .nav-links a.active,
+    body.theme-gold .nav-links a:hover {
+      background: linear-gradient(135deg, #ffd059 0%, #c87d00 100%) !important;
+      color: #160d02 !important;
+      border-color: rgba(255, 230, 153, 0.72) !important;
+      box-shadow: 0 8px 24px rgba(245, 185, 33, 0.36) !important;
+    }
+
+    body.theme-gold .hero-center-emblem {
+      background: rgba(18, 12, 5, 0.84) !important;
+      padding-top: 26px !important;
+    }
+
+    body.theme-gold .hero-center-emblem::before {
+      background: conic-gradient(from var(--hub-ang), #f5b921, #fff8de, #d9940a, #ffe699, #f5b921) !important;
+      filter: drop-shadow(0 0 12px rgba(245, 185, 33, 0.55)) !important;
+    }
+
+    body.theme-gold .l-letter {
+      background: linear-gradient(180deg, #fffbe6 0%, #ffe699 35%, #f5b921 72%, #b45309 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 4px 18px rgba(245, 185, 33, 0.52)) !important;
+    }
+
+    body.theme-gold .l-letter::before,
+    body.theme-gold .l-letter::after,
+    body.theme-gold .ice-drip,
+    body.theme-gold .xmas-mini-tree,
+    body.theme-gold .standing-deer,
+    body.theme-gold .xmas-candy {
+      display: none !important;
+    }
+
+    body.theme-gold .pulse-dot {
+      background: #ffd059 !important;
+      box-shadow: 0 0 12px #ffd059 !important;
+    }
+
+    body.theme-gold footer {
+      background: rgba(6, 4, 2, 0.92) !important;
+      border-top-color: rgba(245, 185, 33, 0.28) !important;
+    }
   </style>
 </head>
 <body>
@@ -2283,7 +2692,7 @@
     <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">Kênh YouTube</a>
     <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">Kênh TikTok</a>
     <a href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">Server Discord</a>
-    <a href="http://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">Lam Music (Đang xác minh)</a>
+    <a href="https://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">Lam Music</a>
   </nav>
 
   <main class="page-wrap">
@@ -2291,7 +2700,11 @@
     <section id="home" class="hero">
       <div class="hero-badge">
         <span class="pulse-dot"></span>
-        <span>❄ Giáng Sinh Đỏ · OcenHubV3 Hoàng Kim ❄</span>
+        <span id="heroBadgeText">❄ Giáng Sinh Đỏ · OcenHubV3 Hoàng Kim ❄</span>
+      </div>
+      <div class="holiday-countdown" id="holidayCountdown" aria-live="polite">
+        <span class="hc-dot"></span>
+        <span id="holidayCdLabel">Đang tính thời gian lễ hội…</span>
       </div>
 
       <div class="hero-center-emblem">
@@ -2310,26 +2723,61 @@
         </svg>
 
         <div class="hero-title-wrap">
-          <!-- Mini Christmas Tree perched right on top of the letters -->
-          <svg class="xmas-mini-tree" viewBox="0 0 48 52" aria-hidden="true">
-            <rect x="20.5" y="42" width="7" height="8" rx="1.5" fill="#7c2d12"/>
-            <polygon points="24,14 6,38 42,38" fill="#15803d"/>
-            <polygon points="24,9 10,29 38,29" fill="#16a34a"/>
-            <polygon points="24,5 14,20 34,20" fill="#22c55e"/>
-            <path d="M24 0.8 L25.9 5.2 L30.7 5.5 L27 8.6 L28.2 13.3 L24 10.7 L19.8 13.3 L21 8.6 L17.3 5.5 L22.1 5.2 Z" fill="#ffd059" stroke="#fff8de" stroke-width="0.7"/>
-            <circle cx="19" cy="24" r="2.2" fill="#ff4d6d"/>
-            <circle cx="29" cy="26" r="2.1" fill="#fde047"/>
-            <circle cx="15" cy="34" r="2.3" fill="#fde047"/>
-            <circle cx="24" cy="33" r="2.4" fill="#ff4d6d"/>
-            <circle cx="33" cy="35" r="2.2" fill="#fff"/>
-            <path d="M16 18 Q24 21 32 18" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-          <!-- Fluffy Snow Cap sitting directly on the LAM HUB letters -->
-          <svg class="xmas-snow-cap" viewBox="0 0 360 24" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,15 Q16,2 34,11 Q52,20 72,9 Q94,-1 116,10 Q138,20 164,8 Q184,0 206,9 Q228,20 250,8 Q272,0 294,11 Q316,20 338,8 Q350,3 360,14 L360,24 L0,24 Z" fill="#ffffff"/>
-            <path d="M0,17 Q24,10 52,16 Q90,22 128,14 Q168,8 206,16 Q246,22 288,14 Q324,8 360,17 L360,24 L0,24 Z" fill="rgba(224,242,254,0.86)"/>
-          </svg>
-          <h1 class="hero-title">LAM HUB</h1>
+          <!-- Individual letters, EACH with its own fluffy snow cap & micro falling snow! -->
+          <h1 class="hero-title" aria-label="LAM HUB">
+            <span class="l-letter l-L">L</span><span class="l-letter l-A">A<!-- Decorated Mini Christmas Tree + Tiny Gift Boxes on the snow -->
+          <svg class="xmas-mini-tree" viewBox="0 0 64 58" aria-hidden="true">
+            <!-- Trunk -->
+            <rect x="28.5" y="47" width="7" height="8" rx="1.5" fill="#7c2d12"/>
+            <!-- Gift box left -->
+            <rect x="13" y="46" width="11" height="9" rx="1.5" fill="#ef4444" stroke="#ffe4e6" stroke-width="0.6"/>
+            <rect x="17.5" y="46" width="2" height="9" fill="#fde047"/>
+            <rect x="13" y="49.5" width="11" height="2" fill="#fde047"/>
+            <!-- Gift box right -->
+            <rect x="40" y="47" width="10" height="8" rx="1.5" fill="#2563eb" stroke="#e0f2fe" stroke-width="0.6"/>
+            <rect x="44" y="47" width="2" height="8" fill="#fef08a"/>
+            <!-- Lush Pine Tiers -->
+            <polygon points="32,16 11,44 53,44" fill="#14532d"/>
+            <polygon points="32,14 13,40 51,40" fill="#15803d"/>
+            <polygon points="32,10 17,31 47,31" fill="#16a34a"/>
+            <polygon points="32,6 21,21 43,21" fill="#22c55e"/>
+            <!-- Glowing Fairy Tinsel Garland -->
+            <path d="M23 19 Q32 24 41 19" fill="none" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M18 30 Q32 36 46 30" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 40 Q32 46 50 40" fill="none" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Colorful Ornate Baubles & Twinkling Lights -->
+            <circle class="tree-light" cx="26" cy="19" r="2.2" fill="#ff4d6d"/>
+            <circle class="tree-light alt" cx="37" cy="21" r="2.1" fill="#38bdf8"/>
+            <circle class="tree-light" cx="23" cy="28" r="2.4" fill="#fde047"/>
+            <circle class="tree-light alt" cx="32" cy="27" r="2.5" fill="#ff4d6d"/>
+            <circle class="tree-light" cx="41" cy="29" r="2.3" fill="#ffffff"/>
+            <circle class="tree-light alt" cx="19" cy="39" r="2.6" fill="#ff4d6d"/>
+            <circle class="tree-light" cx="28" cy="38" r="2.5" fill="#38bdf8"/>
+            <circle class="tree-light alt" cx="37" cy="39" r="2.6" fill="#fde047"/>
+            <circle class="tree-light" cx="45" cy="38" r="2.4" fill="#ff4d6d"/>
+            <!-- Shining Golden Star Topper -->
+            <path d="M32 0.8 L34.2 5.6 L39.5 6.1 L35.4 9.5 L36.6 14.6 L32 11.9 L27.4 14.6 L28.6 9.5 L24.5 6.1 L29.8 5.6 Z" fill="#ffd059" stroke="#fff8de" stroke-width="0.8"/>
+          </svg><i class="ice-drip d1"></i></span><span class="l-letter l-M">M</span><span class="l-gap"></span><span class="l-letter l-H">H<i class="ice-drip d2"></i></span><span class="l-letter l-U">U</span><span class="l-letter l-B">B<svg class="standing-deer" viewBox="0 0 64 56" aria-hidden="true">
+              <!-- Ground shadow -->
+              <ellipse cx="30" cy="52" rx="16" ry="2.2" fill="rgba(0,0,0,0.28)"/>
+              <!-- Elegant antlers -->
+              <path d="M41 18 L43 5 M42 12 L37 8 M43 9 L48 6 M38 18 L34 6 M36 12 L31 10" stroke="#fde68a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+              <!-- Slender legs standing firmly on top of letter B -->
+              <path d="M18 35 L15 51 M22 35 L22 51 M34 34 L36 51 M38 33 L41 51" stroke="#b45309" stroke-width="2.9" stroke-linecap="round"/>
+              <!-- Hooves -->
+              <path d="M14 51 L16 51 M21 51 L23 51 M35 51 L37 51 M40 51 L42 51" stroke="#451a03" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Sleek body & arched neck -->
+              <path d="M14 31 Q16 24 27 25 Q35 25 38 17 Q42 14 48 16 Q52 17 51 20 Q46 22 42 23 Q41 33 35 36 Q24 38 14 34 Z" fill="#d97706" stroke="#fde68a" stroke-width="0.9" stroke-linejoin="round"/>
+              <!-- Tail -->
+              <path d="M14 29 Q9 26 11 23" stroke="#fff7ed" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <!-- Red collar scarf -->
+              <path d="M36 22 Q41 25 43 21" stroke="#ef4444" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Eye & glowing Rudolph red nose -->
+              <circle cx="44" cy="18" r="1.2" fill="#1c1917"/>
+              <circle cx="51" cy="18.2" r="2.6" fill="#ff3b5c"/>
+              <circle cx="50.4" cy="17.6" r="0.8" fill="#ffe4e6"/>
+            </svg><i class="ice-drip d3"></i></span>
+          </h1>
         </div>
         <div class="hero-subbrand">❄ Merry Christmas &amp; Happy New Year ❄</div>
       </div>
@@ -2622,11 +3070,11 @@
               <span>Clip cập nhật ngắn</span>
             </div>
           </a>
-          <a class="verify-pill" href="http://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">
+          <a class="verify-pill" href="https://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">
             <div class="verify-pill-icon" aria-hidden="true">🎧</div>
             <div class="verify-pill-meta">
-              <strong>Lam Music <em style="font-style:normal; font-size:0.68rem; color:#fbbf24;">(Đang xác minh)</em></strong>
-              <span>lammusicvn.mooo.com · HTTP tạm thời</span>
+              <strong>Lam Music</strong>
+              <span>lammusicvn.mooo.com · Đã xác minh HTTPS</span>
             </div>
           </a>
         </div>
@@ -2634,7 +3082,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Website lamhubvn.mooo.com có phải trang chính chủ do admin quản lý không?</summary>
-            <div class="faq-answer">Đúng rồi. Các tên miền <strong>lamhubvn.mooo.com</strong> (trang chủ), <strong>lamhubgetkey.mooo.com</strong> (trang Get Key) và trang mới <strong>lammusicvn.mooo.com</strong> (Lam Music — đang chờ xác minh bảo mật SSL khoảng 2 tuần nên tạm dùng <code>http://</code>) đều là hệ thống chính thức do admin Lam Hub quản lý, liên kết đồng bộ với GitHub <strong>Lam-Script/OcenHubV3</strong>, Discord, YouTube và TikTok ở trên.</div>
+            <div class="faq-answer">Đúng rồi. Các tên miền <strong>lamhubvn.mooo.com</strong> (trang chủ), <strong>lamhubgetkey.mooo.com</strong> (trang Get Key) và trang <strong>lammusicvn.mooo.com</strong> (Lam Music — <strong>đã xác minh bảo mật HTTPS</strong>) đều là hệ thống chính thức do admin Lam Hub quản lý, liên kết đồng bộ với GitHub <strong>Lam-Script/OcenHubV3</strong>, Discord, YouTube và TikTok ở trên.</div>
           </details>
 
           <details class="faq-item">
@@ -2808,7 +3256,7 @@
         <a href="#getkey">Get Key</a>
         <a href="https://www.youtube.com/@Lam-nguyenan" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://www.tiktok.com/@nguyenan_lam" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a href="http://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">Lam Music</a>
+        <a href="https://lammusicvn.mooo.com/" target="_blank" rel="noopener noreferrer">Lam Music</a>
         <a href="https://discord.gg/jqT45rdQE5" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
@@ -2903,6 +3351,11 @@
     <div class="ctrl-toggle">
       <span>Chế độ Siêu Mượt (Lite)</span>
       <button class="switch-btn" id="liteModeBtn" type="button" role="switch" aria-checked="false" aria-label="Bật tắt chế độ siêu mượt tiết kiệm pin"></button>
+    </div>
+
+    <div class="ctrl-toggle">
+      <span id="themeToggleLabel">Giao diện: 🎄 Giáng Sinh</span>
+      <button class="switch-btn on" id="themeToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Chuyển đổi giao diện Giáng Sinh và Hoàng Kim"></button>
     </div>
 
     <button class="btn btn-gold" id="drawerBurstBtn" type="button" style="width: 100%; padding: 10px 14px; font-size: 0.86rem;">
@@ -4043,21 +4496,170 @@
         const sec = dNow.getSeconds() + ms / 1000;
         const min = dNow.getMinutes() + sec / 60;
         const hr = (dNow.getHours() % 12) + min / 60;
-        function drawHand(ang, len, backLen, w, col) {
+        // Custom Frost-Crystal Snowflake Sword Clock Hand (modeled on the user's ice sword reference!)
+        function drawFrostSwordHand(ang, len, backLen, bw, gemCore, gemLight) {
           ctx.save();
           ctx.rotate(ang);
-          ctx.strokeStyle = col;
-          ctx.lineWidth = w;
-          ctx.lineCap = "round";
+
+          // 1. Outer Jagged Ice-Crystal Blade silhouette (light frost fill + icy cyan border)
           ctx.beginPath();
-          ctx.moveTo(0, backLen);
-          ctx.lineTo(0, -len);
+          ctx.moveTo(0, -len);
+          ctx.lineTo(bw * 0.72, -len * 0.87);
+          ctx.lineTo(bw * 0.62, -len * 0.74);
+          ctx.lineTo(bw * 0.96, -len * 0.68); // crystal notch right
+          ctx.lineTo(bw * 0.88, -len * 0.56);
+          ctx.lineTo(bw * 1.08, -len * 0.48); // jagged step right
+          ctx.lineTo(bw * 0.92, -len * 0.36);
+          ctx.lineTo(bw * 1.04, -len * 0.22);
+          ctx.lineTo(bw * 0.66, -4);
+          ctx.lineTo(-bw * 0.66, -4);
+          ctx.lineTo(-bw * 1.04, -len * 0.22);
+          ctx.lineTo(-bw * 0.92, -len * 0.36);
+          ctx.lineTo(-bw * 1.08, -len * 0.48); // jagged step left
+          ctx.lineTo(-bw * 0.88, -len * 0.56);
+          ctx.lineTo(-bw * 0.96, -len * 0.68); // crystal notch left
+          ctx.lineTo(-bw * 0.62, -len * 0.74);
+          ctx.lineTo(-bw * 0.72, -len * 0.87);
+          ctx.closePath();
+
+          const bGrad = ctx.createLinearGradient(-bw, 0, bw, 0);
+          bGrad.addColorStop(0, "#7dd3fc");
+          bGrad.addColorStop(0.28, "#e0f2fe");
+          bGrad.addColorStop(0.5, "#ffffff");
+          bGrad.addColorStop(0.72, "#bae6fd");
+          bGrad.addColorStop(1, "#38bdf8");
+          ctx.fillStyle = bGrad;
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.25;
+          ctx.lineJoin = "round";
           ctx.stroke();
+
+          // Inner beveled crystal ridge
+          ctx.beginPath();
+          ctx.moveTo(0, -len * 0.92);
+          ctx.lineTo(bw * 0.44, -len * 0.76);
+          ctx.lineTo(bw * 0.48, -len * 0.28);
+          ctx.lineTo(0, -len * 0.22);
+          ctx.lineTo(-bw * 0.48, -len * 0.28);
+          ctx.lineTo(-bw * 0.44, -len * 0.76);
+          ctx.closePath();
+          ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+
+          // 2. Diamond Pink-Violet Crystal Gem at blade base
+          const dy = -len * 0.21;
+          const dr = bw * 0.46;
+          ctx.beginPath();
+          ctx.moveTo(0, dy - dr * 1.2);
+          ctx.lineTo(dr * 0.92, dy);
+          ctx.lineTo(0, dy + dr * 1.2);
+          ctx.lineTo(-dr * 0.92, dy);
+          ctx.closePath();
+          ctx.fillStyle = gemLight;
+          ctx.fill();
+          ctx.strokeStyle = gemCore;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // 3. Ornate Snowflake Crystal Crossguard (6 radial ice spikes around center!)
+          const gx = bw * 1.95;
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+            ctx.save();
+            ctx.rotate(a);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(bw * 0.42, -gx * 0.42);
+            ctx.lineTo(bw * 0.76, -gx * 0.56);
+            ctx.lineTo(bw * 0.30, -gx * 0.72);
+            ctx.lineTo(0, -gx);
+            ctx.lineTo(-bw * 0.30, -gx * 0.72);
+            ctx.lineTo(-bw * 0.76, -gx * 0.56);
+            ctx.lineTo(-bw * 0.42, -gx * 0.42);
+            ctx.closePath();
+            ctx.fillStyle = "#bae6fd";
+            ctx.fill();
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+
+            // Tiny pink-violet crystal dot on each spike
+            ctx.beginPath();
+            ctx.arc(0, -gx * 0.62, Math.max(1.2, bw * 0.16), 0, Math.PI * 2);
+            ctx.fillStyle = gemCore;
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Center hexagonal glowing violet-pink core gem
+          const cr = bw * 0.58;
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = (k / 6) * Math.PI * 2;
+            const px = Math.cos(a) * cr;
+            const py = Math.sin(a) * cr;
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = gemCore;
+          ctx.fill();
+          ctx.strokeStyle = "#3b0764";
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-cr * 0.2, -cr * 0.2, cr * 0.28, 0, Math.PI * 2);
+          ctx.fillStyle = gemLight;
+          ctx.fill();
+
+          // 4. Frosted pale-blue cylindrical hilt
+          const hw = Math.max(2.6, bw * 0.42);
+          ctx.beginPath();
+          ctx.roundRect(-hw, bw * 0.6, hw * 2, backLen, 2);
+          ctx.fillStyle = "#bae6fd";
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+
+          // 5. Spiked Ice-Crystal Pommel + Square Pink-Violet Gem
+          const pyCenter = bw * 0.6 + backLen + bw * 0.35;
+          const pr = bw * 0.85;
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const rad = i % 2 === 0 ? pr : pr * 0.62;
+            const a = (i / 8) * Math.PI * 2;
+            const px = Math.cos(a) * rad;
+            const py = pyCenter + Math.sin(a) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "#bae6fd";
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+
+          const sq = pr * 0.38;
+          ctx.fillStyle = gemLight;
+          ctx.strokeStyle = gemCore;
+          ctx.lineWidth = 0.9;
+          ctx.fillRect(-sq, pyCenter - sq, sq * 2, sq * 2);
+          ctx.strokeRect(-sq, pyCenter - sq, sq * 2, sq * 2);
+
           ctx.restore();
         }
-        drawHand((hr / 12) * Math.PI * 2, baseRadius * 0.44, 12, 4.6, "rgba(255, 232, 165, 0.94)");
-        drawHand((min / 60) * Math.PI * 2, baseRadius * 0.62, 16, 3.0, "rgba(255, 246, 212, 0.96)");
-        drawHand((sec / 60) * Math.PI * 2, baseRadius * 0.78, 22, 1.8, "rgba(255, 77, 109, 0.98)");
+
+        // Hour Frost Sword (chunkier, royal violet-pink gems)
+        drawFrostSwordHand((hr / 12) * Math.PI * 2, baseRadius * 0.48, 16, 8.2, "#c026d3", "#f5d0fe");
+        // Minute Frost Sword (medium, crystal sky-violet gems)
+        drawFrostSwordHand((min / 60) * Math.PI * 2, baseRadius * 0.68, 18, 6.4, "#d946ef", "#fae8ff");
+        // Second Frost Sword (slender, bright ruby-pink ice gems)
+        drawFrostSwordHand((sec / 60) * Math.PI * 2, baseRadius * 0.84, 22, 4.6, "#ec4899", "#fce7f3");
+
         // Dead-Center Rotating Golden Star + 2 White Criss-Crossing Rings
         const csSize = Math.max(76, baseRadius * 0.44);
         if (whiteRingSprite) {
@@ -4184,7 +4786,7 @@
         ctx.restore();
 
         // 6. Gentle Falling Christmas Snow (cached sprite, fewer flakes in Lite mode)
-        if (snowSprite) {
+        if (snowSprite && isXmasTheme) {
           const sLimit = state.liteMode ? Math.floor(snowflakes.length * 0.45) : snowflakes.length;
           const stepMul = dt * 60;
           for (let i = 0; i < sLimit; i++) {
@@ -4208,6 +4810,74 @@
 
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(render);
+
+      // ---------- Mini Christmas / New Year 2027 Countdown ----------
+      const cdBox = document.getElementById("holidayCountdown");
+      const cdLabel = document.getElementById("holidayCdLabel");
+      function updateHolidayCountdown() {
+        if (!cdBox || !cdLabel) return;
+        const now = new Date();
+        const xmas = new Date("2026-12-25T00:00:00+07:00");
+        const ny27 = new Date("2027-01-01T00:00:00+07:00");
+        const endGrace = new Date("2027-01-03T00:00:00+07:00");
+
+        let target = null;
+        let name = "";
+        if (now < xmas) {
+          target = xmas;
+          name = "Giáng Sinh 2026";
+        } else if (now < ny27) {
+          target = ny27;
+          name = "Năm Mới 2027";
+        } else if (now < endGrace) {
+          cdLabel.textContent = "🎆 Chúc Mừng Năm Mới 2027! 🎆";
+          return;
+        } else {
+          cdBox.classList.add("hidden");
+          return;
+        }
+
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        const p2 = (n) => String(n).padStart(2, "0");
+        cdLabel.textContent = `⏳ Còn ${days} ngày ${p2(hrs)}:${p2(mins)}:${p2(secs)} đến ${name}`;
+      }
+      updateHolidayCountdown();
+      setInterval(updateHolidayCountdown, 1000);
+
+      // ---------- Theme Switcher (Christmas ↔ Classic Imperial Gold, saved safely in localStorage) ----------
+      const THEME_KEY = "lamhub_theme_mode_v1";
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const themeLbl = document.getElementById("themeToggleLabel");
+      const badgeTxt = document.getElementById("heroBadgeText");
+      let isXmasTheme = true;
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "gold") isXmasTheme = false;
+      } catch (_) {}
+
+      function applyTheme() {
+        document.body.classList.toggle("theme-gold", !isXmasTheme);
+        if (themeBtn) {
+          themeBtn.classList.toggle("on", isXmasTheme);
+          themeBtn.setAttribute("aria-checked", String(isXmasTheme));
+        }
+        if (themeLbl) themeLbl.textContent = isXmasTheme ? "Giao diện: 🎄 Giáng Sinh" : "Giao diện: 👑 Hoàng Kim";
+        if (badgeTxt) badgeTxt.textContent = isXmasTheme ? "❄ Giáng Sinh Đỏ · OcenHubV3 Hoàng Kim ❄" : "OcenHubV3 · Phiên bản Hoàng Kim";
+      }
+      applyTheme();
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          isXmasTheme = !isXmasTheme;
+          applyTheme();
+          try { localStorage.setItem(THEME_KEY, isXmasTheme ? "xmas" : "gold"); } catch (_) {}
+          showToast(isXmasTheme ? "🎄 Đã bật giao diện Giáng Sinh!" : "👑 Đã chuyển về Hoàng Kim cổ điển!");
+        });
+      }
     })();
   </script>
 </body>
