@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://lamhubvn.mooo.com/preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #070503;
@@ -86,7 +86,7 @@
       z-index: 0;
       pointer-events: none;
       display: block;
-      will-change: transform;
+      will-change: auto;
     }
 
     .ambient-vignette {
@@ -653,7 +653,7 @@
 
     .section-eyebrow {
       display: inline-block;
-      color: var(--gold-300);
+      color: #fda4af;
       font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -668,7 +668,7 @@
       letter-spacing: -0.01em;
       line-height: 1.24;
       padding-bottom: 4px;
-      background: linear-gradient(180deg, #fff9e3 0%, #f5b921 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #fecdd3 35%, #ef4444 74%, #dc2626 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -1583,6 +1583,39 @@
 
     .control-drawer.open { display: flex; }
 
+    .drawer-time-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 130, 0.28);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .drawer-time-readout strong {
+      color: #fff3c4;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+    }
+
+    body.lite-mode *,
+    body.lite-mode *::before,
+    body.lite-mode *::after {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    body.lite-mode .logo-frame-ring,
+    body.lite-mode .gold-run::before,
+    body.lite-mode .gold-run::after {
+      animation: none !important;
+    }
+
     .drawer-head {
       display: flex;
       align-items: center;
@@ -1594,7 +1627,7 @@
     .drawer-head span {
       font-weight: 800;
       font-size: 0.89rem;
-      color: var(--gold-200);
+      color: #fecdd3;
     }
 
     .drawer-close {
@@ -1620,11 +1653,11 @@
       font-weight: 600;
     }
 
-    .ctrl-label strong { color: var(--gold-200); }
+    .ctrl-label strong { color: #fda4af; }
 
     input[type="range"] {
       width: 100%;
-      accent-color: #f5b921;
+      accent-color: #ef4444;
       cursor: pointer;
     }
 
@@ -2362,11 +2395,31 @@
     .l-H::before {
       clip-path: polygon(0% 100%, 6% 48%, 20% 12%, 36% 24%, 46% 68%, 58% 66%, 70% 18%, 86% 14%, 96% 54%, 100% 100%, 82% 84%, 66% 96%, 50% 80%, 34% 96%, 16% 84%);
     }
+    /* Two separate plush pillowy snow caps on U's left & right arms (NO horizontal bar across the gap!) */
     .l-U::before {
-      left: -4% !important;
-      right: -4% !important;
-      height: 0.20em !important;
-      clip-path: polygon(0% 100%, 6% 42%, 18% 14%, 32% 32%, 38% 82%, 62% 80%, 72% 24%, 86% 10%, 96% 46%, 100% 100%, 76% 86%, 24% 86%);
+      left: 5% !important;
+      right: auto !important;
+      width: 28% !important;
+      top: 0.03em !important;
+      height: 0.19em !important;
+      border-radius: 50% 50% 40% 40% !important;
+      clip-path: polygon(0% 100%, 8% 35%, 36% 6%, 72% 14%, 96% 48%, 100% 100%, 68% 82%, 32% 86%) !important;
+    }
+    .l-U::after {
+      content: "" !important;
+      position: absolute !important;
+      right: 5% !important;
+      left: auto !important;
+      top: 0.03em !important;
+      width: 28% !important;
+      height: 0.19em !important;
+      font-size: inherit !important;
+      opacity: 1 !important;
+      border-radius: 50% 50% 40% 40% !important;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 78%, rgba(186, 230, 253, 0.92) 100%) !important;
+      box-shadow: 0 2px 5px rgba(56, 189, 248, 0.32) !important;
+      clip-path: polygon(0% 100%, 10% 38%, 40% 8%, 74% 12%, 96% 46%, 100% 100%, 66% 84%, 30% 82%) !important;
+      pointer-events: none !important;
     }
     .l-B::before {
       clip-path: polygon(0% 100%, 4% 54%, 18% 20%, 40% 6%, 62% 18%, 82% 34%, 96% 68%, 100% 100%, 74% 84%, 44% 96%, 18% 82%);
@@ -2414,13 +2467,83 @@
     .l-A::before { left: 26% !important; right: 26% !important; }
     .l-M::before { left: 6% !important; right: 6% !important; }
     .l-H::before { left: 8% !important; right: 8% !important; }
-    .l-U::before { left: 8% !important; right: 8% !important; height: 0.16em !important; }
+    .l-U::before { left: 5% !important; right: auto !important; width: 28% !important; height: 0.19em !important; }
     .l-B::before { left: 8% !important; right: 18% !important; }
 
     /* Place the 3 ice drips neatly UNDER letter bars */
     .ice-drip.d1 { left: 46% !important; top: 0.62em !important; height: 0.24em !important; }
     .ice-drip.d2 { left: 46% !important; top: 0.56em !important; height: 0.26em !important; }
     .ice-drip.d3 { left: 44% !important; top: 0.86em !important; height: 0.22em !important; }
+
+        .hero-center-emblem, .hero-title-wrap, .hero-title {
+      user-select: none;
+      -webkit-user-select: none;
+      caret-color: transparent;
+    }
+    /* Bigger glowing Christmas tree on A */
+    .l-A .xmas-mini-tree {
+      width: 1.18em !important;
+      height: 1.08em !important;
+      top: -1.00em !important;
+      filter: drop-shadow(0 0 9px rgba(253, 224, 71, 0.38)) !important;
+    }
+    /* Sleeker prettier Rudolph on B */
+    .l-B .standing-deer {
+      width: 1.02em !important;
+      height: 0.88em !important;
+      top: -0.80em !important;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5)) !important;
+    }
+    /* Extra Festive Garland Lights, Hanging Baubles & Holly Wreath Corners */
+    .xmas-garland {
+      position: absolute;
+      top: -2px;
+      left: 10%;
+      right: 10%;
+      height: 28px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .xmas-bauble {
+      position: absolute;
+      top: 6px;
+      width: 24px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+      transform-origin: top center;
+      animation: baubleSwing 3.4s ease-in-out infinite;
+    }
+    .xmas-bauble.left { left: 46px; }
+    .xmas-bauble.right { right: 46px; animation-delay: -1.6s; }
+    @keyframes baubleSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .xmas-holly {
+      position: absolute;
+      bottom: -8px;
+      width: 38px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+    }
+    .xmas-holly.left { left: -6px; transform: rotate(-12deg); }
+    .xmas-holly.right { right: -6px; transform: scaleX(-1) rotate(-12deg); }
+    .garland-bulb {
+      animation: treeTwinkle 1.7s ease-in-out infinite alternate;
+    }
+    .garland-bulb.g2 { animation-delay: 0.45s; }
+    .garland-bulb.g3 { animation-delay: 0.9s; }
+    .garland-bulb.g4 { animation-delay: 1.3s; }
+    @media (max-width: 640px) {
+      .xmas-bauble.left { left: 32px; }
+      .xmas-bauble.right { right: 32px; }
+      .xmas-bauble { width: 18px; height: 28px; }
+      .xmas-holly { width: 30px; height: 20px; }
+    }
 
     /* Mini Christmas tree anchored squarely on top of letter A */
     .l-A .xmas-mini-tree {
@@ -2570,6 +2693,177 @@
       background: rgba(6, 4, 2, 0.92) !important;
       border-top-color: rgba(245, 185, 33, 0.28) !important;
     }
+  
+    /* === Soft Rounded Holiday Font (Fredoka) + Clean Anchored Snow Caps (ZERO floating dashes!) === */
+    .hero-title {
+      font-family: "Fredoka", "Be Vietnam Pro", sans-serif !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    .l-letter::after {
+      display: none !important;
+      content: none !important;
+    }
+
+    .l-letter::before {
+      content: "" !important;
+      position: absolute !important;
+      top: 0.08em !important;
+      height: 0.17em !important;
+      left: 6% !important;
+      right: 6% !important;
+      width: auto !important;
+      border-radius: 999px !important;
+      clip-path: none !important;
+      background:
+        radial-gradient(ellipse 36% 110% at 50% 60%, #ffffff 0%, #e0f2fe 74%, transparent 78%) !important;
+      box-shadow: none !important;
+      filter: drop-shadow(0 2px 3px rgba(56, 189, 248, 0.35)) !important;
+      pointer-events: none !important;
+      -webkit-text-fill-color: initial !important;
+      opacity: 1 !important;
+    }
+
+    /* L: single cute puff resting cleanly on top-left stroke */
+    .l-L::before {
+      left: 4% !important;
+      right: auto !important;
+      width: 34% !important;
+      background: radial-gradient(ellipse 95% 95% at 50% 68%, #ffffff 0%, #e0f2fe 74%, transparent 80%) !important;
+    }
+    /* A: plump rounded snow cap hugging the apex */
+    .l-A::before {
+      left: 24% !important;
+      right: 24% !important;
+      background: radial-gradient(ellipse 95% 95% at 50% 68%, #ffffff 0%, #e0f2fe 74%, transparent 80%) !important;
+    }
+    /* M: TWO perfectly matched puffs using one single layer (zero floating dash!) */
+    .l-M::before {
+      left: 2% !important;
+      right: 2% !important;
+      background:
+        radial-gradient(ellipse 32% 100% at 18% 72%, #ffffff 0%, #e0f2fe 74%, transparent 80%),
+        radial-gradient(ellipse 32% 100% at 82% 72%, #ffffff 0%, #e0f2fe 74%, transparent 80%) !important;
+    }
+    /* H: TWO perfectly matched puffs on the left & right stems */
+    .l-H::before {
+      left: 4% !important;
+      right: 4% !important;
+      background:
+        radial-gradient(ellipse 34% 100% at 18% 72%, #ffffff 0%, #e0f2fe 74%, transparent 80%),
+        radial-gradient(ellipse 34% 100% at 82% 72%, #ffffff 0%, #e0f2fe 74%, transparent 80%) !important;
+    }
+    /* U: TWO perfectly matched puffs on the left & right arms (zero bridge, zero floating dash!) */
+    .l-U::before {
+      left: 4% !important;
+      right: 4% !important;
+      background:
+        radial-gradient(ellipse 34% 100% at 18% 72%, #ffffff 0%, #e0f2fe 74%, transparent 80%),
+        radial-gradient(ellipse 34% 100% at 82% 72%, #ffffff 0%, #e0f2fe 74%, transparent 80%) !important;
+    }
+    /* B: plush rounded puff across top shoulder */
+    .l-B::before {
+      left: 6% !important;
+      right: 20% !important;
+      background: radial-gradient(ellipse 96% 95% at 50% 68%, #ffffff 0%, #e0f2fe 74%, transparent 80%) !important;
+    }
+
+    /* Pin baubles & garland COMPLETELY STILL + luminous sparkling twinkle on fairy lights! */
+    .xmas-bauble {
+      animation: none !important;
+      transform: none !important;
+    }
+    .xmas-garland {
+      z-index: 2 !important;
+    }
+    .garland-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 0 6px currentColor);
+      animation: fairySparkle 1.9s ease-in-out infinite alternate !important;
+    }
+    .garland-bulb.g2 { animation-delay: 0.45s !important; animation-duration: 2.2s !important; }
+    .garland-bulb.g3 { animation-delay: 0.9s !important; animation-duration: 1.7s !important; }
+    .garland-bulb.g4 { animation-delay: 1.35s !important; animation-duration: 2.4s !important; }
+    @keyframes fairySparkle {
+      0% { opacity: 0.35; transform: scale(0.82); }
+      55% { opacity: 1; transform: scale(1.18); }
+      100% { opacity: 0.72; transform: scale(0.98); }
+    }
+
+  
+    /* Refined snug snow puffs & delicate short icicles for rounded Fredoka letters */
+    .l-letter::before {
+      top: 0.05em !important;
+      height: 0.14em !important;
+    }
+    .l-L::before { left: 2% !important; width: 30% !important; }
+    .l-A::before { left: 27% !important; right: 27% !important; top: 0.04em !important; }
+    .l-M::before { left: 1% !important; right: 1% !important; }
+    .l-H::before { left: 3% !important; right: 3% !important; }
+    .l-U::before { left: 3% !important; right: 3% !important; }
+    .l-B::before { left: 5% !important; right: 24% !important; }
+
+    .ice-drip.d1 { left: 46% !important; top: 0.65em !important; height: 0.15em !important; width: 0.055em !important; }
+    .ice-drip.d2 { left: 46% !important; top: 0.57em !important; height: 0.16em !important; width: 0.055em !important; }
+    .ice-drip.d3 { left: 44% !important; top: 0.87em !important; height: 0.14em !important; width: 0.055em !important; }
+
+  
+    /* Physically grounded snow caps resting flush on Fredoka letters (zero gap, sloped natural drape!) */
+    .l-letter::before {
+      top: 0.13em !important;
+      height: 0.16em !important;
+      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.32)) !important;
+    }
+    .l-L::before {
+      left: 5% !important;
+      right: auto !important;
+      width: 28% !important;
+      background:
+        radial-gradient(ellipse 96% 96% at 50% 82%, #ffffff 0%, #e0f2fe 76%, transparent 82%) !important;
+    }
+    .l-A::before {
+      left: 25% !important;
+      right: 25% !important;
+      top: 0.11em !important;
+      height: 0.18em !important;
+      background:
+        radial-gradient(ellipse 72% 85% at 50% 78%, #ffffff 0%, #e0f2fe 76%, transparent 82%),
+        radial-gradient(ellipse 30% 60% at 24% 96%, #f0f9ff 0%, #bae6fd 72%, transparent 80%),
+        radial-gradient(ellipse 30% 60% at 76% 96%, #f0f9ff 0%, #bae6fd 72%, transparent 80%) !important;
+    }
+    .l-M::before {
+      left: 4% !important;
+      right: 4% !important;
+      background:
+        radial-gradient(ellipse 28% 96% at 17% 84%, #ffffff 0%, #e0f2fe 76%, transparent 82%),
+        radial-gradient(ellipse 28% 96% at 83% 84%, #ffffff 0%, #e0f2fe 76%, transparent 82%) !important;
+    }
+    .l-H::before {
+      left: 5% !important;
+      right: 5% !important;
+      background:
+        radial-gradient(ellipse 30% 96% at 17% 84%, #ffffff 0%, #e0f2fe 76%, transparent 82%),
+        radial-gradient(ellipse 30% 96% at 83% 84%, #ffffff 0%, #e0f2fe 76%, transparent 82%) !important;
+    }
+    .l-U::before {
+      left: 5% !important;
+      right: 5% !important;
+      background:
+        radial-gradient(ellipse 30% 96% at 17% 84%, #ffffff 0%, #e0f2fe 76%, transparent 82%),
+        radial-gradient(ellipse 30% 96% at 83% 84%, #ffffff 0%, #e0f2fe 76%, transparent 82%) !important;
+    }
+    .l-B::before {
+      left: 6% !important;
+      right: 22% !important;
+      top: 0.12em !important;
+      height: 0.17em !important;
+      background:
+        radial-gradient(ellipse 76% 88% at 44% 82%, #ffffff 0%, #e0f2fe 76%, transparent 82%),
+        radial-gradient(ellipse 34% 68% at 84% 96%, #f0f9ff 0%, #bae6fd 72%, transparent 80%) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2708,6 +3002,57 @@
       </div>
 
       <div class="hero-center-emblem">
+        <!-- Twinkling Christmas Fairy Lights Garland along top inner edge -->
+        <svg class="xmas-garland" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,4 Q60,22 120,6 Q180,24 240,6 Q300,22 360,4" fill="none" stroke="rgba(255,224,150,0.65)" stroke-width="1.5"/>
+          <circle class="garland-bulb" cx="30" cy="12" r="4.2" style="color:#ff4d6d" fill="#ff4d6d"/>
+          <circle class="garland-bulb g2" cx="65" cy="15" r="4.0" style="color:#fde047" fill="#fde047"/>
+          <circle class="garland-bulb g3" cx="100" cy="10" r="4.2" style="color:#4ade80" fill="#4ade80"/>
+          <circle class="garland-bulb g4" cx="140" cy="12" r="4.2" style="color:#38bdf8" fill="#38bdf8"/>
+          <circle class="garland-bulb" cx="180" cy="16" r="4.5" style="color:#ff4d6d" fill="#ff4d6d"/>
+          <circle class="garland-bulb g2" cx="220" cy="12" r="4.2" style="color:#fde047" fill="#fde047"/>
+          <circle class="garland-bulb g3" cx="260" cy="10" r="4.2" style="color:#4ade80" fill="#4ade80"/>
+          <circle class="garland-bulb g4" cx="295" cy="15" r="4.0" style="color:#38bdf8" fill="#38bdf8"/>
+          <circle class="garland-bulb" cx="330" cy="12" r="4.2" style="color:#ff4d6d" fill="#ff4d6d"/>
+        </svg>
+
+        <!-- Hanging Ruby Bauble Left -->
+        <svg class="xmas-bauble left" viewBox="0 0 28 40" aria-hidden="true">
+          <line x1="14" y1="0" x2="14" y2="12" stroke="#fde68a" stroke-width="1.4"/>
+          <rect x="10.5" y="10" width="7" height="4" rx="1" fill="#f59e0b"/>
+          <circle cx="14" cy="24" r="10.5" fill="#dc2626" stroke="#fecaca" stroke-width="0.9"/>
+          <path d="M5 24 Q14 29 23 24" fill="none" stroke="#fde047" stroke-width="1.6"/>
+          <circle cx="10" cy="19.5" r="2.2" fill="rgba(255,255,255,0.72)"/>
+        </svg>
+
+        <!-- Hanging Emerald-Gold Bauble Right -->
+        <svg class="xmas-bauble right" viewBox="0 0 28 40" aria-hidden="true">
+          <line x1="14" y1="0" x2="14" y2="12" stroke="#fde68a" stroke-width="1.4"/>
+          <rect x="10.5" y="10" width="7" height="4" rx="1" fill="#f59e0b"/>
+          <circle cx="14" cy="24" r="10.5" fill="#16a34a" stroke="#dcfce7" stroke-width="0.9"/>
+          <path d="M5 24 Q14 29 23 24" fill="none" stroke="#fde047" stroke-width="1.6"/>
+          <circle cx="10" cy="19.5" r="2.2" fill="rgba(255,255,255,0.72)"/>
+        </svg>
+
+        <!-- Bottom Corner Holly Clusters -->
+        <svg class="xmas-holly left" viewBox="0 0 42 28" aria-hidden="true">
+          <path d="M21,14 Q10,4 3,12 Q9,18 21,14 Z" fill="#15803d" stroke="#86efac" stroke-width="0.8"/>
+          <path d="M21,14 Q32,4 39,12 Q33,18 21,14 Z" fill="#166534" stroke="#86efac" stroke-width="0.8"/>
+          <path d="M21,14 Q14,22 21,27 Q28,22 21,14 Z" fill="#15803d"/>
+          <circle cx="18" cy="13" r="3.4" fill="#ef4444"/>
+          <circle cx="24" cy="13" r="3.4" fill="#dc2626"/>
+          <circle cx="21" cy="17.5" r="3.4" fill="#ff4d6d"/>
+          <circle cx="17" cy="12" r="1.0" fill="#ffe4e6"/>
+        </svg>
+        <svg class="xmas-holly right" viewBox="0 0 42 28" aria-hidden="true">
+          <path d="M21,14 Q10,4 3,12 Q9,18 21,14 Z" fill="#15803d" stroke="#86efac" stroke-width="0.8"/>
+          <path d="M21,14 Q32,4 39,12 Q33,18 21,14 Z" fill="#166534" stroke="#86efac" stroke-width="0.8"/>
+          <path d="M21,14 Q14,22 21,27 Q28,22 21,14 Z" fill="#15803d"/>
+          <circle cx="18" cy="13" r="3.4" fill="#ef4444"/>
+          <circle cx="24" cy="13" r="3.4" fill="#dc2626"/>
+          <circle cx="21" cy="17.5" r="3.4" fill="#ff4d6d"/>
+          <circle cx="17" cy="12" r="1.0" fill="#ffe4e6"/>
+        </svg>
         <!-- Hanging Candy Cane Left -->
         <svg class="xmas-candy xmas-candy-left" viewBox="0 0 36 56" aria-hidden="true">
           <path d="M26 14 A8 8 0 0 0 10 14 L10 48" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
@@ -2757,25 +3102,30 @@
             <circle class="tree-light" cx="45" cy="38" r="2.4" fill="#ff4d6d"/>
             <!-- Shining Golden Star Topper -->
             <path d="M32 0.8 L34.2 5.6 L39.5 6.1 L35.4 9.5 L36.6 14.6 L32 11.9 L27.4 14.6 L28.6 9.5 L24.5 6.1 L29.8 5.6 Z" fill="#ffd059" stroke="#fff8de" stroke-width="0.8"/>
-          </svg><i class="ice-drip d1"></i></span><span class="l-letter l-M">M</span><span class="l-gap"></span><span class="l-letter l-H">H<i class="ice-drip d2"></i></span><span class="l-letter l-U">U</span><span class="l-letter l-B">B<svg class="standing-deer" viewBox="0 0 64 56" aria-hidden="true">
-              <!-- Ground shadow -->
-              <ellipse cx="30" cy="52" rx="16" ry="2.2" fill="rgba(0,0,0,0.28)"/>
-              <!-- Elegant antlers -->
-              <path d="M41 18 L43 5 M42 12 L37 8 M43 9 L48 6 M38 18 L34 6 M36 12 L31 10" stroke="#fde68a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-              <!-- Slender legs standing firmly on top of letter B -->
-              <path d="M18 35 L15 51 M22 35 L22 51 M34 34 L36 51 M38 33 L41 51" stroke="#b45309" stroke-width="2.9" stroke-linecap="round"/>
-              <!-- Hooves -->
-              <path d="M14 51 L16 51 M21 51 L23 51 M35 51 L37 51 M40 51 L42 51" stroke="#451a03" stroke-width="3.2" stroke-linecap="round"/>
-              <!-- Sleek body & arched neck -->
-              <path d="M14 31 Q16 24 27 25 Q35 25 38 17 Q42 14 48 16 Q52 17 51 20 Q46 22 42 23 Q41 33 35 36 Q24 38 14 34 Z" fill="#d97706" stroke="#fde68a" stroke-width="0.9" stroke-linejoin="round"/>
-              <!-- Tail -->
-              <path d="M14 29 Q9 26 11 23" stroke="#fff7ed" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-              <!-- Red collar scarf -->
-              <path d="M36 22 Q41 25 43 21" stroke="#ef4444" stroke-width="3" stroke-linecap="round" fill="none"/>
-              <!-- Eye & glowing Rudolph red nose -->
-              <circle cx="44" cy="18" r="1.2" fill="#1c1917"/>
-              <circle cx="51" cy="18.2" r="2.6" fill="#ff3b5c"/>
-              <circle cx="50.4" cy="17.6" r="0.8" fill="#ffe4e6"/>
+          </svg><i class="ice-drip d1"></i></span><span class="l-letter l-M">M</span><span class="l-gap"></span><span class="l-letter l-H">H<i class="ice-drip d2"></i></span><span class="l-letter l-U">U</span><span class="l-letter l-B">B<svg class="standing-deer" viewBox="0 0 70 60" aria-hidden="true">
+              <ellipse cx="33" cy="55" rx="18" ry="2.4" fill="rgba(0,0,0,0.32)"/>
+              <!-- Branching golden antlers -->
+              <path d="M44 19 L47 4 M46 12 L40 7 M47 9 L53 5 M41 19 L36 6 M39 12 L33 9" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <!-- Cute pointed ear -->
+              <path d="M38 19 Q32 16 33 21 Q36 22 39 20 Z" fill="#b45309"/>
+              <!-- Slender legs + hooves -->
+              <path d="M20 36 L17 53 M25 36 L24 53 M37 35 L39 53 M42 34 L45 53" stroke="#92400e" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M15.5 53 L18.5 53 M22.5 53 L25.5 53 M37.5 53 L40.5 53 M43.5 53 L46.5 53" stroke="#3b1d0a" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- Shaded sleek body & neck -->
+              <path d="M15 32 Q18 24 29 25 Q37 25 41 16 Q46 13 53 16 Q57 17 56 21 Q50 23 45 24 Q44 34 38 37 Q26 40 15 35 Z" fill="#d97706" stroke="#fef3c7" stroke-width="0.9" stroke-linejoin="round"/>
+              <!-- Fluffy cream chest & belly highlight -->
+              <path d="M19 34 Q27 37 36 35 Q40 31 41 25 Q37 31 28 31 Q22 31 19 34 Z" fill="#fde68a" opacity="0.65"/>
+              <!-- Fluffy white tail -->
+              <path d="M15 30 Q9 26 11 22" stroke="#fff7ed" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+              <!-- Cozy Red & Gold Scarf + dangling ribbon + tiny gold bell -->
+              <path d="M39 22 Q44 26 47 21" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+              <path d="M40 24 L37 31" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="44" cy="24.5" r="2.1" fill="#fde047" stroke="#92400e" stroke-width="0.6"/>
+              <!-- Bright expressive eye + gleaming Rudolph red nose -->
+              <circle cx="48" cy="18.2" r="1.4" fill="#1c1917"/>
+              <circle cx="48.5" cy="17.7" r="0.45" fill="#ffffff"/>
+              <circle cx="56" cy="19.0" r="3.0" fill="#ff2e54"/>
+              <circle cx="55.1" cy="18.1" r="1.0" fill="#ffe4e6"/>
             </svg><i class="ice-drip d3"></i></span>
           </h1>
         </div>
@@ -2999,6 +3349,14 @@
                 <div>
                   <h4>DevXMC Launcher</h4>
                   <span>Nhà tài trợ mới · Ghé thăm ↗</span>
+                </div>
+              </a>
+
+              <a class="sponsor-item" href="https://khanhcodex.wispbyte.org/" target="_blank" rel="noopener noreferrer">
+                <div class="sponsor-badge" aria-hidden="true">💻</div>
+                <div>
+                  <h4>Khanh CodeX</h4>
+                  <span>Bạn đồng hành · Ghé thăm ↗</span>
                 </div>
               </a>
 
@@ -3305,47 +3663,52 @@
       <circle cx="12" cy="12" r="3"></circle>
       <path d="M12 3v2M12 19v2M3 12h2M19 12h2"></path>
     </svg>
-    <span>Điều chỉnh hào quang</span>
+    <span>Điều chỉnh đồng hồ</span>
   </button>
 
-  <aside class="control-drawer" id="controlDrawer" aria-label="Bảng điều chỉnh vòng tròn vàng">
+  <aside class="control-drawer" id="controlDrawer" aria-label="Bảng tùy chỉnh đồng hồ Giáng Sinh">
     <div class="drawer-head">
-      <span>✦ Hào Quang Phật Tổ</span>
+      <span>🎄 Đồng Hồ Giáng Sinh</span>
       <button class="drawer-close" id="drawerClose" type="button" aria-label="Đóng bảng">×</button>
+    </div>
+
+    <div class="drawer-time-readout">
+      <span>Giờ hiện tại</span>
+      <strong id="drawerLiveTime">--:--:--</strong>
     </div>
 
     <div class="ctrl-row">
       <label class="ctrl-label" for="tiltRange">
         <span>Góc nghiêng 3D</span>
-        <strong id="tiltVal">58°</strong>
+        <strong id="tiltVal">0°</strong>
       </label>
-      <input type="range" id="tiltRange" min="18" max="82" value="58" />
+      <input type="range" id="tiltRange" min="0" max="360" value="0" />
     </div>
 
     <div class="ctrl-row">
       <label class="ctrl-label" for="speedRange">
-        <span>Tốc độ xoay</span>
+        <span>Tốc độ xoay sao</span>
         <strong id="speedVal">1.0×</strong>
       </label>
-      <input type="range" id="speedRange" min="2" max="30" value="10" />
+      <input type="range" id="speedRange" min="0" max="30" value="10" />
     </div>
 
     <div class="ctrl-row">
       <label class="ctrl-label" for="glowRange">
-        <span>Cường độ hào quang</span>
-        <strong id="glowVal">105%</strong>
+        <span>Độ sáng hào quang</span>
+        <strong id="glowVal">100%</strong>
       </label>
-      <input type="range" id="glowRange" min="35" max="150" value="105" />
+      <input type="range" id="glowRange" min="35" max="150" value="100" />
     </div>
 
     <div class="ctrl-toggle">
       <span>Đi theo khi cuộn</span>
-      <button class="switch-btn on" id="followScrollBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt đi theo khi cuộn"></button>
+      <button class="switch-btn on" id="followScrollBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt đồng hồ đi theo khi cuộn"></button>
     </div>
 
     <div class="ctrl-toggle">
-      <span>Tự phát hào quang (2s)</span>
-      <button class="switch-btn on" id="autoPulseBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt tự động phát hào quang mỗi 2 giây"></button>
+      <span>Tuyết rơi Giáng Sinh</span>
+      <button class="switch-btn on" id="snowToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt hiệu ứng tuyết rơi"></button>
     </div>
 
     <div class="ctrl-toggle">
@@ -3353,13 +3716,8 @@
       <button class="switch-btn" id="liteModeBtn" type="button" role="switch" aria-checked="false" aria-label="Bật tắt chế độ siêu mượt tiết kiệm pin"></button>
     </div>
 
-    <div class="ctrl-toggle">
-      <span id="themeToggleLabel">Giao diện: 🎄 Giáng Sinh</span>
-      <button class="switch-btn on" id="themeToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Chuyển đổi giao diện Giáng Sinh và Hoàng Kim"></button>
-    </div>
-
-    <button class="btn btn-gold" id="drawerBurstBtn" type="button" style="width: 100%; padding: 10px 14px; font-size: 0.86rem;">
-      ✦ Kích hoạt sóng hào quang
+    <button class="btn btn-gold" id="drawerResetBtn" type="button" style="width: 100%; padding: 10px 14px; font-size: 0.85rem;">
+      ↺ Đặt lại góc chuẩn
     </button>
   </aside>
 
@@ -3669,32 +4027,32 @@
         updateYtUI();
       }, 1000);
 
-      // ---------- Halo Control Drawer State ----------
+      // ---------- Christmas 3D Clock Control Drawer State ----------
       const state = {
-        tiltDeg: 58,
+        tiltDeg: 0,
         speed: 1.0,
-        glow: 1.05,
+        glow: 1.0,
         followScroll: true,
-        autoPulse: true,
+        snowOn: true,
         liteMode: false,
       };
 
       try {
-        const saved = localStorage.getItem("lamhub_gold_halo_v2");
+        const saved = localStorage.getItem("lamhub_xmas_clock_v3");
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (typeof parsed.tiltDeg === "number") state.tiltDeg = parsed.tiltDeg;
-          if (typeof parsed.speed === "number") state.speed = parsed.speed;
-          if (typeof parsed.glow === "number") state.glow = parsed.glow;
+          if (typeof parsed.tiltDeg === "number") state.tiltDeg = Math.max(0, Math.min(360, parsed.tiltDeg));
+          if (typeof parsed.speed === "number") state.speed = Math.max(0, Math.min(3.0, parsed.speed));
+          if (typeof parsed.glow === "number") state.glow = Math.max(0.35, Math.min(1.5, parsed.glow));
           if (typeof parsed.followScroll === "boolean") state.followScroll = parsed.followScroll;
-          if (typeof parsed.autoPulse === "boolean") state.autoPulse = parsed.autoPulse;
+          if (typeof parsed.snowOn === "boolean") state.snowOn = parsed.snowOn;
           if (typeof parsed.liteMode === "boolean") state.liteMode = parsed.liteMode;
         }
       } catch (_) {}
 
       function persistState() {
         try {
-          localStorage.setItem("lamhub_gold_halo_v2", JSON.stringify(state));
+          localStorage.setItem("lamhub_xmas_clock_v3", JSON.stringify(state));
         } catch (_) {}
       }
 
@@ -3708,10 +4066,22 @@
       const speedVal = document.getElementById("speedVal");
       const glowVal = document.getElementById("glowVal");
       const followScrollBtn = document.getElementById("followScrollBtn");
-      const autoPulseBtn = document.getElementById("autoPulseBtn");
+      const snowToggleBtn = document.getElementById("snowToggleBtn");
       const liteModeBtn = document.getElementById("liteModeBtn");
+      const drawerResetBtn = document.getElementById("drawerResetBtn");
+      const drawerLiveTime = document.getElementById("drawerLiveTime");
+
+      function updateDrawerClock() {
+        if (!drawerLiveTime) return;
+        const d = new Date();
+        const p2 = (n) => String(n).padStart(2, "0");
+        drawerLiveTime.textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+      }
+      updateDrawerClock();
+      setInterval(updateDrawerClock, 1000);
 
       function syncControls() {
+        document.body.classList.toggle("lite-mode", state.liteMode);
         if (tiltRange) tiltRange.value = String(state.tiltDeg);
         if (speedRange) speedRange.value = String(Math.round(state.speed * 10));
         if (glowRange) glowRange.value = String(Math.round(state.glow * 100));
@@ -3722,9 +4092,9 @@
           followScrollBtn.classList.toggle("on", state.followScroll);
           followScrollBtn.setAttribute("aria-checked", String(state.followScroll));
         }
-        if (autoPulseBtn) {
-          autoPulseBtn.classList.toggle("on", state.autoPulse);
-          autoPulseBtn.setAttribute("aria-checked", String(state.autoPulse));
+        if (snowToggleBtn) {
+          snowToggleBtn.classList.toggle("on", state.snowOn);
+          snowToggleBtn.setAttribute("aria-checked", String(state.snowOn));
         }
         if (liteModeBtn) {
           liteModeBtn.classList.toggle("on", state.liteMode);
@@ -3772,15 +4142,15 @@
           state.followScroll = !state.followScroll;
           syncControls();
           persistState();
-          showToast(state.followScroll ? "Đã bật đi theo khi cuộn" : "Đã cố định vòng tròn");
+          showToast(state.followScroll ? "Đã bật đi theo khi cuộn" : "Đã cố định đồng hồ");
         });
       }
-      if (autoPulseBtn) {
-        autoPulseBtn.addEventListener("click", () => {
-          state.autoPulse = !state.autoPulse;
+      if (snowToggleBtn) {
+        snowToggleBtn.addEventListener("click", () => {
+          state.snowOn = !state.snowOn;
           syncControls();
           persistState();
-          showToast(state.autoPulse ? "✦ Đã bật tự phát hào quang mỗi 1,5s" : "Đã tắt tự phát hào quang");
+          showToast(state.snowOn ? "❄️ Đã bật tuyết rơi Giáng Sinh" : "Đã tắt tuyết rơi");
         });
       }
       if (liteModeBtn) {
@@ -3788,7 +4158,20 @@
           state.liteMode = !state.liteMode;
           syncControls();
           persistState();
-          showToast(state.liteMode ? "⚡ Đã bật chế độ Siêu Mượt (Lite)" : "Đã bật đồ họa đầy đủ");
+          resizeCanvas();
+          showToast(state.liteMode ? "⚡ Đã bật Siêu Mượt (Lite)" : "✨ Đã bật đồ họa đầy đủ");
+        });
+      }
+      if (drawerResetBtn) {
+        drawerResetBtn.addEventListener("click", () => {
+          state.tiltDeg = 0;
+          state.speed = 1.0;
+          state.glow = 1.0;
+          state.followScroll = true;
+          state.snowOn = true;
+          syncControls();
+          persistState();
+          showToast("↺ Đã đặt lại góc đồng hồ chuẩn!");
         });
       }
 
@@ -3862,44 +4245,99 @@
           g.fillRect(-half, -half, half * 2, half * 2);
         });
 
-        // 2. Classic Circular Roman-Numeral Clock Dial
-        clockDialSprite = makeSprite(S, (g) => {
-          // Subtle glass face
-          const face = g.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 0.98);
-          face.addColorStop(0, "rgba(65, 10, 18, 0.32)");
-          face.addColorStop(0.75, "rgba(38, 6, 12, 0.44)");
-          face.addColorStop(1, "rgba(20, 3, 6, 0.12)");
+        // 2. Stationary Ornate Christmas Gold & Frost Outer Bezel + Roman-Numeral Clock Dial
+        clockDialSprite = makeSprite(S * 2, (g) => {
+          g.scale(2, 2);
+          // Soft ruby-velvet radial face for sharp contrast
+          const face = g.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 1.02);
+          face.addColorStop(0, "rgba(75, 12, 22, 0.34)");
+          face.addColorStop(0.72, "rgba(40, 6, 14, 0.48)");
+          face.addColorStop(0.96, "rgba(22, 3, 8, 0.56)");
+          face.addColorStop(1, "rgba(20, 3, 6, 0.0)");
           g.fillStyle = face;
           g.beginPath();
-          g.arc(0, 0, r * 0.98, 0, Math.PI * 2);
+          g.arc(0, 0, r * 1.02, 0, Math.PI * 2);
           g.fill();
 
-          bakedGlowRing(g, r * 0.98, 2.8, 0.90);
-          bakedGlowRing(g, r * 0.89, 1.4, 0.62);
-          bakedGlowRing(g, r * 0.54, 1.3, 0.48, [6, 7]);
+          // Outer stationary ornate frosted-gold & crimson bezel rings
+          bakedGlowRing(g, r * 1.08, 2.2, 0.72);
+          bakedGlowRing(g, r * 1.02, 3.4, 0.92);
+          bakedGlowRing(g, r * 0.95, 1.4, 0.65);
+          bakedGlowRing(g, r * 0.87, 1.2, 0.52);
+          bakedGlowRing(g, r * 0.53, 1.1, 0.40, [6, 7]);
+
+          // Decorative beaded pearls around the stationary outer ring (alternating gold, ice-white, ruby)
+          const beads = 48;
+          for (let i = 0; i < beads; i++) {
+            const a = (i / beads) * Math.PI * 2 - Math.PI / 2;
+            const bx = Math.cos(a) * (r * 1.05);
+            const by = Math.sin(a) * (r * 1.05);
+            const isQuarter = i % 12 === 0;
+            const isHour = i % 4 === 0;
+            g.beginPath();
+            g.arc(bx, by, isQuarter ? 4.4 : (isHour ? 2.9 : 1.7), 0, Math.PI * 2);
+            if (isQuarter) {
+              g.fillStyle = "#e0f2fe";
+            } else if (isHour) {
+              g.fillStyle = "#fde68a";
+            } else {
+              g.fillStyle = i % 2 === 0 ? "rgba(255, 224, 150, 0.72)" : "rgba(248, 113, 113, 0.72)";
+            }
+            g.fill();
+          }
+
+          // 4 Crisp stationary snowflake pips at XII / III / VI / IX outer corners
+          for (let q = 0; q < 4; q++) {
+            const a = (q / 4) * Math.PI * 2 - Math.PI / 2;
+            const sx = Math.cos(a) * (r * 1.14);
+            const sy = Math.sin(a) * (r * 1.14);
+            g.save();
+            g.translate(sx, sy);
+            g.strokeStyle = "rgba(224, 242, 254, 0.92)";
+            g.lineWidth = 1.6;
+            for (let k = 0; k < 3; k++) {
+              g.save();
+              g.rotate((k * Math.PI) / 3);
+              g.beginPath();
+              g.moveTo(0, -6.5);
+              g.lineTo(0, 6.5);
+              g.stroke();
+              g.restore();
+            }
+            g.beginPath();
+            g.arc(0, 0, 1.8, 0, Math.PI * 2);
+            g.fillStyle = "#ffffff";
+            g.fill();
+            g.restore();
+          }
 
           // 60 precision ticks
           for (let i = 0; i < 60; i++) {
             const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
             const isHr = i % 5 === 0;
-            const iR = r * (isHr ? 0.80 : 0.85);
-            const oR = r * 0.885;
-            g.strokeStyle = isHr ? "rgba(255, 240, 186, 0.96)" : "rgba(255, 180, 190, 0.48)";
-            g.lineWidth = isHr ? 2.6 : 1.2;
+            const iR = r * (isHr ? 0.79 : 0.835);
+            const oR = r * 0.868;
+            g.strokeStyle = isHr ? "rgba(255, 240, 186, 0.98)" : "rgba(255, 196, 206, 0.48)";
+            g.lineWidth = isHr ? 2.8 : 1.2;
             g.beginPath();
             g.moveTo(Math.cos(a) * iR, Math.sin(a) * iR);
             g.lineTo(Math.cos(a) * oR, Math.sin(a) * oR);
             g.stroke();
           }
 
-          // Crisp Roman Numerals (XII - XI)
-          g.fillStyle = "rgba(255, 246, 214, 0.96)";
-          g.font = `800 ${Math.round(r * 0.105)}px "Be Vietnam Pro", Georgia, serif`;
+          // High-contrast crisp Roman Numerals (XII - XI) — always upright & stationary!
+          g.fillStyle = "#fff8e1";
+          g.font = `800 ${Math.round(r * 0.108)}px "Be Vietnam Pro", Georgia, serif`;
           g.textAlign = "center";
           g.textBaseline = "middle";
           for (let h = 0; h < 12; h++) {
             const a = (h / 12) * Math.PI * 2 - Math.PI / 2;
-            g.fillText(ROMANS[h], Math.cos(a) * (r * 0.70), Math.sin(a) * (r * 0.70));
+            const nx = Math.cos(a) * (r * 0.695);
+            const ny = Math.sin(a) * (r * 0.695);
+            g.lineWidth = 3.2;
+            g.strokeStyle = "rgba(35, 6, 12, 0.85)";
+            g.strokeText(ROMANS[h], nx, ny);
+            g.fillText(ROMANS[h], nx, ny);
           }
         });
 
@@ -4205,29 +4643,37 @@
           g.stroke();
         });
 
-        // 9. Soft Cached Snowflake Sprite
-        snowSprite = makeSprite(32, (g) => {
-          const sg = g.createRadialGradient(0, 0, 0, 0, 0, 15);
+        // 9. Crisp 6-Pointed Crystalline Star Snowflake Sprite
+        snowSprite = makeSprite(36, (g) => {
+          const sg = g.createRadialGradient(0, 0, 0, 0, 0, 17);
           sg.addColorStop(0, "rgba(255, 255, 255, 1)");
-          sg.addColorStop(0.38, "rgba(248, 252, 255, 0.92)");
-          sg.addColorStop(0.72, "rgba(255, 232, 236, 0.34)");
+          sg.addColorStop(0.28, "rgba(224, 242, 254, 0.88)");
+          sg.addColorStop(0.68, "rgba(224, 242, 254, 0.22)");
           sg.addColorStop(1, "rgba(255, 255, 255, 0)");
           g.fillStyle = sg;
           g.beginPath();
-          g.arc(0, 0, 15, 0, Math.PI * 2);
+          g.arc(0, 0, 17, 0, Math.PI * 2);
           g.fill();
           g.strokeStyle = "rgba(255, 255, 255, 0.98)";
-          g.lineWidth = 1.6;
+          g.lineWidth = 1.4;
           g.lineCap = "round";
-          for (let i = 0; i < 3; i++) {
+          for (let i = 0; i < 6; i++) {
             g.save();
             g.rotate((i * Math.PI) / 3);
             g.beginPath();
-            g.moveTo(0, -8.5);
-            g.lineTo(0, 8.5);
+            g.moveTo(0, 0);
+            g.lineTo(0, -12.5);
+            g.moveTo(0, -7.5);
+            g.lineTo(-3.2, -10.2);
+            g.moveTo(0, -7.5);
+            g.lineTo(3.2, -10.2);
             g.stroke();
             g.restore();
           }
+          g.beginPath();
+          g.arc(0, 0, 2.0, 0, Math.PI * 2);
+          g.fillStyle = "#ffffff";
+          g.fill();
         });
 
         // 10. Soft Golden Ember Sprite
@@ -4243,18 +4689,26 @@
         });
       }
 
+      let snowflakes = [];
       function resizeCanvas() {
         width = window.innerWidth;
         height = window.innerHeight;
         // Cap DPR so mobile & laptops stay super cool and smooth
-        dpr = 1; // Keep fill-rate ultra-light so CPU stays cool even on laptops & phones
+        dpr = state.liteMode ? 1 : Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         canvas.style.width = width + "px";
         canvas.style.height = height + "px";
+        canvas.style.transform = "none";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        baseRadius = Math.min(width, height) * (width < 640 ? 0.33 : 0.35);
+        baseRadius = Math.min(width, height) * (width < 640 ? 0.34 : 0.35);
         buildSprites();
+        if (snowflakes && snowflakes.length) {
+          for (let i = 0; i < snowflakes.length; i++) {
+            snowflakes[i].x = Math.random() * width;
+            snowflakes[i].y = Math.random() * height;
+          }
+        }
       }
       resizeCanvas();
 
@@ -4266,7 +4720,7 @@
 
       // Cached Falling Christmas Snowflakes (gentle wind sway, zero CPU spike!)
       const SNOW_COUNT = width < 720 ? 52 : 92;
-      const snowflakes = Array.from({ length: SNOW_COUNT }, () => ({
+      snowflakes = Array.from({ length: SNOW_COUNT }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         size: 10 + Math.random() * 14,
@@ -4306,26 +4760,10 @@
         phase: Math.random() * Math.PI * 2,
       }));
 
-      // Shockwaves (auto-pulses every 1.5s when autoPulse is ON)
-      const shockwaves = [];
-      function triggerShockwave(strength = 1) {
-        if (shockwaves.length >= 3) shockwaves.shift();
-        shockwaves.push({ r: 0.14, alpha: Math.min(0.92 * strength, 1), speed: 0.032 });
-      }
-      setInterval(() => {
-        if (!document.hidden && state.autoPulse && !state.liteMode) {
-          triggerShockwave(0.78);
-        }
-      }, 2000);
+      // Quick hero pulse button (lightweight subtle feedback)
       const heroBurstBtn = document.getElementById("heroBurstBtn");
-      const drawerBurstBtn = document.getElementById("drawerBurstBtn");
       if (heroBurstBtn) heroBurstBtn.addEventListener("click", () => {
-        triggerShockwave(1.2);
-        showToast("✦ Hào quang đang tỏa sáng!");
-      });
-      if (drawerBurstBtn) drawerBurstBtn.addEventListener("click", () => {
-        triggerShockwave(1.2);
-        showToast("✦ Đã phát sóng hào quang!");
+        showToast("🎄 Đồng hồ Giáng Sinh đang chạy chuẩn giờ!");
       });
 
       // Scroll & pointer physics
@@ -4359,8 +4797,8 @@
           return;
         }
 
-        // Smooth ~30fps frame pacing keeps CPU super low with zero visible stutter
-        if (now - lastTime < 30) {
+        // Adaptive frame pacing (~18fps in Lite Mode, ~30fps normal)
+        if (now - lastTime < (state.liteMode ? 55 : 30)) {
           rafId = requestAnimationFrame(render);
           return;
         }
@@ -4371,8 +4809,8 @@
         const prevSmooth = smoothScroll;
         smoothScroll += (targetScroll - smoothScroll) * 0.1;
         scrollVelocity = (smoothScroll - prevSmooth) / Math.max(dt, 0.008);
-        smoothPointerX += (pointerX - smoothPointerX) * 0.06;
-        smoothPointerY += (pointerY - smoothPointerY) * 0.06;
+        smoothPointerX += (pointerX - smoothPointerX) * 0.035;
+        smoothPointerY += (pointerY - smoothPointerY) * 0.035;
 
         const maxScroll = Math.max(document.documentElement.scrollHeight - height, 1);
         const scrollRatio = Math.min(Math.max(smoothScroll / maxScroll, 0), 1);
@@ -4384,140 +4822,377 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        const cx = width * 0.5 + (state.liteMode ? 0 : smoothPointerX * 14);
+        // Always keep full-screen canvas flat so falling snow fills 100% edge-to-edge!
+        if (canvas.style.transform && canvas.style.transform !== "none") {
+          canvas.style.transform = "none";
+        }
+
+        const cx = width * 0.5 + (state.liteMode ? 0 : smoothPointerX * 10);
+        const calmDrift = state.liteMode ? 0 : Math.sin(now * 0.00055) * 1.4;
         const cy = state.followScroll
-          ? height * 0.47 + (state.liteMode ? 0 : smoothPointerY * 10 + Math.sin(now * 0.0011) * 6)
+          ? height * 0.47 + (state.liteMode ? 0 : smoothPointerY * 7 + calmDrift)
           : height * 0.47 - smoothScroll;
 
-        // 1. Cached Aura (shifts vivid Ruby Red on hover!)
+        // 1. Cached Aura (gentle soft ruby-gold backdrop behind clock)
         if (auraSprite) {
           ctx.save();
-          ctx.globalAlpha = Math.min(state.glow * (1 - hoverBoost * 0.35), 1);
-          const aw = auraSprite.width * 2 * (state.liteMode ? 0.92 : 1.08);
+          ctx.globalAlpha = Math.min(state.glow * 0.85, 1);
+          const aw = auraSprite.width * 2 * (state.liteMode ? 0.90 : 1.06);
           ctx.drawImage(auraSprite, cx - aw / 2, cy - aw / 2, aw, aw);
           ctx.restore();
         }
-        if (redAuraSprite && (hoverBoost > 0.02 || !state.liteMode)) {
+        if (redAuraSprite && !state.liteMode && hoverBoost > 0.04) {
           ctx.save();
-          ctx.globalAlpha = Math.min((0.28 + hoverBoost * 0.72) * state.glow, 1);
-          const rw = redAuraSprite.width * 2 * (1.02 + hoverBoost * 0.14);
+          ctx.globalAlpha = Math.min(hoverBoost * 0.65 * state.glow, 1);
+          const rw = redAuraSprite.width * 2 * (1.02 + hoverBoost * 0.1);
           ctx.drawImage(redAuraSprite, cx - rw / 2, cy - rw / 2, rw, rw);
           ctx.restore();
         }
 
-        // Helper: Draw curved colorful comet trail + orbiting Santa or Reindeer spacecraft!
-        function drawOrbitCraft(orbitR, squash, tiltAngle, angle, dir, sprite, trailColors) {
-          ctx.save();
-          ctx.rotate(tiltAngle);
+        // Helper: 3D Depth-Sorted Orbit Ring & UPRIGHT Craft (flies genuinely BEHIND and IN FRONT of the clock!)
+        const orbitParams = [
+          {
+            r: baseRadius * 1.32,
+            squash: 0.34,
+            tilt: -0.26 + (state.liteMode ? 0 : smoothPointerY * 0.04),
+            angle: rot * 1.25,
+            dir: 1,
+            sprite: santaSprite,
+            ring: "rgba(255, 214, 130, 0.42)",
+          },
+          {
+            r: baseRadius * 1.42,
+            squash: 0.38,
+            tilt: 0.28 - (state.liteMode ? 0 : smoothPointerY * 0.04),
+            angle: -rot * 1.05 + 2.6,
+            dir: -1,
+            sprite: reindeerSprite,
+            ring: "rgba(186, 230, 253, 0.40)",
+          },
+        ];
 
-          // Faint dashed satellite orbit path
+        function drawOrbitRingHalf(p, isFront) {
           ctx.save();
-          ctx.scale(1, squash);
-          ctx.setLineDash([8, 12]);
+          ctx.translate(cx, cy);
+          ctx.rotate(p.tilt);
+          ctx.scale(1, p.squash);
+          ctx.setLineDash([7, 11]);
           ctx.beginPath();
-          ctx.arc(0, 0, orbitR, 0, Math.PI * 2);
-          ctx.strokeStyle = trailColors.ring;
-          ctx.lineWidth = 1.4;
+          // Back half: PI..2PI (top/far), Front half: 0..PI (bottom/near)
+          if (isFront) {
+            ctx.arc(0, 0, p.r, 0, Math.PI);
+          } else {
+            ctx.arc(0, 0, p.r, Math.PI, Math.PI * 2);
+          }
+          ctx.strokeStyle = p.ring;
+          ctx.lineWidth = isFront ? 1.8 : 1.1;
+          ctx.globalAlpha = isFront ? 0.95 : 0.45;
           ctx.stroke();
           ctx.restore();
+        }
 
-          // Multi-color glowing comet tail streaming behind the craft
-          const tailLen = 1.25; // radians behind craft
-          const segs = 18;
+        function drawOrbitCraftHalf(p, isFront) {
+          if (!p.sprite) return;
+          const zSin = Math.sin(p.angle); // <0 behind clock, >=0 in front of clock
+          if (isFront ? zSin < 0 : zSin >= 0) return;
+
+          const cosT = Math.cos(p.tilt);
+          const sinT = Math.sin(p.tilt);
+
+          // Smooth RED -> WHITE comet tail along the ellipse
+          const tailLen = 1.05;
+          const segs = 14;
           for (let i = 0; i < segs; i++) {
             const t0 = i / segs;
             const t1 = (i + 1) / segs;
-            const a0 = angle - dir * tailLen * t0;
-            const a1 = angle - dir * tailLen * t1;
-            const x0 = Math.cos(a0) * orbitR;
-            const y0 = Math.sin(a0) * orbitR * squash;
-            const x1 = Math.cos(a1) * orbitR;
-            const y1 = Math.sin(a1) * orbitR * squash;
+            const a0 = p.angle - p.dir * tailLen * t0;
+            const a1 = p.angle - p.dir * tailLen * t1;
+            const lx0 = Math.cos(a0) * p.r;
+            const ly0 = Math.sin(a0) * p.r * p.squash;
+            const lx1 = Math.cos(a1) * p.r;
+            const ly1 = Math.sin(a1) * p.r * p.squash;
+            const x0 = cx + lx0 * cosT - ly0 * sinT;
+            const y0 = cy + lx0 * sinT + ly0 * cosT;
+            const x1 = cx + lx1 * cosT - ly1 * sinT;
+            const y1 = cy + lx1 * sinT + ly1 * cosT;
             ctx.beginPath();
             ctx.moveTo(x0, y0);
             ctx.lineTo(x1, y1);
-            // Smooth gradient from bright Christmas RED right behind craft -> pure snowy WHITE fading out!
-            const rC = 255;
-            const gC = Math.round(48 + 207 * Math.pow(t0, 0.78));
-            const bC = Math.round(72 + 183 * Math.pow(t0, 0.78));
-            ctx.strokeStyle = `rgb(${rC}, ${gC}, ${bC})`;
-            ctx.globalAlpha = Math.pow(1 - t0, 1.15) * 0.92 * Math.min(state.glow, 1);
-            ctx.lineWidth = (1 - t0) * 8 + 1.5;
+            const gC = Math.round(52 + 203 * Math.pow(t0, 0.78));
+            const bC = Math.round(78 + 177 * Math.pow(t0, 0.78));
+            ctx.strokeStyle = `rgb(255, ${gC}, ${bC})`;
+            const depthFade = isFront ? 1 : 0.58;
+            ctx.globalAlpha = Math.pow(1 - t0, 1.2) * 0.85 * depthFade * Math.min(state.glow, 1);
+            ctx.lineWidth = (1 - t0) * (isFront ? 7.5 : 5.0) + 1.2;
             ctx.lineCap = "round";
             ctx.stroke();
           }
 
-          // Orbiting sprite (oriented along flight direction!)
-          const px = Math.cos(angle) * orbitR;
-          const py = Math.sin(angle) * orbitR * squash;
-          const tx = -Math.sin(angle) * dir;
-          const ty = Math.cos(angle) * squash * dir;
-          const heading = Math.atan2(ty, tx);
+          // Compute exact world position & keep craft UPRIGHT (only flip left/right!)
+          const lx = Math.cos(p.angle) * p.r;
+          const ly = Math.sin(p.angle) * p.r * p.squash;
+          const wx = cx + lx * cosT - ly * sinT;
+          const wy = cy + lx * sinT + ly * cosT;
+          const vx = -Math.sin(p.angle) * p.dir * cosT - Math.cos(p.angle) * p.squash * p.dir * sinT;
 
-          ctx.globalAlpha = 1;
-          ctx.translate(px, py);
-          if (tx < 0) {
-            ctx.rotate(heading);
-            ctx.scale(1, -1);
-          } else {
-            ctx.rotate(heading);
-          }
-          const craftSize = Math.max(48, baseRadius * 0.28);
-          ctx.drawImage(sprite, -craftSize / 2, -craftSize / 2, craftSize, craftSize);
+          const depthScale = isFront ? (1.0 + zSin * 0.14) : (0.88 + zSin * 0.16);
+          const craftSize = Math.max(46, baseRadius * 0.27) * depthScale;
+
+          ctx.save();
+          ctx.translate(wx, wy);
+          ctx.globalAlpha = isFront ? 1 : 0.76;
+          if (vx < 0) ctx.scale(-1, 1); // Mirror horizontally when moving left, ALWAYS upright!
+          ctx.drawImage(p.sprite, -craftSize / 2, -craftSize / 2, craftSize, craftSize);
           ctx.restore();
         }
 
-        // 2. Center Real-Time Christmas Clock & Latin Ring
+        // Layer A: BACK halves of orbits & crafts (genuinely BEHIND the clock!)
+        if (!state.liteMode) {
+          orbitParams.forEach((p) => {
+            drawOrbitRingHalf(p, false);
+            drawOrbitCraftHalf(p, false);
+          });
+        }
+
+        // Layer B: TRUE 3D Perspective Clock (NO flat squashing, upright legible Roman numerals, accurate 3D sword hands, steady bright star!)
         ctx.save();
-        ctx.translate(cx, cy);
-        const breathe = state.liteMode ? 1 : 1 + Math.sin(now * 0.0016) * 0.015 + scrollRatio * 0.04;
-        ctx.scale(breathe, breathe);
+        ctx.globalAlpha = 1;
 
-        // Curved Latin motto ring (hidden in Lite mode for ultra lightness)
-        if (!state.liteMode && latinRingSprite) {
+        // True 3D X-axis rotation all the way through EXACT 90° edge-on!
+        // 12h (ly < 0) tilts BACK (z > 0), 6h (ly > 0) comes FORWARD (z < 0)
+        // Full 0°–360° continuous 3D X-axis coin flip! (Edge-on cleanly at BOTH 90° and 270°)
+        const normDeg = ((state.tiltDeg % 360) + 360) % 360;
+        const effTiltDeg = normDeg <= 90 ? normDeg : (normDeg <= 180 ? 180 - normDeg : (normDeg <= 270 ? normDeg - 180 : 360 - normDeg));
+        const effTiltRad = (effTiltDeg * Math.PI) / 180;
+        const realRad = (normDeg * Math.PI) / 180;
+        const mousePitch = state.liteMode ? 0 : smoothPointerY * 0.06;
+        const mouseYaw = state.liteMode ? 0 : smoothPointerX * 0.13;
+        const continuousPitch = realRad + mousePitch * (1 - effTiltDeg / 90);
+        const cosP = Math.cos(continuousPitch);
+        const sinP = Math.sin(continuousPitch);
+        const cosY = Math.cos(mouseYaw);
+        const sinY = Math.sin(mouseYaw);
+        const fov = 860;
+
+        // Smooth edge-on factor: peaks at 1.0 right at BOTH 90° AND 270°!
+        const edgeDist = Math.min(Math.abs(90 - normDeg), Math.abs(270 - normDeg));
+        const edgeFactor = Math.max(0, 1 - edgeDist / 12);
+        const faceAlpha = Math.max(0, Math.min(1, (Math.abs(cosP) - 0.06) / 0.18));
+
+        // TRUE orthogonal rigid-body 3D rotation matrix (det = +1) for 0°–360° continuous flip!
+        // faceSign keeps Roman numerals & hands upright when viewing the reverse side (90°..270°)
+        const faceSign = cosP >= 0 ? 1 : -1;
+        function proj3D(lx, ly, lz = 0) {
+          const rLy = ly * faceSign;
+          const rLz = lz * faceSign;
+          const y1 = rLy * cosP + rLz * sinP;
+          const z1 = -rLy * sinP + rLz * cosP;
+          const x2 = lx * cosY + z1 * sinY;
+          const z2 = -lx * sinY + z1 * cosY;
+          const scale = fov / Math.max(260, fov + z2);
+          return { x: cx + x2 * scale, y: cy + y1 * scale, s: scale, z: z2 };
+        }
+
+        function trace3DCircle(rad, zOff = 0, segs = 72) {
+          ctx.beginPath();
+          for (let i = 0; i <= segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            const pt = proj3D(Math.cos(a) * rad, Math.sin(a) * rad, zOff);
+            if (i === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.closePath();
+        }
+
+        const r = Math.max(125, Math.min(345, baseRadius));
+        const dialDepth = Math.sin(effTiltRad) * 22;
+
+        // 1. 3D Extruded Metallic Rim Thickness (solid cylinder wall visible whenever tilted!)
+        if (dialDepth > 1.0) {
+          const wallLayers = 4;
+          for (let w = wallLayers; w >= 1; w--) {
+            trace3DCircle(r * 1.055, -(dialDepth * w) / wallLayers, 64);
+            ctx.fillStyle = w === wallLayers ? "rgba(42, 6, 12, 0.92)" : "rgba(195, 132, 48, 0.48)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255, 218, 128, 0.35)";
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+
+        // 1b. Gleaming horizontal specular rim beam right through 85°–95° edge-on!
+        if (edgeFactor > 0.05) {
           ctx.save();
-          ctx.globalAlpha = Math.min(0.84 * state.glow, 1);
-          ctx.rotate(rot * 0.16);
-          ctx.drawImage(latinRingSprite, -latinRingSprite.width / 2, -latinRingSprite.height / 2);
+          ctx.globalAlpha = edgeFactor;
+          const beamW = r * 2.12 * cosY;
+          const beamH = Math.max(10, dialDepth * 1.02);
+          const bg = ctx.createLinearGradient(cx - beamW / 2, cy - beamH / 2, cx + beamW / 2, cy + beamH / 2);
+          bg.addColorStop(0, "rgba(120, 20, 32, 0.2)");
+          bg.addColorStop(0.18, "rgba(218, 165, 65, 0.92)");
+          bg.addColorStop(0.5, "rgba(255, 252, 232, 1)");
+          bg.addColorStop(0.82, "rgba(218, 165, 65, 0.92)");
+          bg.addColorStop(1, "rgba(120, 20, 32, 0.2)");
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.roundRect(cx - beamW / 2, cy - beamH / 2, beamW, beamH, beamH / 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 244, 196, 0.95)";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // Soft sweeping metallic glint gliding across the 90° edge!
+          const glintX = cx + Math.sin(now * 0.0022) * (beamW * 0.36);
+          const glGrad = ctx.createRadialGradient(glintX, cy, 1, glintX, cy, beamH * 2.2);
+          glGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+          glGrad.addColorStop(0.45, "rgba(253, 224, 71, 0.45)");
+          glGrad.addColorStop(1, "rgba(253, 224, 71, 0)");
+          ctx.fillStyle = glGrad;
+          ctx.beginPath();
+          ctx.arc(glintX, cy, beamH * 2.2, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
         }
 
-        // Static Roman-Numeral Clock Dial
-        if (clockDialSprite) {
+        // Smoothly fade clock face elements out near exact 90° edge-on so zero text overlaps!
+        if (faceAlpha > 0.01) {
           ctx.save();
-          ctx.globalAlpha = Math.min(0.92 * state.glow, 1);
-          ctx.drawImage(clockDialSprite, -clockDialSprite.width / 2, -clockDialSprite.height / 2);
+          ctx.globalAlpha = faceAlpha;
+
+        // 2. Deep Ruby-Velvet Glass Clock Face in true 3D perspective
+        trace3DCircle(r * 1.03, 0, 72);
+        const faceGrad = ctx.createRadialGradient(cx, cy, r * 0.06, cx, cy, r * 1.05);
+        faceGrad.addColorStop(0, "rgba(86, 14, 26, 0.56)");
+        faceGrad.addColorStop(0.72, "rgba(44, 6, 14, 0.68)");
+        faceGrad.addColorStop(1, "rgba(20, 3, 8, 0.80)");
+        ctx.fillStyle = faceGrad;
+        ctx.fill();
+
+        // 3. Ornate Stationary 3D Gold & Frost Outer Rings
+        const ringSpecs = [
+          { rad: r * 1.08, col: "rgba(255, 218, 130, 0.65)", lw: 2.0 },
+          { rad: r * 1.025, col: "rgba(255, 240, 195, 0.95)", lw: 3.0 },
+          { rad: r * 0.945, col: "rgba(255, 180, 192, 0.55)", lw: 1.3 },
+          { rad: r * 0.865, col: "rgba(255, 224, 150, 0.52)", lw: 1.2 },
+          { rad: r * 0.53, col: "rgba(255, 218, 130, 0.40)", lw: 1.1, dash: [6, 7] },
+        ];
+        ringSpecs.forEach((rs) => {
+          ctx.save();
+          if (rs.dash) ctx.setLineDash(rs.dash);
+          trace3DCircle(rs.rad, 0, 72);
+          ctx.strokeStyle = rs.col;
+          ctx.lineWidth = rs.lw;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 4. 48 Decorative Beaded Pearls on the stationary outer ring (true 3D scale!)
+        const beads = 48;
+        for (let i = 0; i < beads; i++) {
+          const a = (i / beads) * Math.PI * 2 - Math.PI / 2;
+          const pt = proj3D(Math.cos(a) * (r * 1.052), Math.sin(a) * (r * 1.052), 0);
+          const isQuarter = i % 12 === 0;
+          const isHour = i % 4 === 0;
+          const radB = (isQuarter ? 4.4 : (isHour ? 2.9 : 1.7)) * pt.s;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, radB, 0, Math.PI * 2);
+          ctx.fillStyle = isQuarter ? "#e0f2fe" : (isHour ? "#fde68a" : (i % 2 === 0 ? "rgba(255, 224, 150, 0.85)" : "rgba(248, 113, 113, 0.85)"));
+          ctx.fill();
+        }
+
+        // 5. 4 Stationary Corner Snowflakes at XII / III / VI / IX (always upright & crisp!)
+        for (let q = 0; q < 4; q++) {
+          const a = (q / 4) * Math.PI * 2 - Math.PI / 2;
+          const pt = proj3D(Math.cos(a) * (r * 1.145), Math.sin(a) * (r * 1.145), 0);
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.scale(pt.s, pt.s);
+          ctx.strokeStyle = "rgba(224, 242, 254, 0.96)";
+          ctx.lineWidth = 1.6;
+          for (let k = 0; k < 3; k++) {
+            ctx.save();
+            ctx.rotate((k * Math.PI) / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, -6.5);
+            ctx.lineTo(0, 6.5);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
           ctx.restore();
         }
 
-        // Live Real-Time Clock Hands
+        // 6. 60 Crisp Precision Tick Marks in true 3D
+        for (let i = 0; i < 60; i++) {
+          const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+          const isHr = i % 5 === 0;
+          const pIn = proj3D(Math.cos(a) * r * (isHr ? 0.79 : 0.835), Math.sin(a) * r * (isHr ? 0.79 : 0.835), 0);
+          const pOut = proj3D(Math.cos(a) * r * 0.865, Math.sin(a) * r * 0.865, 0);
+          ctx.strokeStyle = isHr ? "rgba(255, 244, 198, 0.98)" : "rgba(255, 196, 206, 0.50)";
+          ctx.lineWidth = (isHr ? 2.8 : 1.2) * pOut.s;
+          ctx.beginPath();
+          ctx.moveTo(pIn.x, pIn.y);
+          ctx.lineTo(pOut.x, pOut.y);
+          ctx.stroke();
+        }
+
+        // 7. Upright Crisp Roman Numerals (XII - XI) — NEVER squished or upside down!
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const baseFontPx = Math.round(r * 0.112);
+        for (let h = 0; h < 12; h++) {
+          const a = (h / 12) * Math.PI * 2 - Math.PI / 2;
+          const pt = proj3D(Math.cos(a) * (r * 0.69), Math.sin(a) * (r * 0.69), 0);
+          const fSize = Math.max(10, Math.round(baseFontPx * pt.s));
+          ctx.font = `800 ${fSize}px "Be Vietnam Pro", Georgia, serif`;
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = "rgba(28, 4, 10, 0.92)";
+          ctx.strokeText(ROMANS[h], pt.x, pt.y);
+          ctx.fillStyle = "#fff8e1";
+          ctx.fillText(ROMANS[h], pt.x, pt.y);
+        }
+
+        // 8. Live Real-Time 3D Projected Frost-Crystal Snowflake Sword Hands!
         const dNow = new Date();
         const ms = dNow.getMilliseconds();
         const sec = dNow.getSeconds() + ms / 1000;
         const min = dNow.getMinutes() + sec / 60;
         const hr = (dNow.getHours() % 12) + min / 60;
-        // Custom Frost-Crystal Snowflake Sword Clock Hand (modeled on the user's ice sword reference!)
-        function drawFrostSwordHand(ang, len, backLen, bw, gemCore, gemLight) {
-          ctx.save();
-          ctx.rotate(ang);
 
-          // 1. Outer Jagged Ice-Crystal Blade silhouette (light frost fill + icy cyan border)
+        function drawFrostSwordHand3D(dialAngleRad, rawLen, backLen, bw, gemCore, gemLight) {
+          // Project tip position in true 3D so hand ALWAYS points straight at the real Roman numeral!
+          const tx3D = Math.sin(dialAngleRad) * rawLen;
+          const ty3D = -Math.cos(dialAngleRad) * rawLen;
+          const tip = proj3D(tx3D, ty3D, 2);
+          const dx = tip.x - cx;
+          const dy = tip.y - cy;
+          const len = Math.max(24, Math.hypot(dx, dy));
+          const screenAng = Math.atan2(dy, dx) + Math.PI / 2;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(screenAng);
+          ctx.globalAlpha = 1;
+
+          // 1. Outer Jagged Ice-Crystal Blade silhouette
           ctx.beginPath();
           ctx.moveTo(0, -len);
           ctx.lineTo(bw * 0.72, -len * 0.87);
           ctx.lineTo(bw * 0.62, -len * 0.74);
-          ctx.lineTo(bw * 0.96, -len * 0.68); // crystal notch right
+          ctx.lineTo(bw * 0.96, -len * 0.68);
           ctx.lineTo(bw * 0.88, -len * 0.56);
-          ctx.lineTo(bw * 1.08, -len * 0.48); // jagged step right
+          ctx.lineTo(bw * 1.08, -len * 0.48);
           ctx.lineTo(bw * 0.92, -len * 0.36);
           ctx.lineTo(bw * 1.04, -len * 0.22);
           ctx.lineTo(bw * 0.66, -4);
           ctx.lineTo(-bw * 0.66, -4);
           ctx.lineTo(-bw * 1.04, -len * 0.22);
           ctx.lineTo(-bw * 0.92, -len * 0.36);
-          ctx.lineTo(-bw * 1.08, -len * 0.48); // jagged step left
+          ctx.lineTo(-bw * 1.08, -len * 0.48);
           ctx.lineTo(-bw * 0.88, -len * 0.56);
-          ctx.lineTo(-bw * 0.96, -len * 0.68); // crystal notch left
+          ctx.lineTo(-bw * 0.96, -len * 0.68);
           ctx.lineTo(-bw * 0.62, -len * 0.74);
           ctx.lineTo(-bw * 0.72, -len * 0.87);
           ctx.closePath();
@@ -4531,11 +5206,10 @@
           ctx.fillStyle = bGrad;
           ctx.fill();
           ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = 1.25;
+          ctx.lineWidth = 1.2;
           ctx.lineJoin = "round";
           ctx.stroke();
 
-          // Inner beveled crystal ridge
           ctx.beginPath();
           ctx.moveTo(0, -len * 0.92);
           ctx.lineTo(bw * 0.44, -len * 0.76);
@@ -4548,14 +5222,13 @@
           ctx.lineWidth = 1.0;
           ctx.stroke();
 
-          // 2. Diamond Pink-Violet Crystal Gem at blade base
-          const dy = -len * 0.21;
+          const dyg = -len * 0.21;
           const dr = bw * 0.46;
           ctx.beginPath();
-          ctx.moveTo(0, dy - dr * 1.2);
-          ctx.lineTo(dr * 0.92, dy);
-          ctx.lineTo(0, dy + dr * 1.2);
-          ctx.lineTo(-dr * 0.92, dy);
+          ctx.moveTo(0, dyg - dr * 1.2);
+          ctx.lineTo(dr * 0.92, dyg);
+          ctx.lineTo(0, dyg + dr * 1.2);
+          ctx.lineTo(-dr * 0.92, dyg);
           ctx.closePath();
           ctx.fillStyle = gemLight;
           ctx.fill();
@@ -4563,7 +5236,6 @@
           ctx.lineWidth = 1.1;
           ctx.stroke();
 
-          // 3. Ornate Snowflake Crystal Crossguard (6 radial ice spikes around center!)
           const gx = bw * 1.95;
           for (let i = 0; i < 6; i++) {
             const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
@@ -4584,8 +5256,6 @@
             ctx.strokeStyle = "#38bdf8";
             ctx.lineWidth = 1.0;
             ctx.stroke();
-
-            // Tiny pink-violet crystal dot on each spike
             ctx.beginPath();
             ctx.arc(0, -gx * 0.62, Math.max(1.2, bw * 0.16), 0, Math.PI * 2);
             ctx.fillStyle = gemCore;
@@ -4593,7 +5263,6 @@
             ctx.restore();
           }
 
-          // Center hexagonal glowing violet-pink core gem
           const cr = bw * 0.58;
           ctx.beginPath();
           for (let k = 0; k < 6; k++) {
@@ -4614,7 +5283,6 @@
           ctx.fillStyle = gemLight;
           ctx.fill();
 
-          // 4. Frosted pale-blue cylindrical hilt
           const hw = Math.max(2.6, bw * 0.42);
           ctx.beginPath();
           ctx.roundRect(-hw, bw * 0.6, hw * 2, backLen, 2);
@@ -4624,7 +5292,6 @@
           ctx.lineWidth = 1.0;
           ctx.stroke();
 
-          // 5. Spiked Ice-Crystal Pommel + Square Pink-Violet Gem
           const pyCenter = bw * 0.6 + backLen + bw * 0.35;
           const pr = bw * 0.85;
           ctx.beginPath();
@@ -4653,141 +5320,66 @@
           ctx.restore();
         }
 
-        // Hour Frost Sword (chunkier, royal violet-pink gems)
-        drawFrostSwordHand((hr / 12) * Math.PI * 2, baseRadius * 0.48, 16, 8.2, "#c026d3", "#f5d0fe");
-        // Minute Frost Sword (medium, crystal sky-violet gems)
-        drawFrostSwordHand((min / 60) * Math.PI * 2, baseRadius * 0.68, 18, 6.4, "#d946ef", "#fae8ff");
-        // Second Frost Sword (slender, bright ruby-pink ice gems)
-        drawFrostSwordHand((sec / 60) * Math.PI * 2, baseRadius * 0.84, 22, 4.6, "#ec4899", "#fce7f3");
+        drawFrostSwordHand3D((hr / 12) * Math.PI * 2, r * 0.48, 16, 8.2, "#c026d3", "#f5d0fe");
+        drawFrostSwordHand3D((min / 60) * Math.PI * 2, r * 0.68, 18, 6.4, "#d946ef", "#fae8ff");
+        drawFrostSwordHand3D((sec / 60) * Math.PI * 2, r * 0.83, 22, 4.6, "#ec4899", "#fce7f3");
 
-        // Dead-Center Rotating Golden Star + 2 White Criss-Crossing Rings
-        const csSize = Math.max(76, baseRadius * 0.44);
+        // 9. Steady Always-Bright Center Golden Star + 2 White Criss-Crossing Rings (NO flickering!)
+        const csSize = Math.max(76, r * 0.42);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.globalAlpha = 1;
+
+        // Constant warm golden radial core halo so the star ALWAYS shines bright!
+        const starGlow = ctx.createRadialGradient(0, 0, csSize * 0.05, 0, 0, csSize * 0.72);
+        starGlow.addColorStop(0, "rgba(255, 248, 196, 0.82)");
+        starGlow.addColorStop(0.38, "rgba(250, 204, 21, 0.42)");
+        starGlow.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.fillStyle = starGlow;
+        ctx.beginPath();
+        ctx.arc(0, 0, csSize * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+
         if (whiteRingSprite) {
           ctx.save();
           ctx.rotate(0.55);
           ctx.scale(1, 0.42);
-          ctx.rotate(rot * 2.2);
+          ctx.rotate(rot * 2.1);
+          ctx.globalAlpha = 0.92;
           ctx.drawImage(whiteRingSprite, -csSize * 0.72, -csSize * 0.72, csSize * 1.44, csSize * 1.44);
           ctx.restore();
 
           ctx.save();
           ctx.rotate(-0.55);
           ctx.scale(1, 0.42);
-          ctx.rotate(-rot * 2.6 + 1.1);
+          ctx.rotate(-rot * 2.5 + 1.1);
+          ctx.globalAlpha = 0.92;
           ctx.drawImage(whiteRingSprite, -csSize * 0.72, -csSize * 0.72, csSize * 1.44, csSize * 1.44);
           ctx.restore();
         }
         if (centerStarSprite) {
           ctx.save();
-          ctx.rotate(rot * 1.15);
+          ctx.globalAlpha = faceAlpha;
+          ctx.rotate(rot * 1.1);
           ctx.drawImage(centerStarSprite, -csSize / 2, -csSize / 2, csSize, csSize);
           ctx.restore();
         }
-
-        // 3. 4 Orbiting Christmas Crafts (2 Santas + 2 Reindeers) with glowing RED & WHITE trails!
-        const tiltRad = (state.tiltDeg * Math.PI) / 180;
-        const squashY = Math.max(0.28, Math.cos(tiltRad) * 0.82);
-        const RED_WHITE_TRAIL = {
-          ring: "rgba(255, 210, 216, 0.34)",
-          palette: ["#ff3b5c", "#ffffff", "#ef4444", "#fff1f2", "#ff4d6d", "#ffffff"],
-        };
-
-        if (santaSprite) {
-          // Santa 1 — outer tilted orbit
-          drawOrbitCraft(
-            baseRadius * 1.34,
-            squashY,
-            -0.22 + Math.sin(now * 0.0005) * 0.05,
-            rot * 1.55,
-            1,
-            santaSprite,
-            RED_WHITE_TRAIL
-          );
-          // Santa 2 — opposite phase & high diagonal orbit
-          drawOrbitCraft(
-            baseRadius * 1.24,
-            squashY * 0.92,
-            0.62 - Math.sin(now * 0.00045) * 0.04,
-            rot * 1.35 + Math.PI,
-            1,
-            santaSprite,
-            RED_WHITE_TRAIL
-          );
-        }
-
-        if (reindeerSprite) {
-          // Reindeer 1 — criss-crossing orbit
-          drawOrbitCraft(
-            baseRadius * 1.20,
-            squashY * 1.06,
-            0.28 - Math.sin(now * 0.0006) * 0.05,
-            -rot * 1.85 + 2.2,
-            -1,
-            reindeerSprite,
-            RED_WHITE_TRAIL
-          );
-          // Reindeer 2 — counter-orbiting opposite diagonal
-          drawOrbitCraft(
-            baseRadius * 1.38,
-            squashY * 0.88,
-            -0.58 + Math.sin(now * 0.00055) * 0.04,
-            -rot * 1.65 + 4.9,
-            -1,
-            reindeerSprite,
-            RED_WHITE_TRAIL
-          );
-        }
-
-        // 4b. Smooth Saturn-Style Planetary Ring orbiting gently (brighter & faster on hover, zero jitter!)
-        if (redShockSprite && !state.liteMode) {
-          ctx.save();
-          ctx.globalAlpha = Math.min(0.42 + hoverBoost * 0.52, 0.95);
-          ctx.rotate(-0.34);
-          ctx.scale(1.18, 0.30);
-          ctx.rotate(rot * 0.72);
-          const rs = baseRadius * 2.95;
-          ctx.drawImage(redShockSprite, -rs / 2, -rs / 2, rs, rs);
-          ctx.restore();
-        }
-
-        // 5. Cached Circular Shockwave (2s auto-pulse!)
-        if (shockwaveSprite) {
-          for (let i = shockwaves.length - 1; i >= 0; i--) {
-            const sw = shockwaves[i];
-            const frameScale = dt * 60;
-            sw.r += sw.speed * frameScale;
-            sw.alpha -= 0.022 * frameScale;
-            if (sw.alpha <= 0) {
-              shockwaves.splice(i, 1);
-              continue;
-            }
-            const swSize = baseRadius * sw.r * 4.76;
-            ctx.save();
-            ctx.globalAlpha = Math.min(sw.alpha, 1);
-            ctx.rotate(sw.r * 0.55);
-            ctx.drawImage(shockwaveSprite, -swSize / 2, -swSize / 2, swSize, swSize);
-            ctx.restore();
-          }
-        }
-
-        // Subtle golden embers (skipped in Lite mode)
-        if (!state.liteMode && emberSprite) {
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.angle += p.speed * (state.speed + speedBoost * 0.45);
-            const pr = baseRadius * p.radiusFactor;
-            const px = Math.cos(p.angle) * pr;
-            const py = Math.sin(p.angle) * pr * 0.56 + Math.sin(now * 0.001 + p.phase) * 14;
-            ctx.globalAlpha = Math.min(p.alpha * state.glow, 0.9);
-            ctx.drawImage(emberSprite, px - p.size / 2, py - p.size / 2, p.size, p.size);
-          }
-        }
+        ctx.restore();
+        } // end faceAlpha guard
 
         ctx.restore();
 
-        // 6. Gentle Falling Christmas Snow (cached sprite, fewer flakes in Lite mode)
-        if (snowSprite && isXmasTheme) {
-          const sLimit = state.liteMode ? Math.floor(snowflakes.length * 0.45) : snowflakes.length;
+        // Layer C: FRONT halves of orbits & crafts (swooping smoothly IN FRONT of the clock!)
+        if (!state.liteMode) {
+          orbitParams.forEach((p) => {
+            drawOrbitRingHalf(p, true);
+            drawOrbitCraftHalf(p, true);
+          });
+        }
+
+        // 6. Gentle Falling Christmas Snow (cached sprite, fewer flakes in Lite mode, toggleable)
+        if (snowSprite && isXmasTheme && state.snowOn) {
+          const sLimit = state.liteMode ? Math.min(20, Math.floor(snowflakes.length * 0.3)) : snowflakes.length;
           const stepMul = dt * 60;
           for (let i = 0; i < sLimit; i++) {
             const f = snowflakes[i];
@@ -4848,36 +5440,12 @@
       updateHolidayCountdown();
       setInterval(updateHolidayCountdown, 1000);
 
-      // ---------- Theme Switcher (Christmas ↔ Classic Imperial Gold, saved safely in localStorage) ----------
-      const THEME_KEY = "lamhub_theme_mode_v1";
-      const themeBtn = document.getElementById("themeToggleBtn");
-      const themeLbl = document.getElementById("themeToggleLabel");
+      // ---------- Locked Christmas Theme ----------
+      const isXmasTheme = true;
+      document.body.classList.remove("theme-gold");
+      try { localStorage.removeItem("lamhub_theme_mode_v1"); } catch (_) {}
       const badgeTxt = document.getElementById("heroBadgeText");
-      let isXmasTheme = true;
-      try {
-        const savedTheme = localStorage.getItem(THEME_KEY);
-        if (savedTheme === "gold") isXmasTheme = false;
-      } catch (_) {}
-
-      function applyTheme() {
-        document.body.classList.toggle("theme-gold", !isXmasTheme);
-        if (themeBtn) {
-          themeBtn.classList.toggle("on", isXmasTheme);
-          themeBtn.setAttribute("aria-checked", String(isXmasTheme));
-        }
-        if (themeLbl) themeLbl.textContent = isXmasTheme ? "Giao diện: 🎄 Giáng Sinh" : "Giao diện: 👑 Hoàng Kim";
-        if (badgeTxt) badgeTxt.textContent = isXmasTheme ? "❄ Giáng Sinh Đỏ · OcenHubV3 Hoàng Kim ❄" : "OcenHubV3 · Phiên bản Hoàng Kim";
-      }
-      applyTheme();
-
-      if (themeBtn) {
-        themeBtn.addEventListener("click", () => {
-          isXmasTheme = !isXmasTheme;
-          applyTheme();
-          try { localStorage.setItem(THEME_KEY, isXmasTheme ? "xmas" : "gold"); } catch (_) {}
-          showToast(isXmasTheme ? "🎄 Đã bật giao diện Giáng Sinh!" : "👑 Đã chuyển về Hoàng Kim cổ điển!");
-        });
-      }
+      if (badgeTxt) badgeTxt.textContent = "❄ Giáng Sinh Đỏ · OcenHubV3 Hoàng Kim ❄";
     })();
   </script>
 </body>
