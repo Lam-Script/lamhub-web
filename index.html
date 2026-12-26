@@ -3260,12 +3260,169 @@
       will-change: opacity, transform, filter;
     }
 
-    .lam-preloader.is-done {
+
+    /* 3-Beat Mechanical Vault Lock Unlock Animation (1.2s total) */
+    .lam-preloader {
+      background: transparent !important;
+      overflow: hidden;
+    }
+    .lp-quad {
+      position: fixed;
+      inset: -1px;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(185, 28, 28, 0.44), transparent 56%),
+        radial-gradient(circle at 50% 50%, rgba(245, 185, 33, 0.14), transparent 65%),
+        linear-gradient(160deg, #150206 0%, #20040a 50%, #0a0103 100%);
+      transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1),
+                  opacity 0.52s ease 0.2s;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .lp-quad-top {
+      clip-path: polygon(0% 0%, 100% 0%, 50% 50%);
+      box-shadow: inset 0 -1px 0 rgba(253, 224, 71, 0.35);
+    }
+    .lp-quad-right {
+      clip-path: polygon(100% 0%, 100% 100%, 50% 50%);
+      background:
+        radial-gradient(circle at 50% 46%, rgba(165, 22, 24, 0.42), transparent 56%),
+        linear-gradient(250deg, #130205 0%, #1d0409 50%, #090103 100%);
+    }
+    .lp-quad-bottom {
+      clip-path: polygon(0% 100%, 50% 50%, 100% 100%);
+    }
+    .lp-quad-left {
+      clip-path: polygon(0% 0%, 50% 50%, 0% 100%);
+      background:
+        radial-gradient(circle at 50% 46%, rgba(165, 22, 24, 0.42), transparent 56%),
+        linear-gradient(70deg, #130205 0%, #1d0409 50%, #090103 100%);
+    }
+    /* Crisp golden diagonal lock seams glowing softly on Anticipation */
+    .lp-seam {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
       opacity: 0;
-      transform: scale(1.06);
-      filter: blur(8px);
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), rgba(253, 224, 71, 0.72) 50%, transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), rgba(253, 224, 71, 0.72) 50%, transparent calc(50% + 1px));
+      transition: opacity 0.25s ease;
+    }
+    .lp-center-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1),
+                  opacity 0.25s ease,
+                  filter 0.25s ease;
+      will-change: transform, opacity;
+    }
+    /* Beat 1: Anticipation (0.25s) — press lock inward + glow + slight rotation */
+    .lam-preloader.is-anticipating .lp-center-content {
+      transform: scale(0.88);
+      filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.72)) drop-shadow(0 0 12px rgba(255, 77, 109, 0.65));
+    }
+    .lam-preloader.is-anticipating .lp-emblem {
+      transform: rotate(18deg);
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .lam-preloader.is-anticipating .lp-seam {
+      opacity: 0.9;
+    }
+    /* Beat 2: Split & Expand 4 Ways (0.7s) */
+    .lam-preloader.is-splitting {
       pointer-events: none;
     }
+    .lam-preloader.is-splitting .lp-seam {
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .lam-preloader.is-splitting .lp-center-content {
+      opacity: 0;
+      transform: scale(1.16);
+      filter: blur(4px);
+      transition: transform 0.34s cubic-bezier(0.76, 0, 0.24, 1),
+                  opacity 0.26s ease,
+                  filter 0.28s ease;
+    }
+    .lam-preloader.is-splitting .lp-quad-top {
+      transform: translate3d(0, -104%, 0);
+      opacity: 0;
+    }
+    .lam-preloader.is-splitting .lp-quad-right {
+      transform: translate3d(104%, 0, 0);
+      opacity: 0;
+    }
+    .lam-preloader.is-splitting .lp-quad-bottom {
+      transform: translate3d(0, 104%, 0);
+      opacity: 0;
+    }
+    .lam-preloader.is-splitting .lp-quad-left {
+      transform: translate3d(-104%, 0, 0);
+      opacity: 0;
+    }
+    /* Ready-to-unlock interactive button prompt */
+    .lp-unlock-btn {
+      margin-top: 4px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(253, 224, 71, 0.72);
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.65), rgba(120, 12, 24, 0.78));
+      color: #fff8e7;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+      pointer-events: none;
+      cursor: pointer;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .lam-preloader.is-ready {
+      cursor: pointer;
+    }
+    .lam-preloader.is-ready .lp-unlock-btn {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      animation: lpPulseBtn 1.6s ease-in-out infinite;
+    }
+    .lam-preloader.is-ready .lp-unlock-btn:hover {
+      box-shadow: 0 0 30px rgba(253, 224, 71, 0.52), 0 0 14px rgba(255, 77, 109, 0.45);
+    }
+    .lam-preloader.is-ready .lp-emblem {
+      transition: transform 0.25s ease;
+    }
+    .lam-preloader.is-ready:hover .lp-emblem {
+      transform: scale(1.04);
+    }
+    .lam-preloader.is-anticipating .lp-unlock-btn {
+      animation: none;
+      opacity: 0.85;
+      transform: scale(0.94);
+    }
+    @keyframes lpPulseBtn {
+      0%, 100% { box-shadow: 0 0 18px rgba(253, 224, 71, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24); }
+      50% { box-shadow: 0 0 32px rgba(253, 224, 71, 0.62), 0 0 14px rgba(255, 77, 109, 0.42); }
+    }
+    /* Beat 3: Content Parallax (0.5s) — gentle zoom from 1.06 -> 1.0 */
+    body.preloading .page-wrap {
+      transform: scale(1.06);
+      transform-origin: 50% 35vh;
+    }
+    .page-wrap {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
 
     .lp-emblem {
       position: relative;
@@ -3666,22 +3823,156 @@
         cursor: url("data:image/png;base64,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") 24 24, grabbing !important;
       }
     }
+  
+    /* ---------- Mascot Control Panel (Long-press or Right-click) ---------- */
+    .lam-mascot-wrap.is-pinned .lam-mascot-btn {
+      cursor: pointer !important;
+    }
+
+    .lam-mascot-wrap.is-holding .lam-mascot-btn img {
+      transform: scale(0.92);
+      filter: drop-shadow(0 0 22px rgba(253, 224, 71, 0.85)) drop-shadow(0 0 12px rgba(255, 77, 109, 0.65));
+    }
+
+    .mascot-pin-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      font-size: 13px;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 999px;
+      background: rgba(24, 4, 8, 0.88);
+      border: 1px solid rgba(253, 224, 71, 0.52);
+      color: #fde68a;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .lam-mascot-wrap.is-pinned .mascot-pin-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mascot-ctrl-pop {
+      position: fixed;
+      z-index: 65;
+      width: min(260px, calc(100vw - 24px));
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(26, 4, 9, 0.96);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(239, 68, 68, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff7e6;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.94);
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mascot-ctrl-pop.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .mcp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .mcp-size-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mcp-mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff7e6;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mcp-mini-btn:hover {
+      background: rgba(239, 68, 68, 0.45);
+    }
+
+    .mcp-size-row input[type="range"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mcp-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mcp-actions button {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid rgba(254, 202, 202, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff7e6;
+      cursor: pointer;
+    }
+
+    .mcp-actions button:hover {
+      background: rgba(239, 68, 68, 0.35);
+    }
+
+    .mcp-actions .mcp-hide-btn {
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+    }
+
   </style>
 </head>
 <body class="preloading">
   <div class="lam-preloader" id="lamPreloader" role="status" aria-live="polite" aria-label="Đang tải Lam Hub">
-    <div class="lp-emblem" aria-hidden="true">
-      <div class="lp-ring-outer"></div>
-      <div class="lp-ring-inner"></div>
-      <div class="lp-core-mascot"><img id="lpMascotImg" alt="Linh vật Lam Hub" /></div>
-    </div>
-    <div class="lp-brand">LAM HUB</div>
-    <div class="lp-bar-wrap" aria-hidden="true">
-      <div class="lp-bar-fill" id="lpBarFill"></div>
-    </div>
-    <div class="lp-meta">
-      <span id="lpStatus">Đang khởi tạo giao diện…</span>
-      <span class="lp-pct" id="lpPct">0%</span>
+    <div class="lp-quad lp-quad-top" aria-hidden="true"></div>
+    <div class="lp-quad lp-quad-right" aria-hidden="true"></div>
+    <div class="lp-quad lp-quad-bottom" aria-hidden="true"></div>
+    <div class="lp-quad lp-quad-left" aria-hidden="true"></div>
+    <div class="lp-seam" aria-hidden="true"></div>
+    <div class="lp-center-content">
+      <div class="lp-emblem" aria-hidden="true">
+        <div class="lp-ring-outer"></div>
+        <div class="lp-ring-inner"></div>
+        <div class="lp-core-mascot"><img id="lpMascotImg" alt="Linh vật Lam Hub" /></div>
+      </div>
+      <div class="lp-brand">LAM HUB</div>
+      <div class="lp-bar-wrap" aria-hidden="true">
+        <div class="lp-bar-fill" id="lpBarFill"></div>
+      </div>
+      <div class="lp-meta">
+        <span id="lpStatus">Đang khởi tạo giao diện…</span>
+        <span class="lp-pct" id="lpPct">0%</span>
+      </div>
+      <button type="button" class="lp-unlock-btn" id="lpUnlockBtn">Nhấn bất kì đâu để mở</button>
     </div>
   </div>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -4613,8 +4904,8 @@
     </div>
 
     <div class="ctrl-toggle">
-      <span>Con trỏ chuột chibi</span>
-      <button class="switch-btn on" id="chibiCursorBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt con trỏ chuột chibi"></button>
+      <span>Hiện nhân vật mèo</span>
+      <button class="switch-btn on" id="drawerMascotToggle" type="button" role="switch" aria-checked="true" aria-label="Bật tắt nhân vật mèo góc màn hình"></button>
     </div>
 
     <button class="btn btn-gold" id="drawerResetBtn" type="button" style="width: 100%; padding: 10px 14px; font-size: 0.85rem;">
@@ -4626,12 +4917,47 @@
   <div class="lam-mascot-wrap" id="lamMascotWrap" aria-label="Linh vật Lam Hub">
     <div class="lam-mascot-bubble" id="lamMascotBubble" role="status" aria-live="polite">Chúc bạn Giáng Sinh an lành! ❄</div>
     <div style="position:relative;">
+      <span class="mascot-pin-badge" title="Đang ghim vị trí">📌</span>
       <button type="button" class="lam-mascot-close" id="lamMascotClose" title="Ẩn linh vật" aria-label="Ẩn linh vật">×</button>
       <button type="button" class="lam-mascot-btn" id="lamMascotBtn" title="Bấm vào mình đi ~">
         <img id="cornerMascotImg" alt="Linh vật mèo Giáng Sinh Lam Hub" draggable="false" />
       </button>
     </div>
   </div>
+  <aside class="mascot-ctrl-pop" id="mascotCtrlPop" role="dialog" aria-label="Bảng điều khiển nhân vật">
+    <div class="mcp-head">
+      <span>🐾 Điều Khiển Nhân Vật</span>
+      <button type="button" class="drawer-close" id="mcpCloseBtn" aria-label="Đóng bảng">×</button>
+    </div>
+
+    <div class="ctrl-row" style="gap:6px;">
+      <label class="ctrl-label" for="mcpSizeRange">
+        <span>Phóng to / Thu nhỏ</span>
+        <strong id="mcpSizeVal">100%</strong>
+      </label>
+      <div class="mcp-size-row">
+        <button type="button" class="mcp-mini-btn" id="mcpZoomOut" aria-label="Thu nhỏ">−</button>
+        <input type="range" id="mcpSizeRange" min="60" max="160" value="100" />
+        <button type="button" class="mcp-mini-btn" id="mcpZoomIn" aria-label="Phóng to">+</button>
+      </div>
+    </div>
+
+    <div class="ctrl-toggle" style="padding:6px 0;">
+      <span>📌 Ghim vị trí nhân vật</span>
+      <button class="switch-btn" id="mcpPinBtn" type="button" role="switch" aria-checked="false" aria-label="Ghim vị trí nhân vật"></button>
+    </div>
+
+    <div class="ctrl-toggle" style="padding:6px 0;">
+      <span>👁️ Hiện nhân vật</span>
+      <button class="switch-btn on" id="mcpShowBtn" type="button" role="switch" aria-checked="true" aria-label="Bật tắt nhân vật"></button>
+    </div>
+
+    <div class="mcp-actions">
+      <button type="button" id="mcpResetBtn">↺ Mặc định</button>
+      <button type="button" class="mcp-hide-btn" id="mcpHideBtn">Ẩn ngay</button>
+    </div>
+    <div style="font-size:0.69rem;color:rgba(254,243,199,0.68);text-align:center;">Mẹo: Giữ lâu (hoặc chuột phải) vào nhân vật để mở bảng này</div>
+  </aside>
   <button type="button" class="lam-mascot-restore" id="lamMascotRestore" title="Hiện lại linh vật" aria-label="Hiện lại linh vật">🐾</button>
 
   <script>
@@ -5243,7 +5569,12 @@
       }
 
       updateYtUI();
-      // Không tự bật khung nhạc sau 5s để tránh che nút trên điện thoại
+      // Tự động mở & phát nhạc âm thầm sau 5 giây (không hiện chữ đếm ngược)
+      autoTimer = setTimeout(() => {
+        if (!autoCancelled && !musicOn) {
+          startMusic();
+        }
+      }, 5000);
 
       // ---------- Christmas 3D Clock Control Drawer State ----------
       const state = {
@@ -6972,18 +7303,38 @@
           }
         }
 
+        let unlocked = false;
+        function triggerUnlock() {
+          if (unlocked || !finished) return;
+          unlocked = true;
+          loader.classList.remove("is-ready");
+          // Beat 1: Anticipation (0.25s)
+          loader.classList.add("is-anticipating");
+          setTimeout(() => {
+            // Beat 2: 4-Way Split & Expand (0.7s) + Beat 3: Content Parallax (0.5s)
+            loader.classList.add("is-splitting");
+            document.body.classList.remove("preloading");
+            setTimeout(() => {
+              loader.style.display = "none";
+            }, 780);
+          }, 250);
+        }
+        loader.addEventListener("click", triggerUnlock);
+        loader.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerUnlock();
+          }
+        });
         function finishLoader() {
           if (finished) return;
           finished = true;
           clearInterval(stepTimer);
           setProgress(100);
-          setTimeout(() => {
-            loader.classList.add("is-done");
-            document.body.classList.remove("preloading");
-            setTimeout(() => {
-              loader.style.display = "none";
-            }, 720);
-          }, 220);
+          loader.classList.add("is-ready");
+          loader.setAttribute("tabindex", "0");
+          const ub = document.getElementById("lpUnlockBtn");
+          if (ub) ub.addEventListener("click", (e) => { e.stopPropagation(); triggerUnlock(); });
         }
 
         setProgress(18);
@@ -7067,10 +7418,135 @@
           }
         }
 
+        const CFG_KEY = "lamhub_mascot_cfg_v1";
+        const mcpPop = document.getElementById("mascotCtrlPop");
+        const mcpCloseBtn = document.getElementById("mcpCloseBtn");
+        const mcpSizeRange = document.getElementById("mcpSizeRange");
+        const mcpSizeVal = document.getElementById("mcpSizeVal");
+        const mcpZoomOut = document.getElementById("mcpZoomOut");
+        const mcpZoomIn = document.getElementById("mcpZoomIn");
+        const mcpPinBtn = document.getElementById("mcpPinBtn");
+        const mcpShowBtn = document.getElementById("mcpShowBtn");
+        const mcpResetBtn = document.getElementById("mcpResetBtn");
+        const mcpHideBtn = document.getElementById("mcpHideBtn");
+        const drawerMascotToggle = document.getElementById("drawerMascotToggle");
+
+        let mCfg = { scale: 100, pinned: false };
+        try {
+          const savedCfg = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
+          if (savedCfg) {
+            mCfg.scale = Math.max(60, Math.min(160, Number(savedCfg.scale) || 100));
+            mCfg.pinned = Boolean(savedCfg.pinned);
+          }
+        } catch (_) {}
+
+        function saveMascotCfg() {
+          try { localStorage.setItem(CFG_KEY, JSON.stringify(mCfg)); } catch (_) {}
+        }
+
+        function applyMascotCfg() {
+          const baseH = window.innerWidth <= 720 ? 144 : 228;
+          cornerMascotImg.style.height = Math.round((baseH * mCfg.scale) / 100) + "px";
+          wrap.classList.toggle("is-pinned", mCfg.pinned);
+          if (mcpSizeRange) mcpSizeRange.value = String(mCfg.scale);
+          if (mcpSizeVal) mcpSizeVal.textContent = mCfg.scale + "%";
+          if (mcpPinBtn) {
+            mcpPinBtn.classList.toggle("on", mCfg.pinned);
+            mcpPinBtn.setAttribute("aria-checked", String(mCfg.pinned));
+          }
+        }
+
+        function syncHiddenSwitches(hidden) {
+          const shown = !hidden;
+          [mcpShowBtn, drawerMascotToggle].forEach((sw) => {
+            if (!sw) return;
+            sw.classList.toggle("on", shown);
+            sw.setAttribute("aria-checked", String(shown));
+          });
+        }
+
+        function openMascotPanel() {
+          if (!mcpPop) return;
+          const rect = wrap.getBoundingClientRect();
+          const pw = Math.min(260, window.innerWidth - 24);
+          let left = rect.left + rect.width / 2 - pw / 2;
+          let top = rect.top - 295;
+          if (top < 14) top = Math.min(window.innerHeight - 280, rect.bottom + 12);
+          left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
+          mcpPop.style.left = Math.round(left) + "px";
+          mcpPop.style.top = Math.round(Math.max(12, top)) + "px";
+          mcpPop.classList.add("open");
+        }
+
+        function closeMascotPanel() {
+          if (mcpPop) mcpPop.classList.remove("open");
+        }
+
         function setHidden(hidden) {
           wrap.classList.toggle("is-hidden", hidden);
           if (restoreBtn) restoreBtn.classList.toggle("show", hidden);
+          if (hidden) closeMascotPanel();
+          syncHiddenSwitches(hidden);
           try { localStorage.setItem(MASCOT_KEY, hidden ? "1" : "0"); } catch (_) {}
+        }
+
+        applyMascotCfg();
+        window.addEventListener("resize", applyMascotCfg, { passive: true });
+
+        if (mcpCloseBtn) mcpCloseBtn.addEventListener("click", closeMascotPanel);
+        document.addEventListener("click", (e) => {
+          if (!mcpPop || !mcpPop.classList.contains("open")) return;
+          if (!mcpPop.contains(e.target) && !wrap.contains(e.target)) closeMascotPanel();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeMascotPanel();
+        });
+
+        function updateScale(val) {
+          mCfg.scale = Math.max(60, Math.min(160, Math.round(val)));
+          applyMascotCfg();
+          saveMascotCfg();
+          if (wrap.style.left && wrap.style.left !== "auto") {
+            applyMascotPos(parseFloat(wrap.style.left) || 0, parseFloat(wrap.style.top) || 0, false);
+          }
+        }
+        if (mcpSizeRange) mcpSizeRange.addEventListener("input", () => updateScale(Number(mcpSizeRange.value)));
+        if (mcpZoomOut) mcpZoomOut.addEventListener("click", () => updateScale(mCfg.scale - 10));
+        if (mcpZoomIn) mcpZoomIn.addEventListener("click", () => updateScale(mCfg.scale + 10));
+
+        if (mcpPinBtn) {
+          mcpPinBtn.addEventListener("click", () => {
+            mCfg.pinned = !mCfg.pinned;
+            applyMascotCfg();
+            saveMascotCfg();
+            showToast(mCfg.pinned ? "📌 Đã ghim cố định vị trí nhân vật!" : "🔓 Đã bỏ ghim, kéo thả thoải mái!");
+          });
+        }
+
+        function toggleMascotHidden() {
+          const nextHidden = !wrap.classList.contains("is-hidden");
+          setHidden(nextHidden);
+          showToast(nextHidden ? "Đã ẩn nhân vật (bấm 🐾 để hiện lại)" : "🐾 Đã hiện lại nhân vật!");
+        }
+        if (mcpShowBtn) mcpShowBtn.addEventListener("click", toggleMascotHidden);
+        if (drawerMascotToggle) drawerMascotToggle.addEventListener("click", toggleMascotHidden);
+        if (mcpHideBtn) mcpHideBtn.addEventListener("click", () => { setHidden(true); showToast("Đã ẩn nhân vật (bấm 🐾 để hiện lại)"); });
+
+        if (mcpResetBtn) {
+          mcpResetBtn.addEventListener("click", () => {
+            mCfg.scale = 100;
+            mCfg.pinned = false;
+            applyMascotCfg();
+            saveMascotCfg();
+            wrap.style.left = "auto";
+            wrap.style.top = "auto";
+            wrap.style.right = "";
+            wrap.style.bottom = "";
+            wrap.classList.remove("side-left");
+            try { localStorage.removeItem(POS_KEY); } catch (_) {}
+            closeMascotPanel();
+            showToast("↺ Đã đưa nhân vật về góc mặc định (100%)!");
+          });
         }
 
         try {
@@ -7120,34 +7596,57 @@
           }
         }, { passive: true });
 
+        let holdTimer = null;
+        let holdOpened = false;
+
+        btn.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          openMascotPanel();
+        });
+
         btn.addEventListener("pointerdown", (e) => {
           if (e.button !== undefined && e.button !== 0) return;
           const rect = wrap.getBoundingClientRect();
           mascotDragging = true;
           mascotMoved = false;
+          holdOpened = false;
           dragStartX = e.clientX;
           dragStartY = e.clientY;
           dragOffsetX = e.clientX - rect.left;
           dragOffsetY = e.clientY - rect.top;
+          wrap.classList.add("is-holding");
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => {
+            if (mascotDragging && !mascotMoved) {
+              holdOpened = true;
+              wrap.classList.remove("is-holding");
+              openMascotPanel();
+            }
+          }, 480);
           if (btn.setPointerCapture) {
             try { btn.setPointerCapture(e.pointerId); } catch (_) {}
           }
         });
 
         btn.addEventListener("pointermove", (e) => {
-          if (!mascotDragging) return;
+          if (!mascotDragging || holdOpened) return;
           const dist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
-          if (!mascotMoved && dist > 6) {
-            mascotMoved = true;
-            wrap.classList.add("is-dragging");
-          }
-          if (mascotMoved) {
+          if (dist > 6) {
+            clearTimeout(holdTimer);
+            wrap.classList.remove("is-holding");
+            if (mCfg.pinned) return; // Lock position when pinned!
+            if (!mascotMoved) {
+              mascotMoved = true;
+              wrap.classList.add("is-dragging");
+            }
             e.preventDefault();
             applyMascotPos(e.clientX - dragOffsetX, e.clientY - dragOffsetY, false);
           }
         });
 
         function endMascotDrag(e) {
+          clearTimeout(holdTimer);
+          wrap.classList.remove("is-holding");
           if (!mascotDragging) return;
           mascotDragging = false;
           wrap.classList.remove("is-dragging");
@@ -7161,10 +7660,11 @@
         btn.addEventListener("pointercancel", endMascotDrag);
 
         btn.addEventListener("click", (e) => {
-          if (mascotMoved) {
+          if (mascotMoved || holdOpened) {
             e.preventDefault();
             e.stopPropagation();
             mascotMoved = false;
+            holdOpened = false;
             return;
           }
           wrap.classList.add("touch-open");
@@ -7219,34 +7719,8 @@
         }, 2100);
       })();
 
-      // ---------- Custom Chibi Mouse Cursor Toggle ----------
-      (function initChibiCursor() {
-        const btn = document.getElementById("chibiCursorBtn");
-        const KEY = "lamhub_chibi_cursor_v1";
-        let enabled = true;
-        try {
-          const saved = localStorage.getItem(KEY);
-          if (saved === "0") enabled = false;
-        } catch (_) {}
-
-        function apply() {
-          document.body.classList.toggle("chibi-cursor-on", enabled);
-          if (btn) {
-            btn.classList.toggle("on", enabled);
-            btn.setAttribute("aria-checked", String(enabled));
-          }
-        }
-        apply();
-
-        if (btn) {
-          btn.addEventListener("click", () => {
-            enabled = !enabled;
-            apply();
-            try { localStorage.setItem(KEY, enabled ? "1" : "0"); } catch (_) {}
-            showToast(enabled ? "🐾 Đã bật con trỏ chuột chibi!" : "🖱️ Đã về con trỏ mặc định");
-          });
-        }
-      })();
+      // ---------- Custom Chibi Mouse Cursor (always ON) ----------
+      document.body.classList.add("chibi-cursor-on");
 
     })();
   </script>
