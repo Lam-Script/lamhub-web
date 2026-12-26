@@ -3058,13 +3058,36 @@
     }
     .mini-panel h3 { font-size: 0.98rem; color: #fecdd3; font-weight: 800; }
 
-    .idx-lb-row { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,196,206,0.12); }
-    .idx-lb-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #fff; }
-    .idx-lb-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-    .idx-lb-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #34d399); }
+    .idx-lb-row { display: flex; flex-direction: column; gap: 5px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); transition: border-color 0.2s ease; }
+    .idx-lb-row.r1 { background: rgba(245,158,11,0.08); border-color: rgba(253,224,71,0.34); }
+    .idx-lb-row.r2 { background: rgba(148,163,184,0.08); border-color: rgba(226,232,240,0.30); }
+    .idx-lb-row.r3 { background: rgba(234,88,12,0.08); border-color: rgba(253,186,116,0.30); }
+    .idx-lb-row.r4 { background: rgba(56,189,248,0.08); border-color: rgba(125,211,252,0.28); }
+    .idx-lb-row.r5 { background: rgba(236,72,153,0.08); border-color: rgba(249,168,212,0.28); }
+    .idx-lb-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.79rem; color: #e2e8f0; }
+    .idx-lb-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .idx-lb-rank { font-size: 0.74rem; font-weight: 800; width: 24px; text-align: center; flex-shrink: 0; color: #94a3b8; }
+    .idx-lb-ava { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.76rem; flex-shrink: 0; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.22); }
+    .idx-lb-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .idx-lb-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #cbd5e1; }
+    .idx-lb-row.r1 .idx-lb-name { color: #fef08a; }
+    .idx-lb-row.r2 .idx-lb-name { color: #f1f5f9; }
+    .idx-lb-row.r3 .idx-lb-name { color: #fed7aa; }
+    .idx-lb-row.r4 .idx-lb-name { color: #bae6fd; }
+    .idx-lb-row.r5 .idx-lb-name { color: #fbcfe8; }
+    .idx-lb-score { font-weight: 800; font-size: 0.76rem; white-space: nowrap; color: #cbd5e1; }
+    .idx-lb-row.r1 .idx-lb-score { color: #fde047; }
+    .idx-lb-row.r2 .idx-lb-score { color: #e2e8f0; }
+    .idx-lb-row.r3 .idx-lb-score { color: #fdba74; }
+    .idx-lb-row.r4 .idx-lb-score { color: #7dd3fc; }
+    .idx-lb-row.r5 .idx-lb-score { color: #f9a8d4; }
+    .idx-lb-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+    .idx-lb-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, rgba(148,163,184,0.45), rgba(203,213,225,0.62)); }
     .idx-lb-fill.r1 { background: linear-gradient(90deg, #f59e0b, #fde047); }
     .idx-lb-fill.r2 { background: linear-gradient(90deg, #94a3b8, #f1f5f9); }
     .idx-lb-fill.r3 { background: linear-gradient(90deg, #ea580c, #fdba74); }
+    .idx-lb-fill.r4 { background: linear-gradient(90deg, #0284c7, #7dd3fc); }
+    .idx-lb-fill.r5 { background: linear-gradient(90deg, #db2777, #f9a8d4); }
 
     .idx-srv-link {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -4826,13 +4849,13 @@
             <button class="tv-tf" data-tf="3m" type="button"><strong>3 tháng</strong><span>—</span></button>
             <button class="tv-tf" data-tf="all" type="button"><strong>Tất cả</strong><span>—</span></button>
           </div>
-          <div class="idx-demo-note">ℹ️ Lưu ý minh bạch: Ngày giờ chạy theo đồng hồ thật; biểu đồ &amp; BXH là dữ liệu mẫu cục bộ (lưu trên trình duyệt, tự cộng nhẹ khi tải lại/mỗi phút) — sẵn sàng nối API thật bất cứ lúc nào.</div>
+          <div class="idx-demo-note">ℹ️ Lưu ý minh bạch: Ngày giờ chạy theo đồng hồ thật; biểu đồ &amp; BXH là dữ liệu mẫu cục bộ (lưu trên trình duyệt, tự cộng nhẹ 0–3 mỗi 30 phút, đồng bộ cùng Top #1) — sẵn sàng nối API thật bất cứ lúc nào.</div>
         </div>
 
         <div class="stats-subgrid">
           <div class="mini-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <h3>🏆 Bảng Xếp Hạng (Top)</h3>
+              <h3>🏆 Bảng Xếp Hạng (Top 10)</h3>
               <span style="font-size:0.72rem;color:#86efac;font-weight:800;" id="idxDiscordLive">● Discord: đang tải…</span>
             </div>
             <div id="idxLbList" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -7076,64 +7099,110 @@
       }
       refreshTvLabels();
 
-      // Persist & advance BOTH Leaderboard and Chart totals reliably on every reload
-      const IDX_LB_KEY = "lamhub_idx_lb_v3";
-      const IDX_TV_KEY = "lamhub_tv_stats_v3";
-      let IDX_LB = [
-        { name: "Lâm_MM❄", dev: "PC", score: 128, delta: 1, verified: true },
-        { name: "HuyDelta", dev: "Mobile", score: 94, delta: 1 },
-        { name: "BaoAn_X", dev: "PC", score: 76, delta: 1 },
-        { name: "TuanKiet_99", dev: "Mobile", score: 52, delta: 0 },
+      // Single source of truth: Top 10 Leaderboard + Chart synced, updates 1x every 30 min (+0..3)
+      const IDX_STATS_KEY = "lamhub_idx_stats_v4";
+      const UPDATE_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
+      const OWNER_AVA_SRC = (() => {
+        const el = document.querySelector(".tv-coin img");
+        return el ? el.getAttribute("src") : "";
+      })();
+
+      const DEFAULT_LB = [
+        { name: "Lâm_MM❄",     dev: "PC",     score: 128, delta: 1, verified: true,  icon: "👑", bg: "linear-gradient(135deg,#f59e0b,#ef4444)" },
+        { name: "HuyDelta",     dev: "Mobile", score: 118, delta: 1, verified: false, icon: "⚡", bg: "linear-gradient(135deg,#64748b,#cbd5e1)" },
+        { name: "BaoAn_X",      dev: "PC",     score: 109, delta: 0, verified: false, icon: "🔥", bg: "linear-gradient(135deg,#ea580c,#fb923c)" },
+        { name: "TuanKiet_99",  dev: "Mobile", score: 101, delta: 1, verified: false, icon: "🎮", bg: "linear-gradient(135deg,#0284c7,#38bdf8)" },
+        { name: "MinhNhat_VN",  dev: "PC",     score: 94,  delta: 0, verified: false, icon: "❄️", bg: "linear-gradient(135deg,#db2777,#f472b6)" },
+        { name: "KhanhLinh_x",  dev: "Mobile", score: 86,  delta: 1, verified: false, icon: "🌸", bg: "linear-gradient(135deg,#7c3aed,#a78bfa)" },
+        { name: "DucAnh_Pro",   dev: "PC",     score: 79,  delta: 0, verified: false, icon: "🚀", bg: "linear-gradient(135deg,#0d9488,#5eead4)" },
+        { name: "GiaHuy_07",    dev: "Mobile", score: 71,  delta: 1, verified: false, icon: "🎯", bg: "linear-gradient(135deg,#4f46e5,#818cf8)" },
+        { name: "ThaoVy_2k",    dev: "Mobile", score: 64,  delta: 0, verified: false, icon: "💎", bg: "linear-gradient(135deg,#be123c,#fb7185)" },
+        { name: "HoangNam_RB",  dev: "PC",     score: 58,  delta: 0, verified: false, icon: "🌙", bg: "linear-gradient(135deg,#334155,#64748b)" },
       ];
+
+      function rand0to3() {
+        return Math.floor(Math.random() * 4); // 0, 1, 2, or 3
+      }
+
+      // Smoothly anchor a series so the last point matches targetVal with NO artificial vertical cliff
+      function syncSeriesSmoothly(seriesGroup, baseVal, targetVal) {
+        const diff = targetVal - baseVal;
+        Object.keys(seriesGroup).forEach((tf) => {
+          if (tf === "unit") return;
+          const arr = seriesGroup[tf].pts;
+          if (!Array.isArray(arr) || arr.length < 2) return;
+          const n = arr.length;
+          // save original base snapshot once
+          if (!seriesGroup[tf]._basePts) {
+            seriesGroup[tf]._basePts = arr.slice();
+          }
+          const orig = seriesGroup[tf]._basePts;
+          for (let i = 0; i < n; i++) {
+            const t = i / (n - 1);
+            arr[i] = Math.round(orig[i] + diff * (t * t));
+          }
+          arr[n - 1] = targetVal;
+        });
+      }
+
+      let statsState = {
+        lastTickAt: Date.now(),
+        getkeyLast: 86,
+        lb: DEFAULT_LB.map((r) => ({ ...r })),
+      };
       try {
-        const savedLb = localStorage.getItem(IDX_LB_KEY);
-        if (savedLb) {
-          const parsedLb = JSON.parse(savedLb);
-          if (Array.isArray(parsedLb) && parsedLb.length === 4) {
-            IDX_LB = parsedLb.map((r) => ({
-              name: String(r.name || "User"),
-              dev: String(r.dev || "PC"),
-              score: Number(r.score) || 0,
-              delta: Number(r.delta) || 0,
-              verified: Boolean(r.verified),
-            }));
+        const raw = localStorage.getItem(IDX_STATS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.lb) && parsed.lb.length === 10) {
+            statsState = {
+              lastTickAt: Number(parsed.lastTickAt) || Date.now(),
+              getkeyLast: Math.max(86, Number(parsed.getkeyLast) || 86),
+              lb: parsed.lb.map((r, i) => ({
+                name: String(r.name || DEFAULT_LB[i].name),
+                dev: String(r.dev || DEFAULT_LB[i].dev),
+                score: Math.max(0, Number(r.score) || DEFAULT_LB[i].score),
+                delta: Math.max(0, Math.min(3, Number(r.delta) || 0)),
+                verified: Boolean(r.verified),
+                icon: String(r.icon || DEFAULT_LB[i].icon),
+                bg: String(r.bg || DEFAULT_LB[i].bg),
+              })),
+            };
           }
         }
       } catch (_) {}
 
-      let savedTotals = null;
-      try {
-        const rawTv = localStorage.getItem(IDX_TV_KEY);
-        if (rawTv) savedTotals = JSON.parse(rawTv);
-      } catch (_) {}
+      let IDX_LB = statsState.lb;
 
-      // Advance ALL 4 rows on every page reload so reloading never looks stuck
-      IDX_LB.forEach((row) => {
-        const inc = row.verified ? (1 + Math.floor(Math.random() * 2)) : (1 + Math.floor(Math.random() * 2));
-        row.score += inc;
-        row.delta = inc;
-      });
+      function applyHalfHourTickIfDue() {
+        const now = Date.now();
+        if (now - statsState.lastTickAt < UPDATE_INTERVAL_MS) return false;
+        statsState.lastTickAt = now;
+        IDX_LB.forEach((row) => {
+          const inc = rand0to3();
+          row.score += inc;
+          row.delta = inc;
+        });
+        IDX_LB.sort((a, b) => b.score - a.score);
+        statsState.getkeyLast += rand0to3();
+        try { localStorage.setItem(IDX_STATS_KEY, JSON.stringify(statsState)); } catch (_) {}
+        return true;
+      }
+
+      // Check once on load (does NOT spike on reload unless 30 min have passed)
       IDX_LB.sort((a, b) => b.score - a.score);
-      try { localStorage.setItem(IDX_LB_KEY, JSON.stringify(IDX_LB)); } catch (_) {}
+      applyHalfHourTickIfDue();
+      try { localStorage.setItem(IDX_STATS_KEY, JSON.stringify(statsState)); } catch (_) {}
 
-      // Sync & advance Script V3 & Get Key chart totals across reloads too
-      const curScriptLast = (savedTotals && Number(savedTotals.script) >= 128) ? Number(savedTotals.script) + (1 + Math.floor(Math.random() * 3)) : 128;
-      const curGetKeyLast = (savedTotals && Number(savedTotals.getkey) >= 86) ? Number(savedTotals.getkey) + (1 + Math.floor(Math.random() * 3)) : 86;
-      const sDelta = curScriptLast - 128;
-      const kDelta = curGetKeyLast - 86;
-      Object.keys(TV_SERIES.script).forEach((tf) => {
-        if (tf === "unit") return;
-        const arr = TV_SERIES.script[tf].pts;
-        arr[arr.length - 1] = 128 + sDelta;
-      });
-      Object.keys(TV_SERIES.getkey).forEach((tf) => {
-        if (tf === "unit") return;
-        const arr = TV_SERIES.getkey[tf].pts;
-        arr[arr.length - 1] = 86 + kDelta;
-      });
-      try { localStorage.setItem(IDX_TV_KEY, JSON.stringify({ script: curScriptLast, getkey: curGetKeyLast })); } catch (_) {}
+      // Sync chart totals directly to Top #1 score (ZERO mismatch!)
+      function syncChartsToTop() {
+        const topScore = IDX_LB.length ? IDX_LB[0].score : 128;
+        syncSeriesSmoothly(TV_SERIES.script, 128, topScore);
+        syncSeriesSmoothly(TV_SERIES.getkey, 86, statsState.getkeyLast);
+      }
+      syncChartsToTop();
 
-      let tvMode = "script", tvTf = "24h", tvHoverIdx = -1;
+            let tvMode = "script", tvTf = "24h", tvHoverIdx = -1;
       const tvCanvas = document.getElementById("tvChartCanvas");
       const tvCtx = tvCanvas ? tvCanvas.getContext("2d") : null;
       const tvTooltip = document.getElementById("tvTooltip");
@@ -7163,19 +7232,37 @@
         if (!box) return;
         const max = Math.max(1, ...IDX_LB.map((x) => x.score));
         box.innerHTML = IDX_LB.map((r, i) => {
-          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-          const cls = i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : "";
+          const rankNum = i + 1;
+          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${rankNum}`;
+          // Only Top 1-5 get highlight colors; Top 6-10 stay neutral
+          const cls = i < 5 ? `r${rankNum}` : "";
           const safeName = escapeHtml(r.name);
           const safeDev = escapeHtml(r.dev);
-          const trend = r.delta > 0 ? `<span style="color:#4ade80;font-size:0.72rem;font-weight:800;">📈 +${Number(r.delta)}</span>` : '<span style="color:#cbd5e1;font-size:0.72rem;">➖</span>';
-          const tag = r.verified ? ' <span style="font-size:0.62rem;padding:1px 5px;border-radius:999px;background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);vertical-align:middle;">Admin</span>' : "";
-          return `<div class="idx-lb-row">
-            <div class="idx-lb-top"><span>${medal} <strong>${safeName}</strong>${tag} ${trend}</span><span style="color:#fde68a;font-weight:800;">${Number(r.score)} (${safeDev})</span></div>
+          const safeIcon = escapeHtml(r.icon || "⭐");
+          const avaHtml = (r.verified && OWNER_AVA_SRC)
+            ? `<span class="idx-lb-ava" style="background:${r.bg};border-color:#fde68a;"><img src="${OWNER_AVA_SRC}" alt="${safeName}" /></span>`
+            : `<span class="idx-lb-ava" style="background:${r.bg};">${safeIcon}</span>`;
+          const trend = r.delta > 0
+            ? `<span style="color:${i < 5 ? "#4ade80" : "#94a3b8"};font-size:0.7rem;font-weight:800;">+${Number(r.delta)}</span>`
+            : `<span style="color:#64748b;font-size:0.68rem;">–</span>`;
+          const tag = r.verified
+            ? ' <span style="font-size:0.6rem;padding:1px 5px;border-radius:999px;background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);vertical-align:middle;">Admin</span>'
+            : "";
+          return `<div class="idx-lb-row ${cls}">
+            <div class="idx-lb-top">
+              <div class="idx-lb-left">
+                <span class="idx-lb-rank">${medal}</span>
+                ${avaHtml}
+                <span class="idx-lb-name">${safeName}${tag}</span>
+                ${trend}
+              </div>
+              <span class="idx-lb-score">${Number(r.score)} (${safeDev})</span>
+            </div>
             <div class="idx-lb-track"><div class="idx-lb-fill ${cls}" style="width:${Math.round((Number(r.score) / max) * 100)}%"></div></div>
           </div>`;
         }).join("");
       }
-      renderIdxLb();
+            renderIdxLb();
 
       function drawTvChart() {
         if (!tvCanvas || !tvCtx) return;
@@ -7373,43 +7460,18 @@
 
       // Chỉ hiển thị ping đo thực tế khi tải trang hoặc bấm nút ↻ Ping (không giả lập ngẫu nhiên)
 
-      // Live 1-minute tick: refresh real chart timestamps & gently advance local sample totals
+      // Check every minute to refresh clock labels, advance data strictly 1x every 30 min (+0..3) & keep chart synced to Top #1
       setInterval(() => {
         if (document.hidden) return;
         refreshTvLabels();
-        IDX_LB.forEach((row) => {
-          const roll = Math.random();
-          const gain = row.verified
-            ? (roll < 0.8 ? 1 + Math.floor(Math.random() * 2) : 0)
-            : (roll < 0.65 ? 1 + Math.floor(Math.random() * 2) : 0);
-          row.score += gain;
-          row.delta = gain;
-        });
-        IDX_LB.sort((a, b) => b.score - a.score);
-        try { localStorage.setItem(IDX_LB_KEY, JSON.stringify(IDX_LB)); } catch (_) {}
-        renderIdxLb();
-
-        const sInc = 1 + Math.floor(Math.random() * 3);
-        const kInc = 1 + Math.floor(Math.random() * 3);
-        let nextS = 128, nextK = 86;
-        Object.keys(TV_SERIES.script).forEach((tf) => {
-          if (tf === "unit") return;
-          const arr = TV_SERIES.script[tf].pts;
-          arr[arr.length - 1] += sInc;
-          nextS = arr[arr.length - 1];
-        });
-        Object.keys(TV_SERIES.getkey).forEach((tf) => {
-          if (tf === "unit") return;
-          const arr = TV_SERIES.getkey[tf].pts;
-          arr[arr.length - 1] += kInc;
-          nextK = arr[arr.length - 1];
-        });
-        try { localStorage.setItem(IDX_TV_KEY, JSON.stringify({ script: nextS, getkey: nextK })); } catch (_) {}
-        drawTvChart();
+        if (applyHalfHourTickIfDue()) {
+          syncChartsToTop();
+          renderIdxLb();
+          drawTvChart();
+        }
       }, 60000);
 
-
-      // Sync #scriptText display directly from RAW_SCRIPT (#17)
+            // Sync #scriptText display directly from RAW_SCRIPT (#17)
       const scriptTextEl = document.getElementById("scriptText");
       if (scriptTextEl) {
         const escapedRaw = RAW_SCRIPT.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
