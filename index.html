@@ -3761,6 +3761,8 @@
   
     /* ---------- Full 11-State Custom Chibi Mouse Cursor Pack (PC only, 0ms lag) ---------- */
     @media (hover: hover) and (pointer: fine) {
+      html.chibi-cursor-on,
+      html.chibi-cursor-on *,
       body.chibi-cursor-on,
       body.chibi-cursor-on * {
         cursor: url("data:image/png;base64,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") 18 4, auto;
@@ -3949,6 +3951,18 @@
       color: #fecaca;
     }
 
+
+    /* Hide native edge scrollbar track so chibi cursor reaches 100% edge-to-edge (smooth scroll still works) */
+    html, body {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
   </style>
 </head>
 <body class="preloading">
@@ -7720,6 +7734,7 @@
       })();
 
       // ---------- Custom Chibi Mouse Cursor (always ON) ----------
+      document.documentElement.classList.add("chibi-cursor-on");
       document.body.classList.add("chibi-cursor-on");
 
     })();
